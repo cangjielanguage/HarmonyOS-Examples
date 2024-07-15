@@ -4,7 +4,7 @@
 
 #### 主页面
 
-<img src="./screenshots/2.jpg" style="zoom: 25%;" />
+<img src="./screenshots/2.jpg" width="50%" >
 
 #### 子页面
 
