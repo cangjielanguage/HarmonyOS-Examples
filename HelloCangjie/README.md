@@ -8,4 +8,4 @@
 
 ### 效果预览
 
-<img src="./screenshots/1.jpg" style="zoom:33%;" />
+<img src="./screenshots/1.jpg" width="50%">
