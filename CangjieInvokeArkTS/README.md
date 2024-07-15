@@ -4,7 +4,7 @@
 
 ### 效果预览
 
-<img src="./screenshots/main.jpg" style="zoom:25%;" />
+<img src="./screenshots/main.jpg"  width="50%" >
 
 ### 使用说明
 
