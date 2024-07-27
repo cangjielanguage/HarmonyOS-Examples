@@ -1,4 +1,4 @@
-package ohos_app_cangjie_entry
+package cangjie_hmos_example
 
 internal import ohos.ability.Ability
 internal import ohos.ability.Want

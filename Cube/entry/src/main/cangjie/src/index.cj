@@ -1,10 +1,12 @@
-package ohos_app_cangjie_entry
+package cangjie_hmos_example
 
 internal import ohos.base.*
 internal import ohos.component.*
 internal import ohos.state_manage.*
 import ohos.state_macro_manage.*
+
 import std.collection.*
+import cangjie_hmos_example.cube.*
 
 let colorMap = HashMap<Face, UInt32>([
     (F, 0x009E60), (B, 0x0051BA),

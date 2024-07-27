@@ -9,7 +9,7 @@
   compile-option = ""
   description = "CangjieUI Application"
   link-option = ""
-  name = "ohos_app_cangjie_entry"
+  name = "cangjie_hmos_example"
   output-type = "dynamic"
   src-dir = "src"
   target-dir = ""

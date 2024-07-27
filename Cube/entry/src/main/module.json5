@@ -9,11 +9,11 @@
     ],
     "deliveryWithInstall": true,
     "installationFree": false,
-    "srcEntry": "ohos_app_cangjie_entry.MyAbilityStage",
+    "srcEntry": "cangjie_hmos_example.MyAbilityStage",
     "abilities": [
       {
         "name": "EntryAbility",
-        "srcEntry": "ohos_app_cangjie_entry.MainAbility",
+        "srcEntry": "cangjie_hmos_example.MainAbility",
         "description": "$string:EntryAbility_desc",
         "icon": "$media:layered_image",
         "label": "$string:EntryAbility_label",

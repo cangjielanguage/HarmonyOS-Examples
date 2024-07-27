@@ -1,4 +1,4 @@
-package ohos_app_cangjie_entry
+package cangjie_hmos_example
 
 internal import ohos.base.AppLog
 internal import ohos.ability.AbilityStage
