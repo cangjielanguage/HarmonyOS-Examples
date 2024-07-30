@@ -1,16 +1,31 @@
 {
   "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\Summer\\.ohos\\config\\default_MyApplication_MVGyj7dwnpUaixvdQCuTLTw3H_sCronczcy-ZArQdWk=.cer",
+          "storePassword": "0000001AF2076AD995C402D626B4ACED265F9907EF9AAA7B2AFFE1F2334802EA6D9FC7873AC0FE5704AD",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001A8AA315B466951D9170757267C38C18B58FC602ABDEB469DC4A3F2DC31679469AC9C44F53DED4",
+          "profile": "C:\\Users\\Summer\\.ohos\\config\\default_MyApplication_MVGyj7dwnpUaixvdQCuTLTw3H_sCronczcy-ZArQdWk=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\Summer\\.ohos\\config\\default_MyApplication_MVGyj7dwnpUaixvdQCuTLTw3H_sCronczcy-ZArQdWk=.p12"
+        }
+      }
+    ],
     "products": [
       {
         "name": "default",
         "signingConfig": "default",
         "compatibleSdkVersion": "5.0.0(12)",
-        "runtimeOS": "HarmonyOS"
+        "runtimeOS": "HarmonyOS",
       }
     ],
     "buildModeSet": [
       {
-        "name": "debug"
+        "name": "debug",
       },
       {
         "name": "release"
