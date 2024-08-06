@@ -1,84 +1,97 @@
 package ohos_app_cangjie_entry.pages
 
-internal import ohos.base.*
-internal import ohos.component.*
-internal import ohos.state_manage.*
+import ohos.base.*
+import ohos.component.*
+import ohos.state_manage.*
 import ohos.state_macro_manage.*
+import ohos.router.*
+import ohos_app_cangjie_entry.components.*
+import ohos_app_cangjie_entry.components.playground.utils.*
+import ohos_app_cangjie_entry.components.playground.badge.*
+import ohos_app_cangjie_entry.utils.*
 
 // 使用 @Component 定制 UI 组件，@Link 变量可实现父子组件双向绑定
-@Component
-class NumberBadge {
-    @Link var count: Int32
-    @Link var pos: BadgePosition
-    func build() {
-        Badge(
-            BadgeParams(count: count,
-                style: BadgeStyle(color: Color.WHITE, fontSize: 16, badgeSize: 20, badgeColor: Color.RED),
-                position: pos,
-                maxCount: 99)
-        ) {
-            Button("message")
-            .width(100)
-            .height(50)
-            .backgroundColor(0x1D4C50)
-            .onClick { =>
-                count++
-            }
-        }
-        .width(100)
-        .height(50)
-    }
-}
-
-@Component
-class TextBadge {
-    @Link var text: String
-    func build() {
-        Badge(
-            BadgeParams(value: text,
-                style: BadgeStyle(color: Color.WHITE, fontSize: 9, badgeSize: 20, badgeColor: Color.RED))
-        ) {
-            Text("message")
-            .width(80)
-            .height(50)
-            .fontSize(16)
-            .lineHeight(37)
-            .borderRadius(10)
-            .textAlign(TextAlign.Center)
-            .fontColor(Color.WHITE)
-            .backgroundColor(0x24271E)
-        }
-        .width(80)
-        .height(50)
-    }
-}
-
 @Entry
 @Component
-class BadgeView {
-    @State var count1: Int32 = 199
-    @State var count2: Int32 = 95
-    @State var count3: Int32 = 1
-    func build() {
-        Column() {
-            Text("Badge with Number").fontSize(25).margin(top: 100, bottom: 10)
-            Grid {
-                GridItem { NumberBadge(count: count1, pos: BadgePosition.RightTop) }
-                GridItem { NumberBadge(count: count2, pos: BadgePosition.Left) }
-                GridItem { NumberBadge(count: count3, pos: BadgePosition.Right) }
-                GridItem { Text(count1.toString()) }
-                GridItem { Text(count2.toString()) }
-                GridItem { Text(count3.toString()) }
-            }
-            .columnsTemplate("1fr 1fr 1fr")
-            .rowsTemplate("1fr 1fr")
-            .height(110)
+public class BadgeView {
+    // badge里的数字
+    @State var count: Int64 = 6
 
-            Text("Badge with Text").margin(top: 50, bottom: 10).fontSize(25)
-            Row(40) {
-                TextBadge(text: "new")
-                TextBadge(text: "")
-            }
+    // badge里数字的颜色
+    @State var color: UInt32 = 0xffffff
+
+    // badge里数字字体的大小
+    @State var fontSize: Int64 = 20
+
+    // badge的大小
+    @State var badgeSize: Int64 = 30
+
+    // badge本身的背景颜色
+    @State var badgeColor: UInt32 = COLOR_RED
+
+    // 气泡的位置
+    @State var position: BadgePosition = BadgePosition.Right
+
+    func build() {
+        Scroll() {
+            Column(SECTION_EXTERNAL_SPACE) {
+                PageTitle(content: "Badge")
+
+                PageDescription(content: "Badge组件用于呈现消息气泡")
+
+                Column(SECTION_INTERNAL_SPACE) {
+                    SectionTitle(content: "Playground")
+
+                    Column() {
+                        Badge(
+                            BadgeParams(
+                                count: Int32(count),
+                                style: BadgeStyle(
+                                    color: Color(color),
+                                    fontSize: fontSize,
+                                    badgeSize: badgeSize,
+                                    badgeColor: Color(badgeColor)
+                                ),
+                                position: position,
+                            )
+                        ) {
+                            Text("Message").padding(right:20)
+                        }.borderWidth(0)
+                    }.codeCard().playgroundCard()
+
+                    Column(BAR_OUTER_GRID_SIZE) {
+                        SliderBar(
+                            value: count,
+                            sliderParams: SliderParams(0.0, 99.0, 1.0),
+                            title: "Count"
+                        )
+
+                        SliderBar(
+                            value: fontSize,
+                            sliderParams: SliderParams(16.0, 60.0, 1.0),
+                            title: "FontSize"
+                        )
+
+                        ColorBand(
+                            color: color,
+                            title: 'Color'
+                        )
+
+                        SliderBar(
+                            value: badgeSize,
+                            sliderParams: SliderParams(30.0, 80.0, 1.0),
+                            title: "BadgeSize"
+                        )
+
+                        ColorBand(
+                            color: badgeColor,
+                            title: 'BadgeColor'
+                        )
+
+                        BadgePositionBar(position: position)
+                    }.padding(bottom: 50)
+                }.section()
+            }.pageContainer()
         }
     }
 }

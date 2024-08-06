@@ -9,7 +9,7 @@ import ohos.state_manage.*
 import ohos.state_macro_manage.*
 
 public let animation = AnimateParam(
-    duration: 800,
+    duration: 600,
     curve: Curve.EaseOut,
     iterations: 1,
     playMode: PlayMode.Normal,
@@ -20,4 +20,15 @@ public let animation = AnimateParam(
     )
 )
 
+public let colorPickerAnimation = AnimateParam(
+    duration: 400,
+    curve: Curve.EaseOut,
+    iterations: 1,
+    playMode: PlayMode.Normal,
+    expectedFrameRateRange: ExpectedFrameRateRange(
+        min: 20,
+        max: 120,
+        expected: 90
+    )
+)
 

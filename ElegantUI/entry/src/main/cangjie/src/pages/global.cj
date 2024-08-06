@@ -3,6 +3,7 @@
  */
 package ohos_app_cangjie_entry.pages
 
+import ohos.base.*
 import ohos.component.*
 import ohos_app_cangjie_entry.utils.*
 
@@ -30,5 +31,11 @@ extend Column {
     func playgroundCard() {
         this.margin(bottom: 20)
     }
+}
 
+extend Scroll {
+    func playgound() {
+        this.scrollable(ScrollDirection.Vertical)
+            .padding(bottom: 50)
+    }
 }

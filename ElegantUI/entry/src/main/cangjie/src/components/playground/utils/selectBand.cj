@@ -55,7 +55,9 @@ public class SelectBar {
             Row() {
                 labelText(title)
                 Text(content)
-            }.onClick({ e: ClickEvent => this.onVisible() })
+            }.padding(top:10, bottom: 10)
+            .onClick({ e: ClickEvent => this.onVisible() })
+
 
             Column() {
                 Scroll() {

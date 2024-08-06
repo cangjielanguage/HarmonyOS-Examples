@@ -1,111 +1,127 @@
 package ohos_app_cangjie_entry.pages
 
-internal import ohos.base.*
-internal import ohos.component.*
-internal import ohos.state_manage.*
+import ohos.base.*
+import ohos.component.*
+import ohos.state_manage.*
 import ohos.state_macro_manage.*
+import ohos.router.*
+import ohos_app_cangjie_entry.components.*
+import ohos_app_cangjie_entry.components.playground.font.*
+import ohos_app_cangjie_entry.components.playground.slider.*
+import ohos_app_cangjie_entry.utils.*
+import ohos_app_cangjie_entry.components.playground.utils.*
 
 @Entry
 @Component
-class SliderView {
-    @State var outSetValue: Float64 = 40.0
-    @State var inSetValue: Float64 = 40.0
-    @State var outVerticalSetValue: Float64 = 40.0
-    @State var inVerticalSetValue: Float64 = 40.0
+public class SliderView {
+    // 滑块的值
+    @State var value: Float64 = 0.0
+
+    // 滑块颜色
+    @State var blockColor: UInt32 = COLOR_BLACK
+
+    // 轨道颜色
+    @State var trackColor: UInt32 = COLOR_LIGHT
+
+    // 滑块划过的轨道的颜色
+    @State var selectedColor: UInt32 = COLOR_BLACK
+
+    // 样式
+    @State var style: SliderStyle = SliderStyle.OutSet
+
+    // 显示步长
+    @State var showSteps: Bool = false
+
+    // 显示气泡
+    @State var showTips: Bool = false
+
+    // 方向
+    @State var direction: Axis = Axis.Horizontal
+
+    // 是否反向
+    @State var reverse: Bool = false
+
+    // 滑轨粗细
+    @State var trackThickness: Int64 = 5
 
     func build() {
-        Column(5) {
-            Text("slider out set").fontSize(15).width(90.percent)
-            Row {
-                Slider(
-                    value: this.outSetValue,
-                    min: 0.0,
-                    max: 100.0,
-                    step: 1.0,
-                    style: SliderStyle.OutSet
-                )
-                .blockColor(Color.BLUE)
-                .trackColor(Color.GRAY)
-                .selectedColor(Color.BLUE)
-                .showSteps(true)
-                .showTips(true)
-                .onChange({value: Float64, mode: SliderChangeMode =>
-                    this.outSetValue = value
-                    nativeLog("value: ${value} mode: ")
-                })
-                Text("${this.outSetValue}").fontSize(16)
-            }
-            .padding(top: 50 )
-            .width(80.percent)
+        Scroll() {
+            Column(SECTION_EXTERNAL_SPACE) {
+                PageTitle(content: "Slider")
 
-            Text("slider in set").fontSize(15).width(90.percent)
-            Row() {
-                Slider(
-                    value: this.inSetValue,
-                    min: 0.0,
-                    max: 100.0,
-                    step: 1.0,
-                    style: SliderStyle.InSet
-                )
-                .blockColor(0xCCCCCC)
-                .trackColor(Color.BLACK)
-                .selectedColor(0xCCCCCC)
-                .showSteps(false)
-                .showTips(false)
-                .onChange({value: Float64, mode: SliderChangeMode =>
-                    this.inSetValue = value
-                    nativeLog("value: ${value} mode: ")
-                })
-                Text("${this.inSetValue}").fontSize(16)
-            }
-            .width(80.percent)
+                PageDescription(content: "Slider组件用于呈现滑块，实现范围内的取值")
 
-            Row() {
-                Column() {
-                    Text("slider out direction set").fontSize(15).width(50.percent)
-                    Slider(
-                        value: this.outVerticalSetValue,
-                        min: 0.0,
-                        max: 100.0,
-                        step: 1.0,
-                        style: SliderStyle.OutSet,
-                        direction: Axis.Vertical
-                    )
-                    .blockColor(Color.BLUE)
-                    .trackColor(Color.GRAY)
-                    .selectedColor(Color.BLUE)
-                    .showSteps(true)
-                    .showTips(true)
-                    .onChange({value: Float64, mode: SliderChangeMode =>
-                        this.outVerticalSetValue = value
-                        nativeLog("value: ${value} mode: ")
-                    }).height(60.percent)
-                    Text("${this.outVerticalSetValue}").fontSize(16)
-                }.width(50.percent).height(500)
+                Column(SECTION_INTERNAL_SPACE) {
+                    SectionTitle(content: "Playground")
 
-                Column() {
-                    Text("slider in direction set").fontSize(15).width(50.percent)
-                    Slider(
-                        value: this.inVerticalSetValue,
-                        min: 0.0,
-                        max: 100.0,
-                        step: 1.0,
-                        style: SliderStyle.InSet,
-                        direction: Axis.Vertical
-                    )
-                    .blockColor(0xCCCCCC)
-                    .trackColor(Color.BLACK)
-                    .selectedColor(0xCCCCCC)
-                    .showSteps(false)
-                    .showTips(false)
-                    .onChange({value: Float64, mode: SliderChangeMode =>
-                        this.inVerticalSetValue = value
-                        nativeLog("value: ${value} mode: ")
-                    }).height(60.percent)
-                    Text("${this.inVerticalSetValue}").fontSize(16)
-                }.width(50.percent).height(500)
-            }
+                    Column() {
+                        Slider(
+                            value: 0.0,
+                            min: 0.0,
+                            max: 200.0,
+                            step: 5.0,
+                            style: style,
+                            direction: direction,
+                            reverse: reverse
+                        ).blockColor(blockColor)
+                        .trackColor(trackColor)
+                        .selectedColor(selectedColor)
+                        .showSteps(showSteps)
+                        .showTips(showTips)
+                        .trackThickness(trackThickness)
+                        .onChange({
+                            val: Float64, mode: SliderChangeMode => this.value = val
+                        }).margin(top: 40)
 
-        }.width(100.percent).margin(top: 5)
+                        Text("${value}")
+                    }.codeCard().playgroundCard()
+
+                    Scroll() {
+                        Column() {
+                            ColorBand(
+                                color: blockColor,
+                                title: "BlockColor"
+                            )
+
+                            ColorBand(
+                                color: trackColor,
+                                title: "TrackColor"
+                            )
+
+                            ColorBand(
+                                color: selectedColor,
+                                title: "SelectedColor"
+                            )
+
+                            SliderStyleBar(style: style)
+
+                            ToggleBar(
+                                value: showSteps,
+                                title: "ShowSteps"
+                            )
+
+                            ToggleBar(
+                                value: showTips,
+                                title: "ShowTips"
+                            )
+
+                            DirectionBar(direction: direction)
+
+                            ToggleBar(
+                                value: reverse,
+                                title: "Reverse"
+                            )
+
+                            SliderBar(
+                                value: trackThickness,
+                                sliderParams: SliderParams(0.0, 20.0, 1.0),
+                                title: "TrackThickness"
+                            )
+                        }
+                    }.playgound()
+                    .height(600)
+                }.section()
+            }.pageContainer()
+        }
     }
 }

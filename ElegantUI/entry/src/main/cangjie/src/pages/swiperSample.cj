@@ -1,60 +1,141 @@
 package ohos_app_cangjie_entry.pages
 
-internal import ohos.base.*
-internal import ohos.component.*
-internal import ohos.state_manage.*
+import ohos.base.*
+import ohos.component.*
+import ohos.state_manage.*
 import ohos.state_macro_manage.*
-
-const YLH = 0x24271Eu32
-@Component
-class PageBar {
-    var controller: SwiperController // 自定义组件中也可以持有普通成员变量，实例化时仍通过命名参数传递
-    func build() {
-        Row {
-            Button("上一页").margin(right: 100).backgroundColor(YLH).fontColor(Color.WHITE)
-            .onClick({ evt => controller.showPrevious() })
-            Button("下一页").backgroundColor(YLH).fontColor(Color.WHITE)
-            .onClick({ evt => controller.showNext() })
-        }
-    }
-}
-
-extend Text {
-    func style(color: UInt32) {
-        this.size(width: 100.percent, height: 500.px).backgroundColor(color).fontColor(Color.WHITE)
-    }
-}
-
-extend Swiper {
-    func style() {
-        this.width(100.percent).margin(bottom: 20, top: 100)
-            .onChange({ index => nativeLog("Swiper onChanged: ${index}") })
-    }
-}
+import ohos.router.*
+import ohos_app_cangjie_entry.components.*
+import ohos_app_cangjie_entry.components.playground.utils.*
+import ohos_app_cangjie_entry.components.playground.swiper.*
+import ohos_app_cangjie_entry.utils.*
+import std.collection.ArrayList
+import ohos.resource_manager.*
+import cj_res_entry.app
 
 @Entry
 @Component
 class SwiperView {
-    var ctr1: SwiperController = SwiperController()
-    var ctr2: SwiperController = SwiperController()
+    // 自动播放
+    @State var autoPlay: Bool = false
+
+    // 自动播放时播放的时间间隔
+    @State var interval: Int64 = 3000
+
+    // 是否启用导航点指示器
+    @State var indicator: Bool = true
+
+    // 是否开启循环
+    @State var loop: Bool = true
+
+    // 子组件切换的动画时长
+    @State var duration: Int64 = 400
+
+    // 是否纵向滑动
+    @State var vertical: Bool = false
+
+    // 主轴方向上元素排列的模式
+    @State var displayMode: SwiperDisplayMode = SwiperDisplayMode.Stretch
+
+    // 是否禁用组件滑动切换功能
+    @State var disableSwipe: Bool = false
+
+    // 设置Swiper的动画曲线
+    @State var curve: Curve = Curve.Linear
+
+    // 边缘滑动效果
+    @State var effectMode: EdgeEffect = EdgeEffect.Spring
+
+    let dataSource = MyDataSource<CJResource>(
+        ArrayList<CJResource>([
+            @r(app.media.hc_2024_cn),
+            @r(app.media.hw_cloud_flexus_pc),
+            @r(app.media.white_headed_langur_cn)
+        ])
+    )
 
     func build() {
-        Column {
-            Swiper(ctr1) {
-                Text("铜器青").style(0x283F3E)
-                Text("藏花红").style(0xE9A182)
-                Text("淡土棕").style(0x824E40)
-            }.style().autoPlay(true).duration(500).vertical(true)
+        Scroll() {
+            Column(SECTION_EXTERNAL_SPACE) {
+                PageTitle(content: "Swiper")
 
-            PageBar(controller: ctr1)
+                PageDescription(content: "Swiper用于呈现轮播效果")
 
-            Swiper(ctr2) {
-                Text("长石灰").style(0x313534)
-                Text("金鸢黄").style(0xF0A72E)
-                Text("淡玫灰").style(0xAE7F77)
-            }.style().autoPlay(false).digital(true)
+                Column(SECTION_INTERNAL_SPACE) {
+                    SectionTitle(content: "Playground")
 
-            PageBar(controller: ctr2)
-        }.width(100.percent)
+                    Swiper(){
+                        LazyForEach(
+                            this.dataSource,
+                            itemGeneratorFunc: {
+                                element: CJResource, index: Int64 =>
+                                    Image(element)
+                                    .width(100.percent)
+                                    .height(150)
+                                    .objectFit(ImageFit.Cover)
+                            }
+                        )
+                    }.autoPlay(autoPlay)
+                    .interval(UInt32(interval))
+                    .indicator(indicator)
+                    .loop(loop)
+                    .duration(UInt32(duration))
+                    .vertical(vertical)
+                    .displayMode(displayMode)
+                    .disableSwipe(disableSwipe)
+                    .curve(curve)
+                    .effectMode(effectMode)
+
+                    Scroll() {
+                        Column(BAR_OUTER_GRID_SIZE) {
+                            ToggleBar(
+                                value: autoPlay,
+                                title: "AutoPlay"
+                            )
+
+                            SliderBar(
+                                value: interval,
+                                sliderParams: SliderParams(0.0, 8000.0, 1000.0),
+                                title: "Interval"
+                            )
+
+                            ToggleBar(
+                                value: indicator,
+                                title: "Indicator"
+                            )
+
+                            ToggleBar(
+                                value: loop,
+                                title: "Loop"
+                            )
+
+                            SliderBar(
+                                value: duration,
+                                sliderParams: SliderParams(0.0, 1500.0, 100.0),
+                                title: "Duration"
+                            )
+
+                            ToggleBar(
+                                value: vertical,
+                                title: "Vertical"
+                            )
+
+                            DisplayModeBar(displayMode: displayMode)
+
+                            ToggleBar(
+                                value: disableSwipe,
+                                title: "DisableSwipe"
+                            )
+
+                            CurveBar(curve: curve)
+
+                            EffectModeBar(effectMode: effectMode)
+                        }
+                    }.playgound()
+                    .height(600)
+                }.section()
+            }.pageContainer()
+        }
     }
 }
+

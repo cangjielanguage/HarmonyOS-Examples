@@ -32,8 +32,8 @@ public class IndexSwiper {
                         element: CJResource, index: Int64 =>
                             Image(element)
                             .width(100.percent)
-                            .height(150).
-                            objectFit(ImageFit.Cover)
+                            .height(150)
+                            .objectFit(ImageFit.Cover)
                     }
                 )
             }.cachedCount(2)  // 预加载2个子组件
@@ -45,5 +45,6 @@ public class IndexSwiper {
             .curve(Curve.Linear)  // 子组件切换的动画曲线
             .itemSpace(0)  // 子组件之间的间隙为0
         }.card().width(100.percent)
+        .redirect("SwiperView")
     }
 }

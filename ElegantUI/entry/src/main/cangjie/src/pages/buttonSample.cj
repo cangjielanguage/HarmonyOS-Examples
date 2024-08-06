@@ -136,9 +136,8 @@ class ButtonView {
                                 title: "StateEffect"
                             )
                          }
-                    }.scrollable(ScrollDirection.Vertical)
+                    }.playgound()
                     .height(600)
-                    .padding(bottom: 50)
                 }.section()
             }.pageContainer()
         }

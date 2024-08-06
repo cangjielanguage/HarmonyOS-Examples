@@ -92,9 +92,8 @@ class TextView {
 
                             FontStyleBar(fontStyle: fontStyle)
                         }
-                   }.scrollable(ScrollDirection.Vertical)
+                   }.playgound()
                     .height(600)
-                    .padding(bottom: 50)
                 }.section()
             }.pageContainer()
         }

@@ -33,7 +33,7 @@ public class ToggleBar {
 
                     Text("On")
                 }
-            }
+            }.padding(top:10, bottom: 10)
         }.width(100.percent)
         .alignItems(HorizontalAlign.Start)
     }

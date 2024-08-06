@@ -51,5 +51,6 @@ public class IndexBadge {
             }
         }.card().layoutWeight(1).height(150)
         .padding(10).borderWidth(1)
+        .redirect("BadgeView")
     }
 }

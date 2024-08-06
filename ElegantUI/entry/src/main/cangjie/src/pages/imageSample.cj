@@ -43,14 +43,10 @@ class ImageView {
                 Column(SECTION_INTERNAL_SPACE) {
                     SectionTitle(content: "Playground")
 
-                    Column() {
-                        Row() {
-                            Image(@r(app.media.hc_2024_cn))
-                            .objectFit(objectFit)
-                            .renderMode(renderMode)
-                            .objectRepeat(objectRepeat)
-                        }.width(width).height(height)
-                    }.codeCard().playgroundCard()
+                    Image(@r(app.media.hc_2024_cn))
+                    .objectFit(objectFit)
+                    .renderMode(renderMode)
+                    .objectRepeat(objectRepeat).width(width).height(height)
 
                     Column(BAR_OUTER_GRID_SIZE) {
                         SliderBar(

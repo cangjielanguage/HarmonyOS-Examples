@@ -46,18 +46,14 @@ class CheckboxView {
                     }.codeCard().playgroundCard()
 
 
-                    Scroll() {
-                         Column(BAR_OUTER_GRID_SIZE) {
-                            ColorBand(
-                                color: selectedColor,
-                                title: 'SelectedColor'
-                            )
+                     Column(BAR_OUTER_GRID_SIZE) {
+                        ColorBand(
+                            color: selectedColor,
+                            title: 'SelectedColor'
+                        )
 
-                            CheckboxShapeBar(checkboxShape: shape)
-                         }
-                    }.scrollable(ScrollDirection.Vertical)
-                    .height(300)
-                    .padding(bottom: 50)
+                        CheckboxShapeBar(checkboxShape: shape)
+                     }.padding(bottom: 50)
                 }.section()
             }.pageContainer()
         }
