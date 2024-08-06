@@ -1,0 +1,84 @@
+/**
+ * Created on 2024/7/31
+ */
+package ohos_app_cangjie_entry.components.playground
+
+import ohos.base.*
+import ohos.component.*
+import ohos.state_macro_manage.*
+import ohos.state_manage.*
+import ohos.resource_manager.*
+import std.math.*
+
+@Component
+public class BorderBar {
+    // 组件的高度
+    @Prop @Watch [onHeightChange] var height: Int64
+
+    // 组件的宽度
+    @Prop @Watch [onWidthChange] var width: Int64
+
+    // 边框曲率
+    @Link var borderRadius: Int64
+
+    // 边框宽度
+    @Link var borderWidth: Int64
+
+    // 边框颜色
+    @Link var borderColor: Color
+
+    // 高度变化的回调
+    func onHeightChange() {
+        if (this.borderRadius > this.height / 2) {
+            this.borderRadius = this.height / 2
+        }
+    }
+
+    // 宽度变化的回调
+    func onWidthChange() {
+        if (this.borderRadius > this.width / 2) {
+            this.borderRadius = this.width / 2
+        }
+    }
+
+    func build() {
+        Column(10){
+            Row() {
+                Text("borderRadius:").layoutWeight(1)
+                Text("${this.borderRadius}")
+            }
+
+            Slider(
+                value: Float64(this.borderRadius),
+                min: 0.0,
+                max: Float64(min(this.height,this.width) / 2),
+                step:1.0,
+                style: SliderStyle.OutSet
+            ).valueSlider()
+            .onChange({
+                value: Float64, mode: SliderChangeMode => this.borderRadius = Int64(value)
+            })
+
+            Row() {
+                Text("borderWidth:").layoutWeight(1)
+                Text("${this.borderWidth}")
+            }
+
+            Slider(
+                value: Float64(this.borderWidth),
+                min:0.0,
+                max:60.0,
+                step:1.0,
+                style: SliderStyle.OutSet
+            ).valueSlider()
+            .onChange({
+                value: Float64, mode: SliderChangeMode => this.borderWidth = Int64(value)
+            })
+
+            Row() {
+                Text("borderColor:").layoutWeight(1)
+                Text("还在开发")
+            }
+        }
+    }
+}

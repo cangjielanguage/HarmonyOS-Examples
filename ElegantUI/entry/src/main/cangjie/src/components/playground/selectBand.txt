@@ -1,0 +1,36 @@
+/**
+ * Created on 2024/8/1
+ */
+package ohos_app_cangjie_entry.components.playground
+
+import ohos.state_manage.*
+import ohos.base.*
+import ohos.component.*
+import ohos.state_macro_manage.*
+import std.collection.ArrayList
+import ohos_app_cangjie_entry.utils.*
+
+@Builder
+public func RowSelectionBand<T>(selectOptions: ArrayList<(String,T)>, onSelected: (T) -> Unit) : Unit {
+    Scroll() {
+        Row() {
+            ForEach(selectOptions, { option: (String,T), index: Int64 =>
+                if (index == selectOptions.size - 1) {
+                    Text(option[0]).textAlign(TextAlign.Center)
+                        .fontSize(20.fp).lineHeight(30.fp)
+                        .height(30.fp).padding(left:10, right:10)
+                        .onClick({ e: ClickEvent => onSelected(option[1]) })
+                } else {
+                    Text(option[0]).textAlign(TextAlign.Center)
+                        .fontSize(20.fp).lineHeight(30.fp)
+                        .height(30.fp).padding(left:10, right:10)
+                        .borderWidth(EdgeWidths(right:2.vp)).borderColor(0xdee2e6)
+                        .onClick({ e: ClickEvent => onSelected(option[1]) })
+                }
+            })
+        }.padding(10)
+        .borderRadius(10).borderWidth(2).borderColor(0xdee2e6)
+    }.scrollable(ScrollDirection.Horizontal)
+}
+
+

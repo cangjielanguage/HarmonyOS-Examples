@@ -1,0 +1,70 @@
+/**
+ * Created on 2024/7/31
+ */
+package ohos_app_cangjie_entry.components.playground
+
+import ohos.state_manage.*
+import ohos.base.*
+import ohos.component.*
+import ohos.state_macro_manage.*
+
+@Component
+public class BadgeBar{
+    // 字体大小
+    @Link var fontSize: Int64
+
+    // 字体颜色
+    @Link var color: Color
+
+    // 气泡的半径大小
+    @Link var badgeSize: Int64
+
+    // 气泡的颜色
+    @Link var badgeColor: Color
+
+    func build() {
+        Column(10) {
+            Row() {
+                Text("fontSize:").layoutWeight(1)
+                Text("${this.fontSize}")
+            }
+
+            Slider(
+                value: Float64(this.fontSize),
+                min: 14.0,
+                max: 60.0,
+                step: 1.0,
+                style: SliderStyle.OutSet
+            ).valueSlider()
+            .onChange({
+                value: Float64, mode: SliderChangeMode => this.fontSize = Int64(value)
+            })
+
+            Row() {
+                Text("color:").layoutWeight(1)
+                Text("正在开发")
+            }
+
+            Row() {
+                Text("badgeSize").layoutWeight(1)
+                Text("${this.badgeSize}").layoutWeight(1)
+            }
+
+            Slider(
+                value: Float64(this.badgeSize),
+                min: Float64(this.fontSize),
+                max: 80.0,
+                step: 1.0,
+                style: SliderStyle.OutSet
+            ).valueSlider()
+            .onChange({
+                value: Float64, mode: SliderChangeMode => this.badgeSize = Int64(value)
+            })
+
+            Row() {
+                Text("badgeColor:").layoutWeight(1)
+                Text("正在开发")
+            }
+        }
+    }
+}
