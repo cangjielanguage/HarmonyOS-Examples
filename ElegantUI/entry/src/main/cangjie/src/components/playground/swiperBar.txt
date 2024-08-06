@@ -1,0 +1,184 @@
+/**
+ * Created on 2024/7/31
+ */
+package ohos_app_cangjie_entry.components.playground
+
+import ohos.base.*
+import ohos.state_manage.*
+import ohos.component.*
+import ohos.state_macro_manage.*
+
+@Component
+public class SwiperBar {
+    // 当前在容器中显示的子组件的索引值
+    @Link var index: UInt32
+
+    // 是否自动播放
+    @Link var autoPlay: Bool
+
+    // 使用自动播放时播放的时间间隔
+    @Link var interval: UInt32
+
+    // 是否启用导航点指示器
+    @Link var indicator: Bool
+
+    // 是否开启循环
+    @Link var loop: Bool
+
+    // 子组件切换的动画时长
+    @Link var duration: UInt32
+
+    // 是否纵向滑动
+    @Link var vertical: Bool
+
+    // 子组件与子组件之间间隙
+    @Link var itemSpace: Int64
+
+    // 主轴方向上元素排列的模式
+    @Link var displayMode: SwiperDisplayMode
+
+    // 禁用组件滑动切换功能
+    @Link var disableSwipe: Bool
+
+    // Swiper的动画曲线
+    @Link var curve: Curve
+
+    // Swiper视窗内元素显示个数
+    @Link var displayCount: UInt32
+
+    // 边缘滑动效果
+    @Link var effectMode: EdgeEffect
+
+    func build() {
+        Column(10) {
+            Row() {
+                Text("index:").layoutWeight(1)
+                Text("${index}")
+            }
+
+            Slider(
+                value: Float64(index),
+                min: 0.0,
+                max: 5.0,
+                step: 1.0,
+                style: SliderStyle.OutSet
+            ).valueSlider()
+            .onChange({
+                value: Float64, mode: SliderChangeMode => index = UInt32(value)
+            })
+
+            Row() {
+                Text("autoPlay:").layoutWeight(1)
+
+                Row() {
+                    Text("Off")
+
+                    Toggle(ToggleType.CheckboxType, isOn: false)
+                    .onChange({isOn: Bool =>
+                        autoPlay = isOn
+                    })
+
+                    Text("On")
+                }
+            }
+
+            Row() {
+                Text("interval:").layoutWeight(1)
+                Text("${interval}")
+            }
+            
+            Slider(
+                value: Float64(interval),
+                min: 1000.0,
+                max: 5000.0,
+                step: 1000.0,
+                style: SliderStyle.OutSet
+            ).valueSlider()
+            .onChange({
+                value: Float64, mode: SliderChangeMode => interval = UInt32(value)
+            })
+
+            Row() {
+                Text("indicator:").layoutWeight(1)
+
+                Row() {
+                    Text("Off")
+
+                    Toggle(ToggleType.CheckboxType, isOn: false)
+                    .onChange({isOn: Bool =>
+                        indicator = isOn
+                    })
+
+                    Text("On")
+                }
+            }
+
+            Row() {
+                Text("loop:").layoutWeight(1)
+
+                Row() {
+                    Text("Off")
+
+                    Toggle(ToggleType.CheckboxType, isOn: false)
+                    .onChange({isOn: Bool =>
+                        loop = isOn
+                    })
+
+                    Text("On")
+                }
+            }
+
+            Row() {
+                Text("duration:").layoutWeight(1)
+                Text("${duration}")
+            }
+
+            Slider(
+                value: Float64(duration),
+                min: 1000.0,
+                max: 5000.0,
+                step: 1000.0,
+                style: SliderStyle.OutSet
+            ).valueSlider()
+            .onChange({
+                value: Float64, mode: SliderChangeMode => duration = UInt32(value)
+            })
+
+            Row() {
+                Text("vertical:").layoutWeight(1)
+
+                Row() {
+                    Text("Off")
+
+                    Toggle(ToggleType.CheckboxType, isOn: false)
+                    .onChange({isOn: Bool =>
+                        vertical = isOn
+                    })
+
+                    Text("On")
+                }
+            }
+
+            Row() {
+                Text("itemSpace:").layoutWeight(1)
+                Text("${itemSpace}")
+            }
+
+            Slider(
+                value: Float64(itemSpace),
+                min: 0.0,
+                max: 100.0,
+                step: 1.0,
+                style: SliderStyle.OutSet
+            ).valueSlider()
+            .onChange({
+                value: Float64, mode: SliderChangeMode => itemSpace = Int64(value)
+            })
+
+            Row() {
+                Text("displayMode:").layoutWeight(1)
+                Text("")
+            }
+        }
+    }
+}

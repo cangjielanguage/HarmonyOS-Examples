@@ -1,0 +1,173 @@
+/**
+ * Created on 2024/7/30
+ */
+package ohos_app_cangjie_entry.components.playground
+
+import ohos.base.*
+import ohos.component.*
+import ohos.state_manage.*
+import ohos.state_macro_manage.*
+
+// 默认色调的块的样式
+private const SWATCH_BLOCK_SIZE: Int64 = 40
+private let HALF_SWATCH_BLOCK_SIZE: Int64 = SWATCH_BLOCK_SIZE / 2
+private let SWATCH_BLOCK_BORDER_RADIUS: Length = 6.fp
+private const SWATCH_BLOCK_GRID_SIZE: Int64 = 5
+private const SWATCH_BLOCK_BORDER_WIDTH = 2
+
+// 默认色调版的高度
+let DEFAULT_SWATCHES_BAND_WIDTH = SWATCH_BLOCK_SIZE * 6 + SWATCH_BLOCK_GRID_SIZE * 5
+let DEFAULT_SWATCHES_BAND_HEIGHT = SWATCH_BLOCK_SIZE * 2 + SWATCH_BLOCK_GRID_SIZE
+
+// 组件之间的间距
+const ITEM_GRID_SIZE = 10
+
+@Entry
+@Component
+public class ColorPickerBack {
+    // 颜色
+    @State var currentColor : Color = Color(255u8, 251u8, 13u8, alpha: 1.0)
+    // 调整颜色的按钮的高度,相当于hls里的h
+    @State var hueButtonY: Float64 = 0.0
+
+    // 默认色调
+    let defualtSwatches = Array<Color>([
+        Color(255u8, 255u8, 255u8, alpha: 1.0),
+        Color(255u8, 251u8, 13u8, alpha: 1.0),
+        Color(5u8, 50u8, 255u8, alpha: 1.0),
+        Color(255u8, 147u8, 0u8, alpha: 1.0),
+        Color(0u8, 249u8, 26u8, alpha: 1.0),
+        Color(255u8, 39u8, 0u8, alpha: 1.0),
+        Color(0u8, 0u8, 0u8, alpha: 1.0),
+        Color(104u8, 104u8, 104u8, alpha: 1.0),
+        Color(238u8, 84u8, 100u8, alpha: 1.0),
+        Color(210u8, 122u8, 238u8, alpha: 1.0),
+        Color(91u8, 168u8, 196u8, alpha: 1.0),
+        Color(230u8, 74u8, 169u8, alpha: 1.0)
+    ])
+
+    // 左侧画布内容
+    let colorSpectrumSetting: RenderingContextSettings = RenderingContextSettings(antialias: true)
+    let colorSpectrumContext: CanvasRenderingContext2D = CanvasRenderingContext2D(this.colorSpectrumSetting)
+
+    // 右侧画布内容
+    let hueSpectrumSetting: RenderingContextSettings = RenderingContextSettings(antialias: true)
+    let hueSpectrumContext: CanvasRenderingContext2D = CanvasRenderingContext2D(this.hueSpectrumSetting)
+
+    // 右侧画布
+
+    // 渲染左侧颜色的图谱
+    func renderColorSpectrum() {
+        // 白色的线性渐变
+        var whiteGradient = this.colorSpectrumContext.createLinearGradient(0, 0, DEFAULT_SWATCHES_BAND_WIDTH, 0)
+        whiteGradient.addColorStop(0, Color(255u8, 255u8, 255u8, alpha: 1.0))
+        whiteGradient.addColorStop(1.0, Color(255u8, 255u8, 255u8, alpha: 0.0))
+        this.colorSpectrumContext.fillStyle(whiteGradient)
+        this.colorSpectrumContext.fillRect(0, 0, DEFAULT_SWATCHES_BAND_WIDTH, DEFAULT_SWATCHES_BAND_WIDTH)
+
+        // 黑色的线性渐变
+        var blackGradient = this.colorSpectrumContext.createLinearGradient(0, 0, 0, DEFAULT_SWATCHES_BAND_WIDTH)
+        blackGradient.addColorStop(0.0, Color(0u8, 0u8, 0u8, alpha: 0.0))
+        blackGradient.addColorStop(1.0, Color(0u8, 0u8, 0u8, alpha: 1.0))
+        this.colorSpectrumContext.fillStyle(blackGradient)
+        this.colorSpectrumContext.fillRect(0, 0, DEFAULT_SWATCHES_BAND_WIDTH, DEFAULT_SWATCHES_BAND_WIDTH)
+    }
+
+    // 渲染右侧颜色棒
+    func renderHueSpectrum() {
+        var hueGradient = this.hueSpectrumContext.createLinearGradient(0, 0, 0, DEFAULT_SWATCHES_BAND_WIDTH)
+        hueGradient.addColorStop(0.00, Color(255u8, 0u8, 0u8, alpha: 1.0))
+        hueGradient.addColorStop(0.17, Color(250u8, 0u8, 255u8, alpha: 1.0))
+        hueGradient.addColorStop(0.33, Color(5u8, 0u8, 255u8, alpha: 1.0))
+        hueGradient.addColorStop(0.50, Color(0u8, 255u8, 255u8, alpha: 1.0))
+        hueGradient.addColorStop(0.67, Color(5u8, 255u8, 0u8, alpha: 1.0))
+        hueGradient.addColorStop(0.83, Color(250u8, 255u8, 0u8, alpha: 1.0))
+        hueGradient.addColorStop(1.00, Color(255u8, 0u8, 4u8, alpha: 1.0))
+        this.hueSpectrumContext.fillStyle(hueGradient)
+        this.hueSpectrumContext.fillRect(0, 0, SWATCH_BLOCK_SIZE, DEFAULT_SWATCHES_BAND_WIDTH)
+    }
+
+    func hueButtonDragHandler(e: DragInfo) {
+        var position: Position = e.dragEvent
+        AppLog.info("hueButton: ${position.y.toString()}")
+        AppLog.info("hueButton: ${position.x.toString()}")
+    }
+
+    // 渲染色彩选择方块
+    func reRenderCanvas(color: Color) {
+        this.currentColor = color
+    }
+
+    // 顶部色块
+    @Builder
+    func createSwatchBlock(color!: Color) {
+        Row().size(width: SWATCH_BLOCK_SIZE, height: SWATCH_BLOCK_SIZE)
+        .backgroundColor(color)
+        .borderRadius(SWATCH_BLOCK_BORDER_RADIUS)
+        .borderWidth(SWATCH_BLOCK_BORDER_WIDTH)
+        .borderColor(0x708b93)
+        .onClick({
+            e => this.currentColor = color
+        })
+    }
+
+    func build() {
+        Column(ITEM_GRID_SIZE) {
+            Row(ITEM_GRID_SIZE) {
+                Column(SWATCH_BLOCK_GRID_SIZE) {
+                    Row(SWATCH_BLOCK_GRID_SIZE) {
+                        createSwatchBlock(color: this.defualtSwatches[0])
+                        createSwatchBlock(color: this.defualtSwatches[1])
+                        createSwatchBlock(color: this.defualtSwatches[2])
+                        createSwatchBlock(color: this.defualtSwatches[3])
+                        createSwatchBlock(color: this.defualtSwatches[4])
+                        createSwatchBlock(color: this.defualtSwatches[5])
+                    }
+
+                    Row(SWATCH_BLOCK_GRID_SIZE) {
+                        createSwatchBlock(color: this.defualtSwatches[6])
+                        createSwatchBlock(color: this.defualtSwatches[7])
+                        createSwatchBlock(color: this.defualtSwatches[8])
+                        createSwatchBlock(color: this.defualtSwatches[9])
+                        createSwatchBlock(color: this.defualtSwatches[10])
+                        createSwatchBlock(color: this.defualtSwatches[11])
+                    }
+                }.width(DEFAULT_SWATCHES_BAND_WIDTH).height(DEFAULT_SWATCHES_BAND_HEIGHT)
+
+                Column() {
+                    Text("Alpha")
+                }.width(DEFAULT_SWATCHES_BAND_HEIGHT).height(DEFAULT_SWATCHES_BAND_HEIGHT)
+                .borderRadius(6.fp)
+                .borderWidth(SWATCH_BLOCK_BORDER_WIDTH).borderColor(0x708b93)
+                .justifyContent(FlexAlign.Center)
+            }
+
+            Row(ITEM_GRID_SIZE){
+                Canvas(this.colorSpectrumContext)
+                .width(DEFAULT_SWATCHES_BAND_WIDTH)
+                .height(DEFAULT_SWATCHES_BAND_WIDTH)
+                .backgroundColor(this.currentColor)
+                .onReady({
+                    => this.renderColorSpectrum()
+                })
+
+                Row(){
+                    Slider(
+                        value: 0.0,
+                        min: 0.0,
+                        max: 100.0,
+                        step: 1.0,
+                        direction: Axis.Vertical,
+                        style: SliderStyle.InSet
+                    ).blockColor(0xffffff)
+                    .trackColor(Color(0u8, 0u8, 0u8, alpha: 0.0))
+                    .selectedColor(Color(0u8, 0u8, 0u8, alpha: 0.0))
+                    .height(DEFAULT_SWATCHES_BAND_WIDTH)
+                }.width(DEFAULT_SWATCHES_BAND_HEIGHT)
+                .height(DEFAULT_SWATCHES_BAND_WIDTH)
+                .justifyContent(FlexAlign.Center)
+                .borderWidth(1)
+            }
+        }.padding(10)
+    }
+}
