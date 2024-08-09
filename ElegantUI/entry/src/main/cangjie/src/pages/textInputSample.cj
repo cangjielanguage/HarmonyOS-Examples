@@ -85,9 +85,8 @@ class TextInputView {
                                 title: "BackgroundColor"
                             )
                         }
-                    }.scrollable(ScrollDirection.Vertical)
-                    .height(300)
-                    .padding(bottom: 50)
+                    }.playgound()
+                    .height(500)
                 }.section()
             }.pageContainer()
         }

@@ -8,6 +8,8 @@ import ohos.state_manage.*
 import ohos.component.*
 import ohos.state_macro_manage.*
 import ohos_app_cangjie_entry.utils.*
+import std.sync.Timer
+import std.time.Duration
 
 @Component
 public class SwatchBlock {
@@ -73,10 +75,21 @@ public class ColorPicker {
 
     @State var visibility: Visibility = Visibility.None
 
+    @State var opacity: Float64 = 0.0
+
+    var timer: Option<Timer> = None
+
     func onVisibleChange() {
         if (this.visible) {
-            this.visibility = Visibility.Visible
+            this.timer = Timer.once(Duration.second * 0.8, { =>
+                        this.visibility = Visibility.Visible
+                        this.opacity = 1.0
+                    })
         } else {
+            if (this.timer.isSome()) {
+                this.timer.getOrThrow().cancel()
+            }
+            this.opacity = 0.0
             this.visibility = Visibility.None
         }
     }
@@ -84,12 +97,13 @@ public class ColorPicker {
     // 色块
     @Builder
     func createSwatchBlock(color: UInt32, backgroundColor!: UInt32 = COLOR_LIGHT) {
-        Row().animationStart(animation)
+        Row().animationStart(colorPickerAnimation)
         .size(width: 50, height: 50)
         .backgroundColor(color)
         .borderRadius(10.fp)
         .borderWidth(2)
         .borderColor(backgroundColor)
+        .opacity(opacity)
         .animationEnd()
         .onClick({
             e => selectedColor = color

@@ -15,12 +15,12 @@ import std.collection.ArrayList
 public class IndexTab {
     let dataSource = MyDataSource<(String, String)>(
         ArrayList<(String, String)>([
-            ("仓颉",
-                "仓颉编程语言是一款面向全场景智能的新一代编程语言，主打原生智能化、天生全场景、高性能、强安全。融入鸿蒙生态，为开发者提供良好的编程体验。"),
-            ("ArkUI",
-                "ArkUI是一套构建分布式应用界面的声明式UI开发框架。它使用简洁的UI信息语法、丰富的UI组件、以及实时界面预览工具，帮助您提升HarmonyOS应用界面开发效率30%。您只需使用一套ArkTS API，就能在多个HarmonyOS设备上提供生动而流畅的用户界面体验。"),
-            ("DevEco Studio",
-                "面向HarmonyOS应用及元服务开发者提供的集成开发环境(IDE)， 助力高效开发。")
+            ("原生智能化",
+                "内嵌AgentDSL的编程框架，自然语言&编程语言有机融合；多Agent协同，简化符号表达，模式自由组合，支持各类智能应用开发。"),
+            ("天生全场景",
+                "轻量化可缩放运行时，模块化分层设计，内存再小也能装得下；全场景领域扩展，元编程和eDSL技术，支持面向领域声明式开发。"),
+            ("高性能",
+                "终端场景首款全并发 GC ，应用线程更流畅，响应更快。轻量化线程，并发性能更好，开销更少。")
         ])
     )
 
@@ -49,6 +49,7 @@ public class IndexTab {
                 .animationDuration(400)  // 滑动动画时长
             }.borderWidth(1).borderColor(0xe0e0e0)
         }.card().width(100.percent).padding(10)
+        .redirect("TabsView")
     }
 }
 

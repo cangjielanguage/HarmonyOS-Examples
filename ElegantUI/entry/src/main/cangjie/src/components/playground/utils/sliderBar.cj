@@ -50,7 +50,8 @@ public class SliderBar {
                 labelText(title)
 
                 Text("${value}")
-            }.onClick({ e: ClickEvent => this.onVisible() })
+            }.padding(top:10, bottom: 10)
+            .onClick({ e: ClickEvent => this.onVisible() })
 
             Column() {
                 valueSlider(

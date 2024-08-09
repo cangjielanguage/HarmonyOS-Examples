@@ -151,5 +151,6 @@ public class IndexMusicPlayer {
                 .alignItems(HorizontalAlign.Start)
             }.width(100.percent).shadow(radius: 20, color: Color(0xb2afb0))
         }.card().width(100.percent)
+        .redirect("SliderView")
     }
 }
