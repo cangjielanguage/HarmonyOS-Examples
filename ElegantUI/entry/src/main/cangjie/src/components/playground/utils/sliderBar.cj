@@ -10,7 +10,6 @@ import ohos.state_macro_manage.*
 
 // 滑块的设置
 public struct SliderParams {
-
     public SliderParams(
         let min: Float64,
         let max: Float64,

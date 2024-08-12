@@ -14,19 +14,25 @@ import ohos_app_cangjie_entry.utils.*
 @Entry
 @Component
 class TextInputView {
-
+    // 字体颜色
     @State var fontColor: UInt32 = COLOR_BLACK
 
+    // 字体大小
     @State var fontSize: Int64 = 16
 
+    // 文本对齐方式
     @State var textAlign: TextAlign = TextAlign.Start
 
+    // 最大行数
     @State var maxLength: Int64 = 20
 
+    // 输入模式
     @State var inputType: InputType = InputType.Normal
 
+    // 边框圆角
     @State var borderRadius: Int64 = 0
 
+    // 背景颜色
     @State var backgroundColor: UInt32 = COLOR_WHITE
 
     func build() {

@@ -16,19 +16,25 @@ import cj_res_entry.app
 @Entry
 @Component
 class TabsView {
-
+    // TabBar的位置
     @State var barPosition: BarPosition = BarPosition.Start
 
+    // 是否垂直
     @State var vertical: Bool = false
 
+    // 是否可以滑动
     @State var scrollable: Bool = true
 
+    // TabBar的模式
     @State var barMode: BarMode = BarMode.Fixed
 
+    // 宽度
     @State var barWidth: Int64 = 300
 
+    // 高度
     @State var barHeight: Int64 = 50
 
+    // 动画持续时间
     @State var animationDuration: Int64 = 400
 
     let dataSource = MyDataSource<(String, String)>(

@@ -14,6 +14,7 @@ import ohos_app_cangjie_entry.components.playground.utils.*
 @Entry
 @Component
 class ButtonView {
+    // 字体大小
     @State var fontSize: Int64 = 16
 
     // 字体颜色
