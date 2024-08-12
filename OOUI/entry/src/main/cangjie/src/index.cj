@@ -26,9 +26,9 @@ class MyView {
     func build() {
         Column() {
             Column().position(x: 0, y: -200)
-            .width(100.percent)
-            .height(150.percent)
-            .backgroundColor(0xf2f7ff)
+                .width(100.percent)
+                .height(150.percent)
+                .backgroundColor(0xf2f7ff)
 
             Row() {
                 Avatar(src: @r(app.media.avatar_01), size: 30)
@@ -57,12 +57,13 @@ class MyView {
                 if (activeInd == 0) {
                     ChatList()
                 }
-            }.layoutWeight(1)
+            }.scrollable(ScrollDirection.Vertical)
+            .height(680)
+            .padding(bottom: 60)
 
             Row() {
                 TabBar(activeInd: activeInd, onChange: tabOnChange)
-
-            }.translateY(40)
+            }
         }
     }
 }

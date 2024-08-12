@@ -60,7 +60,6 @@ public class ChatList {
                 })
             }.padding(left: 20, right: 20)
             .backgroundColor(0xffffff)
-
         }.width(100.percent)
         .height(100.percent)
     }

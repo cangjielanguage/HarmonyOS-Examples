@@ -24,11 +24,11 @@ public func ChatListItem(
     onClick!: ((Chat, User)) -> Unit
 ) {
     Row() {
-            Avatar(src: src)
+            Avatar(src: src, size: 50)
 
             Column() {
                 Row() {
-                    Text(name).fontSize(20).textOverflow(TextOverflow.Ellipsis)
+                    Text(name).fontSize(18).textOverflow(TextOverflow.Ellipsis)
                     .maxLines(1).layoutWeight(1)
 
                     Text(time).fontSize(12).fontColor(COLOR_SECONDARY)
@@ -44,6 +44,7 @@ public func ChatListItem(
                 }.justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
             }.layoutWeight(1).margin(left: 10)
         }.padding(top: 10, bottom: 10)
+        .margin(top: 5)
     .onClick({ e:ClickEvent => onClick(bindItem)})
 }
 
