@@ -8,7 +8,6 @@ import ohos.component.*
 import ohos_app_cangjie_entry.utils.*
 
 extend Column {
-
     // 操作面板的容器
     func pageContainer() {
         this.width(100.percent).padding(top: CONTAINER_PADDING_TOP, left: CONTAINER_PADDING_LEFT,

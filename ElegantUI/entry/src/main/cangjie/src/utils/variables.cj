@@ -15,7 +15,7 @@ public const CARD_GRID_SIZE = 20
 // 组件之间的距离
 public const ITEM_GRID_SIZE = 10
 
-// 颜色
+// 黑白
 public const COLOR_WHITE: UInt32 = 0xffffff
 public const COLOR_GRAY_100: UInt32 =  0xf8f9fa
 public const COLOR_GRAY_200: UInt32 =  0xe9ecef
@@ -28,8 +28,7 @@ public const COLOR_GRAY_800: UInt32 =  0x343a40
 public const COLOR_GRAY_900: UInt32 =  0x212529
 public const COLOR_BLACK: UInt32 = 0x000000
 
-
-
+// 彩色
 public const COLOR_BLUE: UInt32 = 0x0d6efd
 public const COLOR_INDIGO: UInt32 = 0x6610f2
 public const COLOR_PURPLE: UInt32 = 0x6f42c1
@@ -43,8 +42,6 @@ public const COLOR_CYAN: UInt32 = 0x0dcaf0
 public const COLOR_GRAY: UInt32 = COLOR_GRAY_600
 public const COLOR_GRAY_DARK: UInt32 = COLOR_GRAY_800
 public const COLOR_LIGHT: UInt32 = COLOR_GRAY_100
-
-
 
 // 示例代码卡片的样式
 

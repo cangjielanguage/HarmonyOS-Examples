@@ -9,7 +9,7 @@ import ohos_app_cangjie_entry.components.index.*
 @Entry
 @Component
 class IndexView {
-
+    // 主页面渲染
     func build() {
         // 滚动组件,内部内容超越父组件的时候可以上下滚动
         Scroll() {
@@ -17,6 +17,7 @@ class IndexView {
             Column() {
                 // 标题
                 Text("Hello Cangjie").fontSize(40).margin(top: 50, bottom: 75)
+
                 Column(20) {
                     Row(20) {
                         // 文本Text

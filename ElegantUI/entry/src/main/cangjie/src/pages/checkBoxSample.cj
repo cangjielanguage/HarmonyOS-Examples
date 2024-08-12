@@ -15,11 +15,13 @@ import ohos_app_cangjie_entry.components.playground.utils.*
 @Entry
 @Component
 class CheckboxView {
-
+    // 选中状态
     @State var selected: Bool = false
 
+    // 选中的颜色
     @State var selectedColor: UInt32 = COLOR_BLUE
 
+    // 复选框的形状
     @State var shape: CheckBoxShape = CheckBoxShape.CIRCLE
 
     func build() {

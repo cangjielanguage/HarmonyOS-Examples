@@ -6,7 +6,6 @@ import std.collection.*
 internal import ohos.component.*
 
 public class MyDataSource<T> <: IDataSource<T> {
-
     public MyDataSource(let data_: ArrayList<T>) {}
 
     public var listenerOp: Option<DataChangeListener> = None
