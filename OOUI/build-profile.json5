@@ -1,0 +1,49 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/niyanxiang/.ohos/config/default_freechat__5aUfAN54g9c4ujt--BATkW7s0KSnqbrg1DXUi1-790=.cer",
+          "storePassword": "0000001BD2DD0EA0F2EB9C82EFC8FA8E91E66FD8D2F1EC2CDE3345D3D12F201152CC91A9F75F1517ADF8D8",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001BA2F9DCDA31718A04029F0683CB0B8A8C91AC27AB977017E2D7B447AEAAFF7102310618B1C7E652",
+          "profile": "/Users/niyanxiang/.ohos/config/default_freechat__5aUfAN54g9c4ujt--BATkW7s0KSnqbrg1DXUi1-790=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/niyanxiang/.ohos/config/default_freechat__5aUfAN54g9c4ujt--BATkW7s0KSnqbrg1DXUi1-790=.p12"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compatibleSdkVersion": "5.0.0(12)",
+        "runtimeOS": "HarmonyOS",
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}
