@@ -24,27 +24,27 @@ public func ChatListItem(
     onClick!: ((Chat, User)) -> Unit
 ) {
     Row() {
-            Avatar(src: src, size: 50)
+        Avatar(src: src, size: 50)
 
-            Column() {
-                Row() {
-                    Text(name).fontSize(18).textOverflow(TextOverflow.Ellipsis)
-                    .maxLines(1).layoutWeight(1)
+        Column() {
+            Row() {
+                Text(name).fontSize(18).textOverflow(TextOverflow.Ellipsis)
+                .maxLines(1).layoutWeight(1)
 
-                    Text(time).fontSize(12).fontColor(COLOR_SECONDARY)
-                    .width(80).textAlign(TextAlign.End)
-                }.justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Bottom)
-                .margin(bottom: 5)
-                Row() {
-                    Text(msg).fontSize(14).fontColor(COLOR_SECONDARY)
-                    .textOverflow(TextOverflow.Ellipsis)
-                    .maxLines(1).layoutWeight(1)
+                Text(time).fontSize(12).fontColor(COLOR_SECONDARY)
+                .width(80).textAlign(TextAlign.End)
+            }.justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Bottom)
+            .margin(bottom: 5)
+            Row() {
+                Text(msg).fontSize(14).fontColor(COLOR_SECONDARY)
+                .textOverflow(TextOverflow.Ellipsis)
+                .maxLines(1).layoutWeight(1)
 
-                    MBadge(count: count)
-                }.justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
-            }.layoutWeight(1).margin(left: 10)
-        }.padding(top: 10, bottom: 10)
-        .margin(top: 5)
+                MBadge(count: count)
+            }.justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
+        }.layoutWeight(1).margin(left: 10)
+    }.padding(top: 10, bottom: 10)
+    .margin(top: 5)
     .onClick({ e:ClickEvent => onClick(bindItem)})
 }
 

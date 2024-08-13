@@ -15,10 +15,8 @@ import ohos_app_cangjie_entry.mock.*
 
 @Component
 public class ChatList {
-
-    func privateChatOnClick(target: (Chat, User)) {
-
-    }
+    // 聊天项点击的回调
+    func privateChatOnClick(target: (Chat, User)) {}
 
     let tabsController: TabsController = TabsController()
 

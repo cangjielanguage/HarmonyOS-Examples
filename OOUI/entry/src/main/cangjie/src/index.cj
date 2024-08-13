@@ -16,7 +16,7 @@ import ohos_app_cangjie_entry.components.chat.*
 @Entry
 @Component
 class MyView {
-
+    // 当前选中的tab的Index
     @State var activeInd: Int64 = 0
 
     func tabOnChange(ind: Int64) {
