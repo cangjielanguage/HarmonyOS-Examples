@@ -7,7 +7,6 @@ import ohos.base.*
 import ohos.component.*
 
 public class MyDataSource<T> <: IDataSource<T> {
-
     public MyDataSource(let data: Array<T>) {}
 
     public var listenerOp: Option<DataChangeListener> = None

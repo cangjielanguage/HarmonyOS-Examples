@@ -4,3 +4,4 @@
 
 ## 效果预览
 
+![](./screenshots/index_chat.jpg)

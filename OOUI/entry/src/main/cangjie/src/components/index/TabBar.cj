@@ -17,11 +17,13 @@ class TabData {
 
 @Component
 public class TabBtn{
-
+    // 图标
     @Prop var src: CJResource
 
+    // 标题
     @Prop var title: String
 
+    // 字体和图标的颜色
     @Prop var color: UInt32
 
     func build() {
@@ -36,7 +38,6 @@ public class TabBtn{
 
 @Component
 public class TabBar {
-
     // 当前活跃的Tab的序号
     @Link var activeInd: Int64
 
@@ -50,6 +51,7 @@ public class TabBar {
             TabData(@r(app.media.associates), "联系人"),
             TabData(@r(app.media.dynamic), "动态")
         ])
+
     func build() {
         Row() {
             ForEach(dataSource, itemGeneratorFunc: { elem: TabData, index: Int64 =>

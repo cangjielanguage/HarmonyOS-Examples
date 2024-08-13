@@ -11,8 +11,5 @@ import ohos.state_macro_manage.*
 @Entry
 @Component
 class FriendView {
-
-    func build() {
-
-    }
+    func build() {}
 }
