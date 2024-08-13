@@ -4,4 +4,4 @@
 
 ## 效果预览
 
-![](./screenshots/index_chat.jpg)
+<img src="./screenshots/index_chat.jpg" width="50%">
