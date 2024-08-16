@@ -128,6 +128,7 @@ class MyView {
                     } else if (let Some(c) <- getCircle((opX, opY), circleList)) {
                         // 点击位置在圆上
                         if (let Some((c1, c2)) <- get2Circle((opX, opY), circleList)) {
+                            // 两圆交点
                             let i = intersection(c1, c2)
                             let x0 = i[0].x
                             let y0 = i[0].y
@@ -148,7 +149,7 @@ class MyView {
                             c2.p.follower.append(newPoint)
                             pointList.append(newPoint)
                         } else {
-                            // 一个圆上
+                            // 吸附在圆上
                             let theta = atan2(opX - c.center.x, opY - c.center.y)
                             let newPoint = DPoint(x: c.center.x + c.r * cos(theta), y: c.center.y + c.r * sin(theta))
                             newPoint.rule = 1
@@ -159,9 +160,11 @@ class MyView {
                             c.p.follower.append(newPoint)
                         }
                     } else {
+                        // 自由点
                         pointList.append(DPoint(x: opX, y: opY))
                     }
                 } else if (current == 2) {
+                    // 获取两个点构造圆
                     opX = event.x
                     opY = event.y
                     if (let Some(obj) <- getPoint((opX, opY), pointList)) {
