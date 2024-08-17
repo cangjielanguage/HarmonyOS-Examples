@@ -294,7 +294,6 @@ func 交点(l: 直线, c: 圆): Array<点> {
     }
 }
 
-// 计算两个圆的交点
 public func 交点(c1: 圆, c2: 圆): Array<点> {
     let r1 = c1.半径
     let r2 = c2.半径
@@ -316,14 +315,8 @@ public func 交点(c1: 圆, c2: 圆): Array<点> {
         let d1 = 距离(l, c1.圆心)
         let step = sqrt(r1 ** 2 - d1 ** 2)
         let p = 投影(c1.圆心, l)
-        let p1 = p + step * l.方向()
-        let p2 = p - step * l.方向()
-        //        确保 p1为c1c2顺时针旋转得到的第一个点
-        if (atan2(c2.圆心 - c1.圆心, p1 - c1.圆心) < Float64.PI) {
-            return [p1, p2]
-        } else {
-            return [p2, p1]
-        }
+        let 方向 = (c2.圆心 - c1.圆心).标准化().旋转(Float64.PI / 2.0)
+        return [p + step * 方向, p - step * 方向]
     }
 }
 

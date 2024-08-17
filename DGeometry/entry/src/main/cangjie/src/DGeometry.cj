@@ -138,7 +138,8 @@ func get2Circle(pos: (Float64, Float64), circleList: ArrayList<DCircle>): Option
     }
 }
 
-func intersection(c1: DCircle, c2: DCircle): Array<点> {
+// 计算两个圆的交点，复用Geometry.cj中的函数
+func 交点(c1: DCircle, c2: DCircle): Array<点> {
     let c11 = 圆(点(c1.center.x, c1.center.y), c1.r)
     let c21 = 圆(点(c2.center.x, c2.center.y), c2.r)
     return 交点(c11, c21)

@@ -100,8 +100,8 @@ class MyView {
                                     } else if (f.rule == 2) {
                                         // 在无交点时自动隐藏 f
                                         try {
-                                            f.x = intersection(f.c1.getOrThrow(), f.c2.getOrThrow())[f.pos].x
-                                            f.y = intersection(f.c1.getOrThrow(), f.c2.getOrThrow())[f.pos].y
+                                            f.x = 交点(f.c1.getOrThrow(), f.c2.getOrThrow())[f.pos].x
+                                            f.y = 交点(f.c1.getOrThrow(), f.c2.getOrThrow())[f.pos].y
                                             f.visible = true
                                         } catch (e: Exception) {
                                             f.visible = false
@@ -129,7 +129,7 @@ class MyView {
                         // 点击位置在圆上
                         if (let Some((c1, c2)) <- get2Circle((opX, opY), circleList)) {
                             // 两圆交点
-                            let i = intersection(c1, c2)
+                            let i = 交点(c1, c2)
                             let x0 = i[0].x
                             let y0 = i[0].y
                             let x1 = i[1].x
