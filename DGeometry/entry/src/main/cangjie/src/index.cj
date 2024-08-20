@@ -14,7 +14,7 @@ class MyView {
     var obj: Option<DPoint> = Option<DPoint>.None
     // tmpPoint用于临时存储
     var tmpPoint: ArrayList<DPoint> = ArrayList<DPoint>()
-    @State // current用于切换不同的功能
+    @State // current用于切换不同的功能: 0, 1, 2, 3分别对应["移动", "绘点", "绘圆", "双击清空"]
     var current = 0
     @State
     var pointList: ObservedArrayList<DPoint> = ObservedArrayList<DPoint>()
@@ -25,8 +25,9 @@ class MyView {
     func build() {
         Column {
             功能按钮(pointList: pointList, circleList: circleList, current: current, index: index)
+            // 由于Shape内限制使用自定义组件，故只能全部放到这里
             Shape() {
-                // 由于Shape内限制使用自定义组件，故只能全部放到这里
+                // 绘制pointList
                 ForEach(
                     pointList,
                     {
@@ -54,6 +55,7 @@ class MyView {
                         }
                     }
                 )
+                // 绘制circleList
                 ForEach(
                     // 临时解决方案,
                     // 理论上应该声明circleList为ObservedArrayList, 然后放到ForEach内。
@@ -71,20 +73,13 @@ class MyView {
                 // 触摸事件处理动态几何交互
                 {
                 event: TouchEvent => if (current == 0) {
-                    // (x, y) 为刚开始触摸时的坐标
-                    let x = event.touches[0].x
-                    let y = event.touches[0].y
                     if (event.eventType.toString() == "Down") {
                         // 获取触摸开始时的点，保存到obj中
-                        obj = getPoint((x, y), pointList)
+                        obj = getPoint(( event.touches[0].x, event.touches[0].y), pointList)
                     } else if (event.eventType.toString() == "Move") {
                         // 在手指移动过程中自动更新触摸到的点的位置
                         if (let Some(p) <- obj) {
                             点更新(p, event.touches[0].x, event.touches[0].y)
-                        } else {
-                            // 此时没有选中任何点，采取平移策略
-                            let dx = event.touches[0].x - x
-                            let dy = event.touches[0].y - y
                         }
                     }
                 }
@@ -138,11 +133,6 @@ class 功能按钮 {
             )
         }.zIndex(10)
     }
-}
-
-func 移点(event: TouchEvent, pointList: ObservedArrayList<DPoint>) {
-    let x = event.touches[0].x
-    let y = event.touches[0].y
 }
 
 // 根据触摸坐标(x, y)实时更新点p的坐标
@@ -237,7 +227,7 @@ func 绘点(event: ClickEvent, pointList: ObservedArrayList<DPoint>, circleList:
     }
 }
 
-// 收集两个被点击的点，然后构造圆
+// 等到用户点击两个点，然后构造圆
 func 绘圆(event: ClickEvent, tmpPoint: ArrayList<DPoint>, pointList: ObservedArrayList<DPoint>,
     circleList: ArrayList<DCircle>, index: ObservedArrayList<Int64>) {
     // 收集两个点
