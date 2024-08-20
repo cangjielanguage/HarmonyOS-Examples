@@ -11,7 +11,7 @@ import std.math.*
 import std.collection.*
 
 // D = Dynamic
-
+// 点的默认半径
 const pointRadius = 5.0
 
 extend DCircle <: ToString {
@@ -27,20 +27,19 @@ public class DPoint {
     @Publish
     var y: Float64 = 0.0
 
-    //    当前支持设置为0,1,2
-    //    0 表示该点可自由移动
-    var rule = 0
     // 显隐控制
     @Publish var visible = true
+    // 记录受该点影响的其它点，用于动态更新
+    var follower: ArrayList<DPoint> = ArrayList<DPoint>()
 
-    //    rule = 1 表示点在圆上，theCircle为点所在圆，theDeg为度数
+    // rule取值为0,1,2
+    // 默认值0表示该点为自由移动点
+    var rule = 0
+    //  rule = 1 表示点在圆上，theCircle为点所在圆，theDeg为该点相对于theCircle的度数
     @Publish
     var theCircle: Option<DCircle> = Option<DCircle>.None
     @Publish
     var theDeg: Option<Float64> = Option<Float64>.None
-
-    var follower: ArrayList<DPoint> = ArrayList<DPoint>()
-
     // rule = 2 表示点为两圆c1, c2的交点, pos = 0,1 表示选择第一个还是第二个交点
     var c1: Option<DCircle> = Option<DCircle>.None
     var c2: Option<DCircle> = Option<DCircle>.None
@@ -52,9 +51,11 @@ public class DCircle {
     @Publish
     var center: DPoint
 
+    // 圆上一点
     @Publish
     var p: DPoint
 
+    // 半径
     prop r: Float64 {
         get() {
             return sqrt((p.x - center.x) ** 2 + (p.y - center.y) ** 2)
@@ -62,7 +63,8 @@ public class DCircle {
     }
 }
 
-// 默认事件无法满足要求,需要自行定义,并且绑定到Shape上并捕捉
+// 默认事件无法满足要求,需要自行定义并且绑定到Shape然后自行使用下面的三个函数处理
+// 获取离pos最近的点(< 20.0)，否则为None
 func getPoint(pos: (Float64, Float64), pointList: ObservedArrayList<DPoint>): Option<DPoint> {
     let x = pos[0]
     let y = pos[1]
@@ -83,7 +85,7 @@ func getPoint(pos: (Float64, Float64), pointList: ObservedArrayList<DPoint>): Op
         return pointList[minPosition]
     }
 }
-
+// 获取离pos最近的圆(<20.0)，否则为None
 func getCircle(pos: (Float64, Float64), circleList: ArrayList<DCircle>): Option<DCircle> {
     if (circleList.size == 0) {
         return None
@@ -110,7 +112,7 @@ func getCircle(pos: (Float64, Float64), circleList: ArrayList<DCircle>): Option<
     }
 }
 
-// 获取两个最近的圆
+// 获取离点击点最近的两个圆，
 func get2Circle(pos: (Float64, Float64), circleList: ArrayList<DCircle>): Option<(DCircle, DCircle)> {
     if (circleList.size == 0) {
         return None
@@ -119,8 +121,8 @@ func get2Circle(pos: (Float64, Float64), circleList: ArrayList<DCircle>): Option
     let x = pos[0]
     let y = pos[1]
 
-    var minPosition = ArrayList<Int64>()
-    var minDistance = 20.0
+    let minPosition = ArrayList<Int64>()
+    let minDistance = 20.0
 
     for (i in 0..circleList.size) {
         let c = circleList[i].center

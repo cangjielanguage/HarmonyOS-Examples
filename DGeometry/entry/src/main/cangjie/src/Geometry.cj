@@ -14,11 +14,11 @@ const 误差 = 0.0001
 public func 约等于(a: Float64, b: Float64): Bool {
     return abs(a - b) < 误差
 }
-
+// 注意：角度函数的方向由坐标轴的定向决定
 /**
  * @param a: 横坐标
  * @param b: 纵坐标
- * @brief 返回点(a,b)和x轴正向形成的角度（顺时针）
+ * @brief 返回点(a,b)和x轴正向形成的角度
  */
 public func atan2(a: Float64, b: Float64): Float64 {
     let d = sqrt(a ** 2 + b ** 2)
@@ -36,7 +36,7 @@ public func atan2(p: 点): Float64 {
     return atan2(p.x, p.y)
 }
 
-// op顺时针绕到oq的角度
+// op绕到oq的角度
 public func atan2(p: 点, q: 点) {
     if (atan2(p) < atan2(q)) {
         return atan2(q) - atan2(p)
@@ -81,7 +81,7 @@ extend Float64 {
     }
 }
 
-// 二维点，但同时也是向量
+// 二维点，但同时也被当作二维向量定义了加减乘除
 public class 点 <: ToString {
     var x: Float64
     var y: Float64
@@ -118,6 +118,7 @@ public class 点 <: ToString {
         return 点(x / num, y / num)
     }
 
+    // 归一
     func 标准化(): 点 {
         if (abs(x) < 误差 && abs(y) < 误差) {
             return this
@@ -293,7 +294,7 @@ func 交点(l: 直线, c: 圆): Array<点> {
         return [p + s * l.方向(), p - s * l.方向()]
     }
 }
-
+// 两圆交点，按照与c1c2的圆心连线所成角度排序
 public func 交点(c1: 圆, c2: 圆): Array<点> {
     let r1 = c1.半径
     let r2 = c2.半径
@@ -305,17 +306,17 @@ public func 交点(c1: 圆, c2: 圆): Array<点> {
     // 交线方程c1 - c2 = a*x+b*y+c
     let (a, b, c) = (2.0 * (a2 - a1), 2.0 * (b2 - b1), a1 ** 2 + b1 ** 2 - a2 ** 2 - b2 ** 2 - r1 ** 2 + r2 ** 2)
     let l = 直线(a, b, c)
-    if (d > r1 + r2) {
+    if (d > r1 + r2 || d < abs(r1 - r2)) {
         return []
     } else if (约等于(d, r1 + r2)) {
         return [投影(c1.圆心, l)]
-    } else if (约等于(d, r1 - r2)) {
+    } else if (约等于(d, abs(r1 - r2))) {
         return [投影(c1.圆心, l)]
     } else {
         let d1 = 距离(l, c1.圆心)
         let step = sqrt(r1 ** 2 - d1 ** 2)
         let p = 投影(c1.圆心, l)
-        let 方向 = (c2.圆心 - c1.圆心).标准化().旋转(Float64.PI / 2.0)
+        let 方向 = (c2.圆心 - c1.圆心).标准化().旋转(90.度)
         return [p + step * 方向, p - step * 方向]
     }
 }
