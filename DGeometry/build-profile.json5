@@ -1,0 +1,49 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\zheng\\.ohos\\config\\default_DGeometry_KiAWH7sgxuR7SM7ekbOBC8UXOFJQAQJnujl8NvL_-CY=.cer",
+          "storePassword": "0000001AD3053DD2397FB3E9C2ECCCF7B781549819BE196979D5F404B353033F71A82CD48BC18EB64A0A",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001A99069D4BA5337FDA93BBBEF7D1869D84963937D8A92797C99E2FA65F05DF49243EA1E68CB6DE",
+          "profile": "C:\\Users\\zheng\\.ohos\\config\\default_DGeometry_KiAWH7sgxuR7SM7ekbOBC8UXOFJQAQJnujl8NvL_-CY=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\zheng\\.ohos\\config\\default_DGeometry_KiAWH7sgxuR7SM7ekbOBC8UXOFJQAQJnujl8NvL_-CY=.p12"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compatibleSdkVersion": "5.0.0(12)",
+        "runtimeOS": "HarmonyOS",
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}
