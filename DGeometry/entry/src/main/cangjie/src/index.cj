@@ -75,7 +75,7 @@ class MyView {
                 event: TouchEvent => if (current == 0) {
                     if (event.eventType.toString() == "Down") {
                         // 获取触摸开始时的点，保存到obj中
-                        obj = getPoint(( event.touches[0].x, event.touches[0].y), pointList)
+                        obj = getPoint((event.touches[0].x, event.touches[0].y), pointList)
                     } else if (event.eventType.toString() == "Move") {
                         // 在手指移动过程中自动更新触摸到的点的位置
                         if (let Some(p) <- obj) {
@@ -136,7 +136,7 @@ class 功能按钮 {
 }
 
 // 根据触摸坐标(x, y)实时更新点p的坐标
-func 点更新(p: DPoint, x: Float64, y: Float64) {
+func 点更新(p: DPoint, x: Float64, y: Float64): Unit {
     match (p.rule) {
         // 自由点直接更新坐标
         case 0 =>
@@ -162,6 +162,7 @@ func 点更新(p: DPoint, x: Float64, y: Float64) {
                         f.visible = false
                     }
                 }
+            点更新(f, f.x, f.y)
             }
         // 圆上的点更新时不可脱离圆
         case 1 => if (let Some(c) <- p.theCircle) {

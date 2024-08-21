@@ -112,7 +112,7 @@ func getCircle(pos: (Float64, Float64), circleList: ArrayList<DCircle>): Option<
     }
 }
 
-// 获取离点击点最近的两个圆，
+// 获取离点击点最近的两个圆，若点积点不在两个圆旁边，则返回None
 func get2Circle(pos: (Float64, Float64), circleList: ArrayList<DCircle>): Option<(DCircle, DCircle)> {
     if (circleList.size == 0) {
         return None
