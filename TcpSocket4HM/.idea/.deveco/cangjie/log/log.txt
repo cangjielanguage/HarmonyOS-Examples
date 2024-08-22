@@ -1,0 +1,283 @@
+2024-08-22 14:20:12 1724307612850:[Info]LSP Starting over stdin/stdout
+2024-08-22 14:20:14 1724307614853:[Info]receive message body:{"jsonrpc":"2.0","id":"1","method":"initialize","params":{"rootUri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/","initializationOptions":{"cangjieRootUri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie","multiModuleOption":{"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie":{"package_requires":{"path_option":["file:///Users/liuzian/.cangjie-sdk/5.0/cangjie/build/linux_ohos_aarch64_llvm/ohos","file:///Users/liuzian/.cangjie-sdk/5.0/cangjie/build/linux_ohos_aarch64_llvm/ng_macro/ohos","file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie","file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie"],"package_option":{}},"name":"ohos_app_cangjie_entry","requires":{"cj_res_entry":{"path":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/cj_res"}}},"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/cj_res":{"package_requires":{"path_option":[],"package_option":{}},"name":"cj_res_entry","requires":{}}},"cachePath":"/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/.idea/.deveco/cangjie","stdLibPathOption":"/Users/liuzian/Library/Application Support/Huawei/DevEcoStudio5.0/plugins/devecostudio-cangjie-plugin-mac-arm-5.0.3.700/lib/src","modulesHomeOption":"/Users/liuzian/.cangjie-sdk/5.0/cangjie/compiler"},"capabilities":{"workspace":{"applyEdit":true,"workspaceEdit":{},"didChangeWatchedFiles":{},"symbol":{"symbolKind":{"valueSet":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26]}},"executeCommand":{},"workspaceFolders":false,"configuration":false,"semanticTokens":{"refreshSupport":true}},"textDocument":{"synchronization":{"willSave":true,"willSaveWaitUntil":true,"didSave":true},"completion":{"completionItem":{"snippetSupport":true},"completionItemKind":{"valueSet":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]}},"hover":{},"signatureHelp":{},"references":{},"documentHighlight":{"dynamicRegistration":true},"formatting":{},"rangeFormatting":{},"onTypeFormatting":{},"definition":{},"implementation":{},"codeAction":{"codeActionLiteralSupport":{}},"documentLink":{},"rename":{"prepareSupport":true},"callHierarchy":{},"semanticTokens":{"tokenTypes":["namespace","type","class","enum","interface","struct","typeParameter","parameter","global_variable","variable","property","enumMember","event","function","method","macro","keyword","modifier","comment","string","number","regexp","operator","member","label","nonTypeTemplate","dependent"],"tokenModifiers":["declaration","definition","readonly","static","deprecated","abstract","async","modification","documentation","defaultLibrary"],"dynamicRegistration":true}}}}}
+2024-08-22 14:20:14 1724307614854:[Info]LD_LIBRARY_PATH is : /Users/liuzian/.cangjie-sdk/5.0/cangjie/compiler/runtime/lib/darwin_x86_64_llvm/libcangjie-runtime.dll
+2024-08-22 14:20:14 1724307614854:[Info]Load modules from (modulesHomeOption):/Users/liuzian/.cangjie-sdk/5.0/cangjie/compiler
+2024-08-22 14:20:14 1724307614855:[Info]cjcPath is /Users/liuzian/.cangjie-sdk/5.0/cangjie/compiler/bin/
+2024-08-22 14:20:15 1724307615006:[Warning]#### execute SetSourceCodeImportStatus start ####
+2024-08-22 14:20:15 1724307615006:[Warning]#### execute SetSourceCodeImportStatus end ####
+2024-08-22 14:20:15 1724307615006:[Warning]#### execute PerformParse start ####
+2024-08-22 14:20:15 1724307615008:[Warning]#### execute PerformParse end ####
+2024-08-22 14:20:15 1724307615008:[Warning]#### execute PerformConditionCompile start ####
+2024-08-22 14:20:15 1724307615008:[Warning]#### execute PerformConditionCompile end ####
+2024-08-22 14:20:15 1724307615008:[Warning]#### execute SetSourceCodeImportStatus start ####
+2024-08-22 14:20:15 1724307615008:[Warning]#### execute SetSourceCodeImportStatus end ####
+2024-08-22 14:20:15 1724307615008:[Warning]#### execute PerformParse start ####
+2024-08-22 14:20:15 1724307615008:[Warning]#### execute PerformParse end ####
+2024-08-22 14:20:15 1724307615008:[Warning]#### execute PerformConditionCompile start ####
+2024-08-22 14:20:15 1724307615008:[Warning]#### execute PerformConditionCompile end ####
+2024-08-22 14:20:15 1724307615008:[Warning]#### execute SetSourceCodeImportStatus start ####
+2024-08-22 14:20:15 1724307615008:[Warning]#### execute SetSourceCodeImportStatus end ####
+2024-08-22 14:20:15 1724307615008:[Warning]#### execute PerformParse start ####
+2024-08-22 14:20:15 1724307615009:[Warning]#### execute PerformParse end ####
+2024-08-22 14:20:15 1724307615009:[Warning]#### execute PerformConditionCompile start ####
+2024-08-22 14:20:15 1724307615009:[Warning]#### execute PerformConditionCompile end ####
+2024-08-22 14:20:15 1724307615009:[Warning]#### execute SetSourceCodeImportStatus start ####
+2024-08-22 14:20:15 1724307615009:[Warning]#### execute SetSourceCodeImportStatus end ####
+2024-08-22 14:20:15 1724307615010:[Warning]#### execute PerformParse start ####
+2024-08-22 14:20:15 1724307615012:[Warning]#### execute PerformParse end ####
+2024-08-22 14:20:15 1724307615012:[Warning]#### execute PerformConditionCompile start ####
+2024-08-22 14:20:15 1724307615012:[Warning]#### execute PerformConditionCompile end ####
+2024-08-22 14:20:15 1724307615012:[Warning]#### create thread 0 ####
+2024-08-22 14:20:15 1724307615012:[Warning]#### create thread 0 ####
+2024-08-22 14:20:15 1724307615012:[Warning]#### create thread 0 ####
+2024-08-22 14:20:15 1724307615012:[Warning]#### create thread 0 ####
+2024-08-22 14:20:15 1724307615017:[Warning]#### execute PerformImportPackage start ####
+2024-08-22 14:20:15 1724307615023:[Warning]#### execute PerformImportPackage end ####
+2024-08-22 14:20:15 1724307615023:[Warning]#### execute PerformMacroExpand start ####
+2024-08-22 14:20:15 1724307615024:[Warning]#### execute PerformMacroExpand end ####
+2024-08-22 14:20:15 1724307615024:[Warning]#### execute PerformSema start ####
+2024-08-22 14:20:15 1724307615028:[Warning]#### execute PerformImportPackage start ####
+2024-08-22 14:20:15 1724307615032:[Warning]#### execute PerformImportPackage start ####
+2024-08-22 14:20:15 1724307615033:[Warning]#### execute PerformImportPackage end ####
+2024-08-22 14:20:15 1724307615033:[Warning]#### execute PerformMacroExpand start ####
+2024-08-22 14:20:15 1724307615033:[Warning]#### execute PerformMacroExpand end ####
+2024-08-22 14:20:15 1724307615033:[Warning]#### execute PerformSema start ####
+2024-08-22 14:20:15 1724307615036:[Warning]#### execute PerformSema end ####
+2024-08-22 14:20:15 1724307615036:[Warning]#### execute DeleteASTLoaders start ####
+2024-08-22 14:20:15 1724307615036:[Warning]#### execute DeleteASTLoaders end ####
+2024-08-22 14:20:15 1724307615036:[Warning]#### execute ExportAST start ####
+2024-08-22 14:20:15 1724307615036:[Warning]#### execute ExportAST end ####
+2024-08-22 14:20:15 1724307615047:[Warning]#### execute PerformImportPackage end ####
+2024-08-22 14:20:15 1724307615047:[Warning]#### execute PerformMacroExpand start ####
+2024-08-22 14:20:15 1724307615047:[Warning]#### execute PerformMacroExpand end ####
+2024-08-22 14:20:15 1724307615047:[Warning]#### execute PerformSema start ####
+2024-08-22 14:20:15 1724307615051:[Warning]#### execute PerformSema end ####
+2024-08-22 14:20:15 1724307615052:[Warning]#### execute DeleteASTLoaders start ####
+2024-08-22 14:20:15 1724307615052:[Warning]#### execute DeleteASTLoaders end ####
+2024-08-22 14:20:15 1724307615052:[Warning]#### execute ExportAST start ####
+2024-08-22 14:20:15 1724307615052:[Warning]#### execute ExportAST end ####
+2024-08-22 14:20:15 1724307615059:[Warning]#### execute PerformSema end ####
+2024-08-22 14:20:15 1724307615059:[Warning]#### execute DeleteASTLoaders start ####
+2024-08-22 14:20:15 1724307615059:[Warning]#### execute DeleteASTLoaders end ####
+2024-08-22 14:20:15 1724307615059:[Warning]#### execute ExportAST start ####
+2024-08-22 14:20:15 1724307615062:[Warning]#### execute ExportAST end ####
+2024-08-22 14:20:15 1724307615072:[Warning]#### execute PerformImportPackage start ####
+2024-08-22 14:20:15 1724307615118:[Warning]#### execute PerformImportPackage end ####
+2024-08-22 14:20:15 1724307615118:[Warning]#### execute PerformMacroExpand start ####
+2024-08-22 14:20:15 1724307615260:[Warning]#### execute PerformMacroExpand end ####
+2024-08-22 14:20:15 1724307615260:[Warning]#### execute PerformSema start ####
+2024-08-22 14:20:15 1724307615289:[Warning]#### execute PerformSema end ####
+2024-08-22 14:20:15 1724307615289:[Warning]#### execute DeleteASTLoaders start ####
+2024-08-22 14:20:15 1724307615290:[Warning]#### execute DeleteASTLoaders end ####
+2024-08-22 14:20:15 1724307615290:[Warning]#### execute ExportAST start ####
+2024-08-22 14:20:15 1724307615290:[Warning]#### execute ExportAST end ####
+2024-08-22 14:20:15 1724307615292:[Warning]#### create thread 0 ####
+2024-08-22 14:20:15 1724307615292:[Warning]#### create thread 0 ####
+2024-08-22 14:20:15 1724307615292:[Warning]#### create thread 0 ####
+2024-08-22 14:20:15 1724307615292:[Warning]#### create thread 0 ####
+2024-08-22 14:20:15 1724307615293:[Info]send message body:{"id":"1","jsonrpc":"2.0","result":{"capabilities":{"breakpointsProvider":true,"callHierarchyProvider":true,"completionProvider":{"resolveProvider":false,"triggerCharacters":[".","`"]},"definitionProvider":true,"documentHighlightProvider":true,"documentLinkProvider":{"resolveProvider":true},"documentSymbolProvider":true,"hoverProvider":true,"referencesProvider":true,"renameProvider":{"prepareProvider":true},"semaHighlightProvider":true,"semanticTokensProvider":{"full":{"delta":true},"legend":{"tokenModifiers":["declaration","documentation","static","abstract","deprecated","async","readonly"],"tokenTypes":["comment","keyword","string","number","regexp","operator","namespace","type","struct","class","interface","enum","typeParameter","function","member","property","macro","variable","parameter","label"]},"range":false},"signatureHelpProvider":{"triggerCharacters":["(",","]},"textDocumentSync":2,"typeHierarchyProvider":true,"workspaceSymbolProvider":true},"serverInfo":{"name":"Cangjie language server","version":"1.0"}}}
+2024-08-22 14:20:15 1724307615294:[Info]receive message body:{"jsonrpc":"2.0","method":"initialized","params":{"editors":[{"uri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/README.md","selected":true}]}}
+2024-08-22 14:21:50 1724307710085:[Info]receive message body:{"jsonrpc":"2.0","id":"2","method":"shutdown","params":null}
+2024-08-22 14:21:50 1724307710085:[Info]send message body:{"id":"2","jsonrpc":"2.0","result":null}
+2024-08-22 14:21:50 1724307710086:[Info]receive message body:{"jsonrpc":"2.0","method":"exit","params":null}
+2024-08-22 14:21:50 1724307710186:[Info]LSP Starting over stdin/stdout
+2024-08-22 14:21:52 1724307712195:[Info]receive message body:{"jsonrpc":"2.0","id":"1","method":"initialize","params":{"rootUri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/","initializationOptions":{"cangjieRootUri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie","multiModuleOption":{"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie":{"package_requires":{"path_option":["file:///Users/liuzian/.cangjie-sdk/5.0/cangjie/build/linux_ohos_aarch64_llvm/ohos","file:///Users/liuzian/.cangjie-sdk/5.0/cangjie/build/linux_ohos_aarch64_llvm/ng_macro/ohos","file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie","file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie"],"package_option":{}},"name":"ohos_app_cangjie_entry","requires":{"cj_res_entry":{"path":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/cj_res"}}},"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/cj_res":{"package_requires":{"path_option":[],"package_option":{}},"name":"cj_res_entry","requires":{}}},"cachePath":"/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/.idea/.deveco/cangjie","stdLibPathOption":"/Users/liuzian/Library/Application Support/Huawei/DevEcoStudio5.0/plugins/devecostudio-cangjie-plugin-mac-arm-5.0.3.700/lib/src","modulesHomeOption":"/Users/liuzian/.cangjie-sdk/5.0/cangjie/compiler"},"capabilities":{"workspace":{"applyEdit":true,"workspaceEdit":{},"didChangeWatchedFiles":{},"symbol":{"symbolKind":{"valueSet":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26]}},"executeCommand":{},"workspaceFolders":false,"configuration":false,"semanticTokens":{"refreshSupport":true}},"textDocument":{"synchronization":{"willSave":true,"willSaveWaitUntil":true,"didSave":true},"completion":{"completionItem":{"snippetSupport":true},"completionItemKind":{"valueSet":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]}},"hover":{},"signatureHelp":{},"references":{},"documentHighlight":{"dynamicRegistration":true},"formatting":{},"rangeFormatting":{},"onTypeFormatting":{},"definition":{},"implementation":{},"codeAction":{"codeActionLiteralSupport":{}},"documentLink":{},"rename":{"prepareSupport":true},"callHierarchy":{},"semanticTokens":{"tokenTypes":["namespace","type","class","enum","interface","struct","typeParameter","parameter","global_variable","variable","property","enumMember","event","function","method","macro","keyword","modifier","comment","string","number","regexp","operator","member","label","nonTypeTemplate","dependent"],"tokenModifiers":["declaration","definition","readonly","static","deprecated","abstract","async","modification","documentation","defaultLibrary"],"dynamicRegistration":true}}}}}
+2024-08-22 14:21:52 1724307712195:[Info]LD_LIBRARY_PATH is : /Users/liuzian/.cangjie-sdk/5.0/cangjie/compiler/runtime/lib/darwin_x86_64_llvm/libcangjie-runtime.dll
+2024-08-22 14:21:52 1724307712195:[Info]Load modules from (modulesHomeOption):/Users/liuzian/.cangjie-sdk/5.0/cangjie/compiler
+2024-08-22 14:21:52 1724307712196:[Info]cjcPath is /Users/liuzian/.cangjie-sdk/5.0/cangjie/compiler/bin/
+2024-08-22 14:21:52 1724307712294:[Warning]#### execute SetSourceCodeImportStatus start ####
+2024-08-22 14:21:52 1724307712294:[Warning]#### execute SetSourceCodeImportStatus end ####
+2024-08-22 14:21:52 1724307712294:[Warning]#### execute PerformParse start ####
+2024-08-22 14:21:52 1724307712295:[Warning]#### execute PerformParse end ####
+2024-08-22 14:21:52 1724307712295:[Warning]#### execute PerformConditionCompile start ####
+2024-08-22 14:21:52 1724307712295:[Warning]#### execute PerformConditionCompile end ####
+2024-08-22 14:21:52 1724307712295:[Warning]#### execute SetSourceCodeImportStatus start ####
+2024-08-22 14:21:52 1724307712295:[Warning]#### execute SetSourceCodeImportStatus end ####
+2024-08-22 14:21:52 1724307712295:[Warning]#### execute PerformParse start ####
+2024-08-22 14:21:52 1724307712295:[Warning]#### execute PerformParse end ####
+2024-08-22 14:21:52 1724307712295:[Warning]#### execute PerformConditionCompile start ####
+2024-08-22 14:21:52 1724307712295:[Warning]#### execute PerformConditionCompile end ####
+2024-08-22 14:21:52 1724307712295:[Warning]#### execute SetSourceCodeImportStatus start ####
+2024-08-22 14:21:52 1724307712295:[Warning]#### execute SetSourceCodeImportStatus end ####
+2024-08-22 14:21:52 1724307712295:[Warning]#### execute PerformParse start ####
+2024-08-22 14:21:52 1724307712296:[Warning]#### execute PerformParse end ####
+2024-08-22 14:21:52 1724307712296:[Warning]#### execute PerformConditionCompile start ####
+2024-08-22 14:21:52 1724307712296:[Warning]#### execute PerformConditionCompile end ####
+2024-08-22 14:21:52 1724307712296:[Warning]#### execute SetSourceCodeImportStatus start ####
+2024-08-22 14:21:52 1724307712296:[Warning]#### execute SetSourceCodeImportStatus end ####
+2024-08-22 14:21:52 1724307712296:[Warning]#### execute PerformParse start ####
+2024-08-22 14:21:52 1724307712299:[Warning]#### execute PerformParse end ####
+2024-08-22 14:21:52 1724307712299:[Warning]#### execute PerformConditionCompile start ####
+2024-08-22 14:21:52 1724307712299:[Warning]#### execute PerformConditionCompile end ####
+2024-08-22 14:21:52 1724307712299:[Warning]#### create thread 0 ####
+2024-08-22 14:21:52 1724307712299:[Warning]#### create thread 0 ####
+2024-08-22 14:21:52 1724307712299:[Warning]#### create thread 0 ####
+2024-08-22 14:21:52 1724307712299:[Warning]#### create thread 0 ####
+2024-08-22 14:21:52 1724307712303:[Warning]#### execute PerformImportPackage start ####
+2024-08-22 14:21:52 1724307712305:[Warning]#### execute PerformImportPackage start ####
+2024-08-22 14:21:52 1724307712306:[Warning]#### execute PerformImportPackage start ####
+2024-08-22 14:21:52 1724307712307:[Warning]#### execute PerformImportPackage end ####
+2024-08-22 14:21:52 1724307712307:[Warning]#### execute PerformMacroExpand start ####
+2024-08-22 14:21:52 1724307712307:[Warning]#### execute PerformMacroExpand end ####
+2024-08-22 14:21:52 1724307712307:[Warning]#### execute PerformSema start ####
+2024-08-22 14:21:52 1724307712309:[Warning]#### execute PerformImportPackage end ####
+2024-08-22 14:21:52 1724307712309:[Warning]#### execute PerformMacroExpand start ####
+2024-08-22 14:21:52 1724307712309:[Warning]#### execute PerformMacroExpand end ####
+2024-08-22 14:21:52 1724307712309:[Warning]#### execute PerformSema start ####
+2024-08-22 14:21:52 1724307712310:[Warning]#### execute PerformSema end ####
+2024-08-22 14:21:52 1724307712310:[Warning]#### execute DeleteASTLoaders start ####
+2024-08-22 14:21:52 1724307712310:[Warning]#### execute DeleteASTLoaders end ####
+2024-08-22 14:21:52 1724307712310:[Warning]#### execute ExportAST start ####
+2024-08-22 14:21:52 1724307712310:[Warning]#### execute ExportAST end ####
+2024-08-22 14:21:52 1724307712318:[Warning]#### execute PerformImportPackage end ####
+2024-08-22 14:21:52 1724307712318:[Warning]#### execute PerformMacroExpand start ####
+2024-08-22 14:21:52 1724307712318:[Warning]#### execute PerformMacroExpand end ####
+2024-08-22 14:21:52 1724307712318:[Warning]#### execute PerformSema start ####
+2024-08-22 14:21:52 1724307712322:[Warning]#### execute PerformSema end ####
+2024-08-22 14:21:52 1724307712322:[Warning]#### execute DeleteASTLoaders start ####
+2024-08-22 14:21:52 1724307712323:[Warning]#### execute DeleteASTLoaders end ####
+2024-08-22 14:21:52 1724307712323:[Warning]#### execute ExportAST start ####
+2024-08-22 14:21:52 1724307712323:[Warning]#### execute ExportAST end ####
+2024-08-22 14:21:52 1724307712337:[Warning]#### execute PerformSema end ####
+2024-08-22 14:21:52 1724307712337:[Warning]#### execute DeleteASTLoaders start ####
+2024-08-22 14:21:52 1724307712337:[Warning]#### execute DeleteASTLoaders end ####
+2024-08-22 14:21:52 1724307712337:[Warning]#### execute ExportAST start ####
+2024-08-22 14:21:52 1724307712340:[Warning]#### execute ExportAST end ####
+2024-08-22 14:21:52 1724307712347:[Warning]#### execute PerformImportPackage start ####
+2024-08-22 14:21:52 1724307712391:[Warning]#### execute PerformImportPackage end ####
+2024-08-22 14:21:52 1724307712391:[Warning]#### execute PerformMacroExpand start ####
+2024-08-22 14:21:52 1724307712469:[Warning]#### execute PerformMacroExpand end ####
+2024-08-22 14:21:52 1724307712469:[Warning]#### execute PerformSema start ####
+2024-08-22 14:21:52 1724307712498:[Warning]#### execute PerformSema end ####
+2024-08-22 14:21:52 1724307712498:[Warning]#### execute DeleteASTLoaders start ####
+2024-08-22 14:21:52 1724307712499:[Warning]#### execute DeleteASTLoaders end ####
+2024-08-22 14:21:52 1724307712499:[Warning]#### execute ExportAST start ####
+2024-08-22 14:21:52 1724307712500:[Warning]#### execute ExportAST end ####
+2024-08-22 14:21:52 1724307712502:[Warning]#### create thread 0 ####
+2024-08-22 14:21:52 1724307712502:[Warning]#### create thread 0 ####
+2024-08-22 14:21:52 1724307712502:[Warning]#### create thread 0 ####
+2024-08-22 14:21:52 1724307712502:[Warning]#### create thread 0 ####
+2024-08-22 14:21:52 1724307712502:[Info]send message body:{"id":"1","jsonrpc":"2.0","result":{"capabilities":{"breakpointsProvider":true,"callHierarchyProvider":true,"completionProvider":{"resolveProvider":false,"triggerCharacters":[".","`"]},"definitionProvider":true,"documentHighlightProvider":true,"documentLinkProvider":{"resolveProvider":true},"documentSymbolProvider":true,"hoverProvider":true,"referencesProvider":true,"renameProvider":{"prepareProvider":true},"semaHighlightProvider":true,"semanticTokensProvider":{"full":{"delta":true},"legend":{"tokenModifiers":["declaration","documentation","static","abstract","deprecated","async","readonly"],"tokenTypes":["comment","keyword","string","number","regexp","operator","namespace","type","struct","class","interface","enum","typeParameter","function","member","property","macro","variable","parameter","label"]},"range":false},"signatureHelpProvider":{"triggerCharacters":["(",","]},"textDocumentSync":2,"typeHierarchyProvider":true,"workspaceSymbolProvider":true},"serverInfo":{"name":"Cangjie language server","version":"1.0"}}}
+2024-08-22 14:21:52 1724307712503:[Info]receive message body:{"jsonrpc":"2.0","method":"initialized","params":{"editors":[{"uri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/README.md","selected":true}]}}
+2024-08-22 14:24:16 1724307856973:[Info]receive message body:{"jsonrpc":"2.0","id":"2","method":"shutdown","params":null}
+2024-08-22 14:24:16 1724307856973:[Info]send message body:{"id":"2","jsonrpc":"2.0","result":null}
+2024-08-22 14:24:16 1724307856973:[Info]receive message body:{"jsonrpc":"2.0","method":"exit","params":null}
+2024-08-22 14:24:17 1724307857082:[Info]LSP Starting over stdin/stdout
+2024-08-22 14:24:19 1724307859092:[Info]receive message body:{"jsonrpc":"2.0","id":"1","method":"initialize","params":{"rootUri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/","initializationOptions":{"cangjieRootUri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie","multiModuleOption":{"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie":{"package_requires":{"path_option":["file:///Users/liuzian/.cangjie-sdk/5.0/cangjie/build/linux_ohos_aarch64_llvm/ohos","file:///Users/liuzian/.cangjie-sdk/5.0/cangjie/build/linux_ohos_aarch64_llvm/ng_macro/ohos","file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie","file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie"],"package_option":{}},"name":"ohos_app_cangjie_entry","requires":{"cj_res_entry":{"path":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/cj_res"}}},"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/cj_res":{"package_requires":{"path_option":[],"package_option":{}},"name":"cj_res_entry","requires":{}}},"cachePath":"/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/.idea/.deveco/cangjie","stdLibPathOption":"/Users/liuzian/Library/Application Support/Huawei/DevEcoStudio5.0/plugins/devecostudio-cangjie-plugin-mac-arm-5.0.3.700/lib/src","modulesHomeOption":"/Users/liuzian/.cangjie-sdk/5.0/cangjie/compiler"},"capabilities":{"workspace":{"applyEdit":true,"workspaceEdit":{},"didChangeWatchedFiles":{},"symbol":{"symbolKind":{"valueSet":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26]}},"executeCommand":{},"workspaceFolders":false,"configuration":false,"semanticTokens":{"refreshSupport":true}},"textDocument":{"synchronization":{"willSave":true,"willSaveWaitUntil":true,"didSave":true},"completion":{"completionItem":{"snippetSupport":true},"completionItemKind":{"valueSet":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]}},"hover":{},"signatureHelp":{},"references":{},"documentHighlight":{"dynamicRegistration":true},"formatting":{},"rangeFormatting":{},"onTypeFormatting":{},"definition":{},"implementation":{},"codeAction":{"codeActionLiteralSupport":{}},"documentLink":{},"rename":{"prepareSupport":true},"callHierarchy":{},"semanticTokens":{"tokenTypes":["namespace","type","class","enum","interface","struct","typeParameter","parameter","global_variable","variable","property","enumMember","event","function","method","macro","keyword","modifier","comment","string","number","regexp","operator","member","label","nonTypeTemplate","dependent"],"tokenModifiers":["declaration","definition","readonly","static","deprecated","abstract","async","modification","documentation","defaultLibrary"],"dynamicRegistration":true}}}}}
+2024-08-22 14:24:19 1724307859093:[Info]LD_LIBRARY_PATH is : /Users/liuzian/.cangjie-sdk/5.0/cangjie/compiler/runtime/lib/darwin_x86_64_llvm/libcangjie-runtime.dll
+2024-08-22 14:24:19 1724307859094:[Info]Load modules from (modulesHomeOption):/Users/liuzian/.cangjie-sdk/5.0/cangjie/compiler
+2024-08-22 14:24:19 1724307859096:[Info]cjcPath is /Users/liuzian/.cangjie-sdk/5.0/cangjie/compiler/bin/
+2024-08-22 14:24:19 1724307859200:[Warning]#### execute SetSourceCodeImportStatus start ####
+2024-08-22 14:24:19 1724307859200:[Warning]#### execute SetSourceCodeImportStatus end ####
+2024-08-22 14:24:19 1724307859200:[Warning]#### execute PerformParse start ####
+2024-08-22 14:24:19 1724307859201:[Warning]#### execute PerformParse end ####
+2024-08-22 14:24:19 1724307859201:[Warning]#### execute PerformConditionCompile start ####
+2024-08-22 14:24:19 1724307859201:[Warning]#### execute PerformConditionCompile end ####
+2024-08-22 14:24:19 1724307859201:[Warning]#### execute SetSourceCodeImportStatus start ####
+2024-08-22 14:24:19 1724307859201:[Warning]#### execute SetSourceCodeImportStatus end ####
+2024-08-22 14:24:19 1724307859201:[Warning]#### execute PerformParse start ####
+2024-08-22 14:24:19 1724307859201:[Warning]#### execute PerformParse end ####
+2024-08-22 14:24:19 1724307859201:[Warning]#### execute PerformConditionCompile start ####
+2024-08-22 14:24:19 1724307859201:[Warning]#### execute PerformConditionCompile end ####
+2024-08-22 14:24:19 1724307859201:[Warning]#### execute SetSourceCodeImportStatus start ####
+2024-08-22 14:24:19 1724307859201:[Warning]#### execute SetSourceCodeImportStatus end ####
+2024-08-22 14:24:19 1724307859201:[Warning]#### execute PerformParse start ####
+2024-08-22 14:24:19 1724307859202:[Warning]#### execute PerformParse end ####
+2024-08-22 14:24:19 1724307859202:[Warning]#### execute PerformConditionCompile start ####
+2024-08-22 14:24:19 1724307859202:[Warning]#### execute PerformConditionCompile end ####
+2024-08-22 14:24:19 1724307859202:[Warning]#### execute SetSourceCodeImportStatus start ####
+2024-08-22 14:24:19 1724307859202:[Warning]#### execute SetSourceCodeImportStatus end ####
+2024-08-22 14:24:19 1724307859202:[Warning]#### execute PerformParse start ####
+2024-08-22 14:24:19 1724307859205:[Warning]#### execute PerformParse end ####
+2024-08-22 14:24:19 1724307859205:[Warning]#### execute PerformConditionCompile start ####
+2024-08-22 14:24:19 1724307859205:[Warning]#### execute PerformConditionCompile end ####
+2024-08-22 14:24:19 1724307859205:[Warning]#### create thread 0 ####
+2024-08-22 14:24:19 1724307859205:[Warning]#### create thread 0 ####
+2024-08-22 14:24:19 1724307859205:[Warning]#### create thread 0 ####
+2024-08-22 14:24:19 1724307859205:[Warning]#### create thread 0 ####
+2024-08-22 14:24:19 1724307859209:[Warning]#### execute PerformImportPackage start ####
+2024-08-22 14:24:19 1724307859210:[Warning]#### execute PerformImportPackage start ####
+2024-08-22 14:24:19 1724307859212:[Warning]#### execute PerformImportPackage start ####
+2024-08-22 14:24:19 1724307859213:[Warning]#### execute PerformImportPackage end ####
+2024-08-22 14:24:19 1724307859213:[Warning]#### execute PerformMacroExpand start ####
+2024-08-22 14:24:19 1724307859213:[Warning]#### execute PerformMacroExpand end ####
+2024-08-22 14:24:19 1724307859213:[Warning]#### execute PerformSema start ####
+2024-08-22 14:24:19 1724307859214:[Warning]#### execute PerformImportPackage end ####
+2024-08-22 14:24:19 1724307859214:[Warning]#### execute PerformMacroExpand start ####
+2024-08-22 14:24:19 1724307859214:[Warning]#### execute PerformMacroExpand end ####
+2024-08-22 14:24:19 1724307859214:[Warning]#### execute PerformSema start ####
+2024-08-22 14:24:19 1724307859215:[Warning]#### execute PerformSema end ####
+2024-08-22 14:24:19 1724307859215:[Warning]#### execute DeleteASTLoaders start ####
+2024-08-22 14:24:19 1724307859215:[Warning]#### execute DeleteASTLoaders end ####
+2024-08-22 14:24:19 1724307859215:[Warning]#### execute ExportAST start ####
+2024-08-22 14:24:19 1724307859215:[Warning]#### execute ExportAST end ####
+2024-08-22 14:24:19 1724307859223:[Warning]#### execute PerformImportPackage end ####
+2024-08-22 14:24:19 1724307859223:[Warning]#### execute PerformMacroExpand start ####
+2024-08-22 14:24:19 1724307859223:[Warning]#### execute PerformMacroExpand end ####
+2024-08-22 14:24:19 1724307859224:[Warning]#### execute PerformSema start ####
+2024-08-22 14:24:19 1724307859228:[Warning]#### execute PerformSema end ####
+2024-08-22 14:24:19 1724307859228:[Warning]#### execute DeleteASTLoaders start ####
+2024-08-22 14:24:19 1724307859229:[Warning]#### execute DeleteASTLoaders end ####
+2024-08-22 14:24:19 1724307859229:[Warning]#### execute ExportAST start ####
+2024-08-22 14:24:19 1724307859229:[Warning]#### execute ExportAST end ####
+2024-08-22 14:24:19 1724307859244:[Warning]#### execute PerformSema end ####
+2024-08-22 14:24:19 1724307859244:[Warning]#### execute DeleteASTLoaders start ####
+2024-08-22 14:24:19 1724307859245:[Warning]#### execute DeleteASTLoaders end ####
+2024-08-22 14:24:19 1724307859245:[Warning]#### execute ExportAST start ####
+2024-08-22 14:24:19 1724307859248:[Warning]#### execute ExportAST end ####
+2024-08-22 14:24:19 1724307859255:[Warning]#### execute PerformImportPackage start ####
+2024-08-22 14:24:19 1724307859296:[Warning]#### execute PerformImportPackage end ####
+2024-08-22 14:24:19 1724307859296:[Warning]#### execute PerformMacroExpand start ####
+2024-08-22 14:24:19 1724307859369:[Warning]#### execute PerformMacroExpand end ####
+2024-08-22 14:24:19 1724307859369:[Warning]#### execute PerformSema start ####
+2024-08-22 14:24:19 1724307859397:[Warning]#### execute PerformSema end ####
+2024-08-22 14:24:19 1724307859397:[Warning]#### execute DeleteASTLoaders start ####
+2024-08-22 14:24:19 1724307859398:[Warning]#### execute DeleteASTLoaders end ####
+2024-08-22 14:24:19 1724307859398:[Warning]#### execute ExportAST start ####
+2024-08-22 14:24:19 1724307859399:[Warning]#### execute ExportAST end ####
+2024-08-22 14:24:19 1724307859402:[Warning]#### create thread 0 ####
+2024-08-22 14:24:19 1724307859402:[Warning]#### create thread 0 ####
+2024-08-22 14:24:19 1724307859402:[Warning]#### create thread 0 ####
+2024-08-22 14:24:19 1724307859402:[Warning]#### create thread 0 ####
+2024-08-22 14:24:19 1724307859402:[Info]send message body:{"id":"1","jsonrpc":"2.0","result":{"capabilities":{"breakpointsProvider":true,"callHierarchyProvider":true,"completionProvider":{"resolveProvider":false,"triggerCharacters":[".","`"]},"definitionProvider":true,"documentHighlightProvider":true,"documentLinkProvider":{"resolveProvider":true},"documentSymbolProvider":true,"hoverProvider":true,"referencesProvider":true,"renameProvider":{"prepareProvider":true},"semaHighlightProvider":true,"semanticTokensProvider":{"full":{"delta":true},"legend":{"tokenModifiers":["declaration","documentation","static","abstract","deprecated","async","readonly"],"tokenTypes":["comment","keyword","string","number","regexp","operator","namespace","type","struct","class","interface","enum","typeParameter","function","member","property","macro","variable","parameter","label"]},"range":false},"signatureHelpProvider":{"triggerCharacters":["(",","]},"textDocumentSync":2,"typeHierarchyProvider":true,"workspaceSymbolProvider":true},"serverInfo":{"name":"Cangjie language server","version":"1.0"}}}
+2024-08-22 14:24:19 1724307859403:[Info]receive message body:{"jsonrpc":"2.0","method":"initialized","params":{"editors":[{"uri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/README.md","selected":false},{"uri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/AppScope/app.json5","selected":true}]}}
+2024-08-22 14:32:45 1724308365698:[Info]receive message body:{"jsonrpc":"2.0","method":"textDocument/didOpen","params":{"textDocument":{"uri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/utils/tcpsocket4cj.cj","languageId":"Cangjie","version":0,"text":"/**\n * Created on 2024/8/21\n */\npackage ohos_app_cangjie_entry.utils\n\nimport std.socket.*\nimport encoding.url.*\nimport std.collection.*\n\npublic class Socket4CJ {\n    let SERVER_ADDR: String \u003d \"192.168.3.66\"\n    let SERVER_PORT: UInt16 \u003d 8080\n    var tcpSocket: TcpSocket\n\n    public init() {\n        this.tcpSocket \u003d TcpSocket(SERVER_ADDR, SERVER_PORT)\n    }\n\n    public func connectServer(): Unit {\n        try {\n            this.tcpSocket.connect()\n            HiLog.info(\"Socket\", \"Connect to server successfully\")\n        } catch (e: Exception) {\n            HiLog.error(\"Socket\", \"Connect to server failed, reason is ${e.message}\")\n        }\n    }\n\n    public func sendMsg(msg: String): Unit {\n        try {\n            this.tcpSocket.write(msg.toArray())\n            HiLog.info(\"Socket\", \"Send message successfully\")\n        } catch (e: Exception) {\n            HiLog.error(\"Socket\", \"Send message failed, reason is ${e.message}\")\n        }\n    }\n\n    public func receiveMsg(): (String, Int64) {\n        let buffer: Array\u003cUInt8\u003e \u003d Array\u003cUInt8\u003e(1024, item: 0)\n        let bufferLen: Int64 \u003d this.tcpSocket.read(buffer)\n        HiLog.info(\"Socket\", \"Buffer length is ${bufferLen}\")\n        let msg: String \u003d String.fromUtf8(buffer)\n        return (msg, bufferLen)\n    }\n\n    public func closeClient(): Unit {\n        this.tcpSocket.close()\n    }\n}\n"}}}
+2024-08-22 14:32:45 1724308365699:[Log]ArkASTWorker::Update in.
+2024-08-22 14:32:45 1724308365699:[Log]ArkLanguageServer::GetDiagsOfCurFile in, file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/utils/tcpsocket4cj.cj.
+2024-08-22 14:32:45 1724308365700:[Info]file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/utils/tcpsocket4cj.cj, diagnostic is null.
+2024-08-22 14:32:45 1724308365700:[Log]ArkLanguageServer::ReadyForDiagnostics in, file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/utils/tcpsocket4cj.cj.
+2024-08-22 14:32:45 1724308365700:[Log]ArkLanguageServer::PublishDiagnostics in, file:file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/utils/tcpsocket4cj.cj.
+2024-08-22 14:32:45 1724308365700:[Info]send message body:{"jsonrpc":"2.0","method":"textDocument/publishDiagnostics","params":{"diagnostics":[],"uri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/utils/tcpsocket4cj.cj"}}
+2024-08-22 14:32:45 1724308365718:[Info]receive message body:{"jsonrpc":"2.0","id":"2","method":"textDocument/documentLink","params":{"textDocument":{"uri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/utils/tcpsocket4cj.cj"}}}
+2024-08-22 14:32:45 1724308365718:[Log]ArkLanguageServer::OnDocumentLink in.
+2024-08-22 14:32:45 1724308365718:[Info]send message body:{"id":"2","jsonrpc":"2.0","result":[]}
+2024-08-22 14:32:45 1724308365719:[Log]ArkLanguageServer::GetDiagsOfCurFile in, file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/utils/tcpsocket4cj.cj.
+2024-08-22 14:32:45 1724308365719:[Info]file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/utils/tcpsocket4cj.cj, diagnostic is null.
+2024-08-22 14:32:45 1724308365719:[Log]ArkLanguageServer::ReadyForDiagnostics in, file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/utils/tcpsocket4cj.cj.
+2024-08-22 14:32:45 1724308365719:[Log]ArkLanguageServer::PublishDiagnostics in, file:file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/utils/tcpsocket4cj.cj.
+2024-08-22 14:32:45 1724308365719:[Info]send message body:{"jsonrpc":"2.0","method":"textDocument/publishDiagnostics","params":{"diagnostics":[],"uri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/utils/tcpsocket4cj.cj"}}
+2024-08-22 14:32:47 1724308367335:[Info]receive message body:{"jsonrpc":"2.0","id":"3","method":"textDocument/documentHighlight","params":{"textDocument":{"uri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/utils/tcpsocket4cj.cj"},"position":{"line":9,"character":16}}}
+2024-08-22 14:32:47 1724308367335:[Log]ArkLanguageServer::OnDocumentHighlight in.
+2024-08-22 14:32:47 1724308367337:[Log]DocumentHighlightImpl::FindDocumentHighlights in.
+2024-08-22 14:32:47 1724308367337:[Log]GetDocumentHighlightItems in.
+2024-08-22 14:32:47 1724308367338:[Info]send message body:{"id":"3","jsonrpc":"2.0","result":[{"kind":1,"range":{"end":{"character":22,"line":9},"start":{"character":13,"line":9}}}]}
+2024-08-22 14:32:47 1724308367483:[Info]receive message body:{"jsonrpc":"2.0","id":"4","method":"textDocument/documentHighlight","params":{"textDocument":{"uri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/utils/tcpsocket4cj.cj"},"position":{"line":9,"character":22}}}
+2024-08-22 14:32:47 1724308367483:[Log]ArkLanguageServer::OnDocumentHighlight in.
+2024-08-22 14:32:47 1724308367484:[Log]DocumentHighlightImpl::FindDocumentHighlights in.
+2024-08-22 14:32:47 1724308367484:[Log]GetDocumentHighlightItems in.
+2024-08-22 14:32:47 1724308367484:[Info]send message body:{"id":"4","jsonrpc":"2.0","result":[{"kind":1,"range":{"end":{"character":22,"line":9},"start":{"character":13,"line":9}}}]}
+2024-08-22 14:35:29 1724308529508:[Info]receive message body:{"jsonrpc":"2.0","method":"textDocument/didOpen","params":{"textDocument":{"uri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/models/model_chat.cj","languageId":"Cangjie","version":0,"text":"/**\n * Created on 2024/8/21\n */\npackage ohos_app_cangjie_entry.models\n\npublic class ChatModel {\n    private var _name: String\n    private var _msg: String\n    private var _sendOrReceive: Int8\n\n    public init(name: String, msg: String, sendOrReceive: Int8) {\n        this._name \u003d name\n        this._msg \u003d msg\n        this._sendOrReceive \u003d sendOrReceive\n    }\n\n    public func getMsg(): String {\n        this._msg\n    }\n\n    public func getName(): String {\n        this._name\n    }\n\n    public func getSendOrReceive(): Int8 {\n        this._sendOrReceive\n    }\n}\n"}}}
+2024-08-22 14:35:29 1724308529509:[Log]ArkASTWorker::Update in.
+2024-08-22 14:35:29 1724308529509:[Log]ArkLanguageServer::GetDiagsOfCurFile in, file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/models/model_chat.cj.
+2024-08-22 14:35:29 1724308529509:[Info]file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/models/model_chat.cj, diagnostic is null.
+2024-08-22 14:35:29 1724308529509:[Log]ArkLanguageServer::ReadyForDiagnostics in, file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/models/model_chat.cj.
+2024-08-22 14:35:29 1724308529509:[Log]ArkLanguageServer::PublishDiagnostics in, file:file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/models/model_chat.cj.
+2024-08-22 14:35:29 1724308529509:[Info]send message body:{"jsonrpc":"2.0","method":"textDocument/publishDiagnostics","params":{"diagnostics":[],"uri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/models/model_chat.cj"}}
+2024-08-22 14:35:29 1724308529522:[Info]receive message body:{"jsonrpc":"2.0","id":"5","method":"textDocument/documentLink","params":{"textDocument":{"uri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/models/model_chat.cj"}}}
+2024-08-22 14:35:29 1724308529522:[Log]ArkLanguageServer::OnDocumentLink in.
+2024-08-22 14:35:29 1724308529522:[Info]send message body:{"id":"5","jsonrpc":"2.0","result":[]}
+2024-08-22 14:35:29 1724308529522:[Log]ArkLanguageServer::GetDiagsOfCurFile in, file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/models/model_chat.cj.
+2024-08-22 14:35:29 1724308529522:[Info]file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/models/model_chat.cj, diagnostic is null.
+2024-08-22 14:35:29 1724308529522:[Log]ArkLanguageServer::ReadyForDiagnostics in, file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/models/model_chat.cj.
+2024-08-22 14:35:29 1724308529522:[Log]ArkLanguageServer::PublishDiagnostics in, file:file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/models/model_chat.cj.
+2024-08-22 14:35:29 1724308529523:[Info]send message body:{"jsonrpc":"2.0","method":"textDocument/publishDiagnostics","params":{"diagnostics":[],"uri":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/entry/src/main/cangjie/src/models/model_chat.cj"}}
