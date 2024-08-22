@@ -18,14 +18,14 @@ class MyView {
     private let client: Socket4CJ = Socket4CJ()
 
     func reveive(): Unit {
-        spawn {
+        spawn { // 创建线程，用于接收Sever发来的消息
             while (true) {
                 var len: Int64
                 var message: String
                 (message, len) = this.client.receiveMsg()
-                if (len == 0) {
+                if (len == 0) { // 判断buffer长度是否为0，若为true，则Sever端关闭，需要跳出循环
                     break
-                } else {
+                } else { // 否则接收消息
                     let chatModel: ChatModel = ChatModel("server", message, 1)
                     this.chatModelArr.append(chatModel)
                 }
@@ -33,17 +33,17 @@ class MyView {
         }
     }
 
-    protected override func aboutToAppear() {
+    protected override func aboutToAppear() { // 生命周期函数，页面第一次打开（组件未渲染前）执行
         this.client.connectServer()
-        this.reveive()
+        this.reveive() // 创建线程
     }
 
-    protected override func aboutToDisappear() {
+    protected override func aboutToDisappear() { // 生命周期函数，页面被销毁执行
         this.client.closeClient()
     }
 
     @Builder
-    func compChat(chatModel: ChatModel) {
+    func compChat(chatModel: ChatModel) { // 消息UI组合，分为接收和发送两种情况
         Row(5.vp) {
             if (1 == chatModel.getSendOrReceive()) {
                 Image(@r(app.media.receive_img)).objectFit(ImageFit.Cover).width(40.vp).height(40.vp).borderRadius(
