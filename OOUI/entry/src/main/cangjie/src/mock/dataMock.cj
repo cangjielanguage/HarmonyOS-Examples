@@ -24,6 +24,9 @@ public let user8 = User(8, "James", UserStatus.ONLINE, [], [], [], @r(app.media.
 public let user9 = User(9, "Thomas", UserStatus.ONLINE, [], [], [], @r(app.media.avatar_09))
 public let user10 = User(10, "Christopher", UserStatus.ONLINE, [], [], [], @r(app.media.avatar_10))
 public let user11 = User(11, "Charles", UserStatus.ONLINE, [], [], [], @r(app.media.avatar_11))
+public let user12 = User(12, "Mary", UserStatus.ONLINE, [], [], [], @r(app.media.avatar_12))
+public let user13 = User(13, "Patricia", UserStatus.ONLINE, [], [], [], @r(app.media.avatar_13))
+public let user14 = User(14, "Jennifer", UserStatus.ONLINE, [], [], [], @r(app.media.avatar_14))
 
 public let userMap = HashMap<Int64, User>(
     (1, user1), (2, user2), (3, user3), (4, user4),

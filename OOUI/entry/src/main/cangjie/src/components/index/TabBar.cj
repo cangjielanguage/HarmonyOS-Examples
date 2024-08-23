@@ -17,13 +17,13 @@ class TabData {
 
 @Component
 public class TabBtn{
-    // 图标
+    // 图标资源
     @Prop var src: CJResource
 
-    // 标题
+    // 图标下面的文本
     @Prop var title: String
 
-    // 字体和图标的颜色
+    // 图标和文本的颜色,活跃是蓝色,不活跃是黑色
     @Prop var color: UInt32
 
     func build() {
@@ -41,8 +41,10 @@ public class TabBar {
     // 当前活跃的Tab的序号
     @Link var activeInd: Int64
 
-    // Tab序号变化
-    @Prop var onChange: (Int64) -> Unit
+    // 点击Tab的响应函数
+    func tabOnClick(index: Int64) {
+        this.activeInd = index;
+    }
 
     let dataSource = Array<TabData>([
             TabData(@r(app.media.message), "消息"),
@@ -61,13 +63,12 @@ public class TabBar {
                         } else {
                             TabBtn(src: elem.src, title: elem.title, color: 0x000000)
                         }
-                    }.onClick({ e: ClickEvent => onChange(index) })
+                    }.onClick({ e: ClickEvent => tabOnClick(index) })
                 }
             )
         }.width(100.percent).padding(left: 20, right: 20, top: 10)
-        .height(90)
         .justifyContent(FlexAlign.SpaceBetween)
         .alignItems(VerticalAlign.Top)
-        .backgroundColor(0xf8f8f8)
+        .backdropBlur(5)
     }
 }
