@@ -12,6 +12,7 @@ import ohos_app_cangjie_entry.components.index.*
 import ohos_app_cangjie_entry.util.*
 import ohos_app_cangjie_entry.components.chat.ChatList
 import ohos_app_cangjie_entry.components.friend.FriendList
+import ohos_app_cangjie_entry.components.dynamic.DynamicList
 
 
 @Entry
@@ -22,47 +23,52 @@ class IndexView {
 
     func build() {
         Column() {
-            Row() {
-                Avatar(src: @r(app.media.avatar_01), size: 30)
-
+            if (activeInd != 4) {
                 Row() {
-                    if (activeInd == 0) {
-                        Column() {
-                            Text("Michael")
+                    Avatar(src: @r(app.media.avatar_01), size: 30)
 
-                            Row() {
-                                Row().size(width: 10, height: 10)
-                                .borderRadius(50.percent)
-                                .backgroundColor(Color(107, 224, 144))
-                                .margin(right: 5)
+                    Row() {
+                        if (activeInd == 0) {
+                            Column() {
+                                Text("Michael")
 
-                                Text("手机在线").fontSize(8)
-                            }
-                        }.alignItems(HorizontalAlign.Start)
+                                Row() {
+                                    Row().size(width: 10, height: 10)
+                                    .borderRadius(50.percent)
+                                    .backgroundColor(Color(107, 224, 144))
+                                    .margin(right: 5)
 
-                        Image(@r(app.media.add)).size(width: 20, height: 20)
-                    } else if (activeInd == 3) {
-                        Text("联系人")
+                                    Text("手机在线").fontSize(8)
+                                }
+                            }.alignItems(HorizontalAlign.Start)
 
-                        Image(@r(app.media.add_user)).size(width: 25, height: 25)
-                    }
-                }.justifyContent(FlexAlign.SpaceBetween)
-                .layoutWeight(1)
-                .margin(left: 10)
+                            Image(@r(app.media.add)).size(width: 20, height: 20)
+                        } else if (activeInd == 3) {
+                            Text("联系人")
+
+                            Image(@r(app.media.add_user)).size(width: 25, height: 25)
+                        }
+                    }.justifyContent(FlexAlign.SpaceBetween)
+                    .layoutWeight(1)
+                    .margin(left: 10)
+                    .alignItems(VerticalAlign.Center)
+                }.padding(20)
+                .width(100.percent)
                 .alignItems(VerticalAlign.Center)
-            }.padding(20)
-            .width(100.percent)
-            .alignItems(VerticalAlign.Center)
+            }
 
             Scroll() {
                 if(activeInd == 0) {
                     ChatList()
                 } else if (activeInd == 3) {
                     FriendList()
+                } else if (activeInd == 4) {
+                    DynamicList()
                 }
             }.width(100.percent)
             .layoutWeight(1)
             .scrollable(ScrollDirection.Vertical)
+            .align(Alignment.TopStart)
 
             Row() {
                 TabBar(activeInd: activeInd)
