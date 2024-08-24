@@ -151,18 +151,18 @@ func 点更新(p: DPoint, x: Float64, y: Float64): Unit {
                 }
                 // f为和p相关的某个圆的一个交点
                 if (let (Some(c1), Some(c2)) <- (f.c1, f.c2)) {
-                    // 交点无法保证永远存在性
+                    // 交点无法保证永远存在
                     try {
                         f.x = 交点(c1, c2)[f.pos].x
                         f.y = 交点(c1, c2)[f.pos].y
                         // 确保有交点时重新恢复可见性
                         f.visible = true
                     } catch (e: Exception) {
-                        // 无交点时交点计算会抛出异常，扑捉到后隐藏f。
+                        // 无交点时交点计算会抛出异常，捕捉到后隐藏f。
                         f.visible = false
                     }
                 }
-            点更新(f, f.x, f.y)
+                点更新(f, f.x, f.y)
             }
         // 圆上的点更新时不可脱离圆
         case 1 => if (let Some(c) <- p.theCircle) {

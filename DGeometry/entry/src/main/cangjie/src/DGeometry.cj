@@ -20,6 +20,16 @@ extend DCircle <: ToString {
     }
 }
 
+extend DPoint <: Equatable<DPoint> {
+    public operator func ==(that: DPoint) {
+        return refEq(this, that)
+    }
+
+    public operator func !=(that: DPoint) {
+        return !(this == that)
+    }
+}
+
 @Observed
 public class DPoint {
     @Publish
