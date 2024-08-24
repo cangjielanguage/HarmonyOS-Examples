@@ -206,6 +206,15 @@ func 绘点(event: ClickEvent, pointList: ObservedArrayList<DPoint>, circleList:
             c1.p.follower.append(newPoint)
             c2.p.follower.append(newPoint)
             pointList.append(newPoint)
+            let updatePoints = [c1.center, c2.center, c1.p, c2.p]
+            for (i in 0..pointList.size) {
+                let pt = pointList[i]
+                for (u in updatePoints) {
+                    if (pt.follower.contains(u)) {
+                        pt.follower.append(newPoint)
+                    }
+                }
+            }
         } else {
             // 吸附在圆上
             let theta = atan2(x - c.center.x, y - c.center.y)
@@ -216,6 +225,16 @@ func 绘点(event: ClickEvent, pointList: ObservedArrayList<DPoint>, circleList:
             pointList.append(newPoint)
             c.center.follower.append(newPoint)
             c.p.follower.append(newPoint)
+            let updatePoints = [c.center, c.p]
+            for (i in 0..pointList.size) {
+                let pt = pointList[i]
+                for (u in updatePoints) {
+                    if (pt.follower.contains(u)) {
+                        AppLog.info("测试")
+                        pt.follower.append(newPoint)
+                    }
+                }
+            }
         }
     }
     // 点击位置不在圆上
