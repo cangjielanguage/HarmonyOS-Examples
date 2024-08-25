@@ -43,14 +43,14 @@
       "BUILD_MODE": "debug"
     }
   },
-  "totalTime": 652791833,
+  "totalTime": 217947334,
   "moduleNum": 1,
   "taskTime": {
     "compileArkTS": 0,
     "buildArkTS": 0,
     "compileJS": 0,
     "buildJS": 0,
-    "compileResource": 70880834,
+    "compileResource": 34234583,
     "packageHap": 0,
     "signHap": 0
   },
@@ -62,16 +62,20 @@
   "IS_HVIGORFILE_TYPE_CHECK": false,
   "TASK_TIME": {
     "entry": {
-      "CangjiePreBuild": 51215458,
-      "MergeProfile": 1352666,
-      "GeneratePkgContextInfo": 269334,
-      "ProcessProfile": 26277625,
-      "ProcessRouterMap": 1026916,
-      "ProcessResource": 1291250,
-      "CompileResource": 70880834,
-      "GenerateCangjieResource": 4147792,
-      "SyncCangjieResource": 232833
+      "init": 279125,
+      "CangjiePreBuild": 55854417,
+      "MergeProfile": 1469042,
+      "GeneratePkgContextInfo": 270959,
+      "ProcessProfile": 37736208,
+      "ProcessRouterMap": 1219041,
+      "ProcessResource": 1571291,
+      "CompileResource": 34234583,
+      "GenerateCangjieResource": 4105291,
+      "SyncCangjieResource": 193708
+    },
+    "": {
+      "init": 95916
     }
   },
-  "BUILD_ID": "202408251040385640"
+  "BUILD_ID": "202408251048443770"
 }

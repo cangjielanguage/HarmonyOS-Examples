@@ -1,0 +1,30 @@
+{
+	"multiModuleOption":{
+		"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/src/main/cangjie/cj_res":{
+			"name":"cj_res_entry",
+			"package_requires":{
+				"package_option":{},
+				"path_option":[]
+			},
+			"requires":{}
+		},
+		"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/src/main/cangjie":{
+			"name":"ohos_app_cangjie_entry",
+			"package_requires":{
+				"package_option":{},
+				"path_option":[
+					"file:///Users/liuzian/.cangjie-sdk/5.0/cangjie/build/linux_ohos_aarch64_llvm/ohos",
+					"file:///Users/liuzian/.cangjie-sdk/5.0/cangjie/build/linux_ohos_aarch64_llvm/ng_macro/ohos",
+					"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/src/main/cangjie",
+					"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/src/main/cangjie"
+				]
+			},
+			"requires":{
+				"cj_res_entry":{
+					"path":"file:///Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/src/main/cangjie/cj_res"
+				}
+			}
+		}
+	},
+	"requiresEnvPath":"/Users/liuzian/.cangjie-sdk/5.0/cangjie/build/linux_ohos_aarch64_llvm/ohos:/Users/liuzian/.cangjie-sdk/5.0/cangjie/build/linux_ohos_aarch64_llvm/ng_macro/ohos:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/src/main/cangjie:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/src/main/cangjie:"
+}

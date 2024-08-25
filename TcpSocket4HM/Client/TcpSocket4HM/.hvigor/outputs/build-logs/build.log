@@ -426,3 +426,380 @@
 [2024-08-25T10:40:39.231] [DEBUG] debug-file - worker[1] exits with exit code 1.
 [2024-08-25T10:40:39.231] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
 [2024-08-25T10:40:39.232] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2024-08-25T10:48:43.226] [DEBUG] debug-file - env: nodejsVersion=v18.20.1
+[2024-08-25T10:48:43.239] [DEBUG] debug-file - env: daemon=true
+[2024-08-25T10:48:43.421] [DEBUG] debug-file - hvigor start cli arguments:{
+  prop: [ 'product=default' ],
+  sync: true,
+  parallel: true,
+  incremental: true,
+  daemon: true,
+  _: [ '--analyze=normal' ]
+}
+[2024-08-25T10:48:43.227] [DEBUG] debug-file - env: hvigor-config.json5 content = {
+  modelVersion: '5.0.0',
+  dependencies: {
+    '@ohos/cangjie-build-support': 'file:cangjie-build-support-1.0.3.tgz'
+  },
+  execution: {},
+  logging: {},
+  debugging: {},
+  nodeOptions: {}
+}
+[2024-08-25T10:48:43.432] [DEBUG] debug-file - session manager: set active socket. socketId=gSX-YT0V2mw4ivMuAAAB
+[2024-08-25T10:48:43.465] [DEBUG] debug-file - java daemon tryConnect success
+[2024-08-25T10:48:43.635] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2024-08-25T10:48:43.642] [DEBUG] debug-file - Hvigor init with startParameters:{
+  hvigorfileTypeCheck: false,
+  parallelExecution: true,
+  incrementalExecution: true,
+  printStackTrace: false,
+  daemon: true,
+  analyze: 0,
+  logLevel: Level { level: 20000, levelStr: 'INFO', colour: 'green' }
+}
+[2024-08-25T10:48:43.643] [DEBUG] debug-file - Cache service initialization finished in 2 ms 
+[2024-08-25T10:48:43.647] [DEBUG] debug-file - hvigorfile, resolving /Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/hvigorfile.ts
+[2024-08-25T10:48:44.019] [DEBUG] debug-file - hvigorfile, require result:  { default: { plugins: [] } }
+[2024-08-25T10:48:44.019] [DEBUG] debug-file - hvigorfile, binding system plugins null
+[2024-08-25T10:48:44.135] [DEBUG] debug-file - Start initialize project's product build option map with build mode debug.
+[2024-08-25T10:48:44.135] [DEBUG] debug-file - Picking option from product 'default' with build mode 'debug'.
+[2024-08-25T10:48:44.135] [DEBUG] debug-file - Product 'default' build option: {}
+[2024-08-25T10:48:44.135] [DEBUG] debug-file - End initialize project's product build option map with build mode 'debug'.
+[2024-08-25T10:48:44.136] [DEBUG] debug-file - Product 'default' using build option: {
+  "debuggable": true,
+  "strictMode": {
+    "caseSensitiveCheck": true
+  }
+} in this build.
+[2024-08-25T10:48:44.136] [DEBUG] debug-file - No signingConfig found, initRemoteHspCache failed.
+[2024-08-25T10:48:44.138] [DEBUG] debug-file - Local scan or download HarmonyOS sdk components toolchains,ets,js,native,previewer
+[2024-08-25T10:48:44.139] [DEBUG] debug-file - Local scan or download hmscore sdk components toolchains,ets,native
+[2024-08-25T10:48:44.141] [DEBUG] debug-file - Sdk init in 5 ms 
+[2024-08-25T10:48:44.147] [DEBUG] debug-file - Project task initialization takes 6 ms 
+[2024-08-25T10:48:44.147] [DEBUG] debug-file - hvigorfile, binding custom plugins []
+[2024-08-25T10:48:44.147] [DEBUG] debug-file - hvigorfile, no custom plugins were found in /Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/hvigorfile.ts
+[2024-08-25T10:48:44.147] [DEBUG] debug-file - hvigorfile, resolve finished /Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/hvigorfile.ts
+[2024-08-25T10:48:44.150] [DEBUG] debug-file - hvigorfile, resolving /Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/hvigorfile.ts
+[2024-08-25T10:48:44.153] [DEBUG] debug-file - hvigorfile, require result:  { default: { plugins: [] } }
+[2024-08-25T10:48:44.153] [DEBUG] debug-file - hvigorfile, binding system plugins null
+[2024-08-25T10:48:44.156] [DEBUG] debug-file - Start initialize module-target build option map, moduleName=entry, buildMode=debug
+[2024-08-25T10:48:44.156] [DEBUG] debug-file - Target 'default' config: {}
+[2024-08-25T10:48:44.156] [DEBUG] debug-file - Module 'entry' target 'default' build option: {
+  "debuggable": true,
+  "copyFrom": "default",
+  "strictMode": {
+    "caseSensitiveCheck": true
+  },
+  "cangjieOptions": {
+    "path": "./src/main/cangjie/cjpm.toml"
+  },
+  "name": "debug"
+}
+[2024-08-25T10:48:44.156] [DEBUG] debug-file - End initialize module-target build option map, moduleName=entry
+[2024-08-25T10:48:44.156] [DEBUG] debug-file - Module 'entry' target 'default' using build option: {
+  "debuggable": true,
+  "copyFrom": "default",
+  "strictMode": {
+    "caseSensitiveCheck": true
+  },
+  "cangjieOptions": {
+    "path": "./src/main/cangjie/cjpm.toml"
+  },
+  "name": "debug"
+} in this build.
+[2024-08-25T10:48:44.159] [DEBUG] debug-file - Module entry task initialization takes 2 ms 
+[2024-08-25T10:48:44.159] [DEBUG] debug-file - hvigorfile, binding custom plugins []
+[2024-08-25T10:48:44.159] [DEBUG] debug-file - hvigorfile, no custom plugins were found in /Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/hvigorfile.ts
+[2024-08-25T10:48:44.159] [DEBUG] debug-file - hvigorfile, resolve finished /Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/hvigorfile.ts
+[2024-08-25T10:48:44.195] [DEBUG] debug-file - hvigorfile, resolve hvigorfile dependencies in 36 ms 
+[2024-08-25T10:48:44.196] [DEBUG] debug-file - project has submodules:entry
+[2024-08-25T10:48:44.197] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2024-08-25T10:48:44.197] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"Please describe the basic information.","main":"","author":"","license":"","dependencies":{}} at undefined
+[2024-08-25T10:48:44.198] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2024-08-25T10:48:44.198] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"Please describe the basic information.","main":"","author":"","license":"","dependencies":{}} at undefined
+[2024-08-25T10:48:44.199] [DEBUG] debug-file - Module entry Collected Dependency: 
+[2024-08-25T10:48:44.199] [DEBUG] debug-file - Module entry's total dependency: 0
+[2024-08-25T10:48:44.200] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2024-08-25T10:48:44.200] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"Please describe the basic information.","main":"","author":"","license":"","dependencies":{}} at undefined
+[2024-08-25T10:48:44.202] [DEBUG] debug-file - start to load updatedOhPackageInfo to the disk
+[2024-08-25T10:48:44.203] [DEBUG] debug-file - load to the disk finished
+[2024-08-25T10:48:44.203] [DEBUG] debug-file - Module TcpSocket4HM Collected Dependency: 
+[2024-08-25T10:48:44.203] [DEBUG] debug-file - Module TcpSocket4HM's total dependency: 0
+[2024-08-25T10:48:44.204] [DEBUG] debug-file - Module entry Collected Dependency: 
+[2024-08-25T10:48:44.204] [DEBUG] debug-file - Module entry's total dependency: 0
+[2024-08-25T10:48:44.205] [DEBUG] debug-file - Configuration phase cost:561 ms 
+[2024-08-25T10:48:44.207] [DEBUG] debug-file - Configuration task cost before running: 570 ms 
+[2024-08-25T10:48:44.207] [DEBUG] debug-file - Executing task :entry:init
+[2024-08-25T10:48:44.207] [DEBUG] debug-file - entry : init cost memory 0.01544189453125
+[2024-08-25T10:48:44.207] [DEBUG] debug-file - runTaskFromQueue task cost before running: 570 ms 
+[2024-08-25T10:48:44.207] [INFO] debug-file - Finished :entry:init... after 1 ms 
+[2024-08-25T10:48:44.207] [DEBUG] debug-file - Executing task ::init
+[2024-08-25T10:48:44.207] [DEBUG] debug-file - TcpSocket4HM : init cost memory 0.0127716064453125
+[2024-08-25T10:48:44.207] [DEBUG] debug-file - runTaskFromQueue task cost before running: 571 ms 
+[2024-08-25T10:48:44.207] [INFO] debug-file - Finished ::init... after 1 ms 
+[2024-08-25T10:48:44.210] [DEBUG] debug-file - Module 'entry' target 'default' using build option: {
+  "debuggable": true,
+  "copyFrom": "default",
+  "strictMode": {
+    "caseSensitiveCheck": true
+  },
+  "cangjieOptions": {
+    "path": "./src/main/cangjie/cjpm.toml"
+  },
+  "name": "debug"
+} in this build.
+[2024-08-25T10:48:44.211] [DEBUG] debug-file - Since there is no instance or instance is terminated, create a new worker pool.
+[2024-08-25T10:48:44.211] [DEBUG] debug-file - Worker pool is initialized with config:  {
+  minPoolNum: 2,
+  maxPoolNum: undefined,
+  maxCoreSize: undefined,
+  cacheCapacity: undefined,
+  cacheTtl: undefined
+}
+[2024-08-25T10:48:44.211] [DEBUG] debug-file - Create  resident worker with id: 0.
+[2024-08-25T10:48:44.212] [DEBUG] debug-file - Create  resident worker with id: 1.
+[2024-08-25T10:48:44.213] [DEBUG] debug-file - Cleanup worker 0.
+[2024-08-25T10:48:44.213] [DEBUG] debug-file - Worker 0 has been cleaned up.
+[2024-08-25T10:48:44.213] [DEBUG] debug-file - Current idle worker size: 1.
+[2024-08-25T10:48:44.213] [DEBUG] debug-file - Current resident worker size: 2.
+[2024-08-25T10:48:44.213] [DEBUG] debug-file - Cleanup worker 1.
+[2024-08-25T10:48:44.213] [DEBUG] debug-file - Worker 1 has been cleaned up.
+[2024-08-25T10:48:44.213] [DEBUG] debug-file - Current idle worker size: 0.
+[2024-08-25T10:48:44.213] [DEBUG] debug-file - Current resident worker size: 2.
+[2024-08-25T10:48:44.213] [DEBUG] debug-file - hvigor build process will be closed.
+[2024-08-25T10:48:44.264] [DEBUG] debug-file - worker[0] exits with exit code 0.
+[2024-08-25T10:48:44.264] [DEBUG] debug-file - worker[1] exits with exit code 0.
+[2024-08-25T10:48:44.274] [DEBUG] debug-file - session manager: send message to worker process.
+[2024-08-25T10:48:44.274] [DEBUG] debug-file - session manager: send message to worker process.
+[2024-08-25T10:48:44.274] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2024-08-25T10:48:44.274] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2024-08-25T10:48:44.376] [DEBUG] debug-file - session manager: set active socket. socketId=ph28WQDvXgE4PHMdAAAD
+[2024-08-25T10:48:44.377] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2024-08-25T10:48:44.380] [DEBUG] debug-file - Hvigor init with startParameters:{
+  hvigorfileTypeCheck: false,
+  parallelExecution: true,
+  incrementalExecution: true,
+  printStackTrace: false,
+  daemon: true,
+  analyze: 0,
+  logLevel: Level { level: 20000, levelStr: 'INFO', colour: 'green' }
+}
+[2024-08-25T10:48:44.381] [DEBUG] debug-file - Cache service initialization finished in 1 ms 
+[2024-08-25T10:48:44.384] [DEBUG] debug-file - hvigorfile, resolving /Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/hvigorfile.ts
+[2024-08-25T10:48:44.386] [DEBUG] debug-file - hvigorfile, require result:  { default: { plugins: [] } }
+[2024-08-25T10:48:44.386] [DEBUG] debug-file - hvigorfile, binding system plugins null
+[2024-08-25T10:48:44.388] [DEBUG] debug-file - Start initialize project's product build option map with build mode debug.
+[2024-08-25T10:48:44.388] [DEBUG] debug-file - Picking option from product 'default' with build mode 'debug'.
+[2024-08-25T10:48:44.388] [DEBUG] debug-file - Product 'default' build option: {}
+[2024-08-25T10:48:44.388] [DEBUG] debug-file - End initialize project's product build option map with build mode 'debug'.
+[2024-08-25T10:48:44.388] [DEBUG] debug-file - Product 'default' using build option: {
+  "debuggable": true,
+  "strictMode": {
+    "caseSensitiveCheck": true
+  }
+} in this build.
+[2024-08-25T10:48:44.389] [DEBUG] debug-file - No signingConfig found, initRemoteHspCache failed.
+[2024-08-25T10:48:44.391] [DEBUG] debug-file - Sdk init in 3 ms 
+[2024-08-25T10:48:44.397] [DEBUG] debug-file - Project task initialization takes 7 ms 
+[2024-08-25T10:48:44.397] [DEBUG] debug-file - hvigorfile, binding custom plugins []
+[2024-08-25T10:48:44.397] [DEBUG] debug-file - hvigorfile, no custom plugins were found in /Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/hvigorfile.ts
+[2024-08-25T10:48:44.397] [DEBUG] debug-file - hvigorfile, resolve finished /Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/hvigorfile.ts
+[2024-08-25T10:48:44.399] [DEBUG] debug-file - hvigorfile, resolving /Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/hvigorfile.ts
+[2024-08-25T10:48:44.401] [DEBUG] debug-file - hvigorfile, require result:  { default: { plugins: [] } }
+[2024-08-25T10:48:44.401] [DEBUG] debug-file - hvigorfile, binding system plugins null
+[2024-08-25T10:48:44.402] [DEBUG] debug-file - Start initialize module-target build option map, moduleName=entry, buildMode=debug
+[2024-08-25T10:48:44.402] [DEBUG] debug-file - Target 'default' config: {}
+[2024-08-25T10:48:44.403] [DEBUG] debug-file - Module 'entry' target 'default' build option: {
+  "debuggable": true,
+  "copyFrom": "default",
+  "strictMode": {
+    "caseSensitiveCheck": true
+  },
+  "cangjieOptions": {
+    "path": "./src/main/cangjie/cjpm.toml"
+  },
+  "name": "debug"
+}
+[2024-08-25T10:48:44.403] [DEBUG] debug-file - End initialize module-target build option map, moduleName=entry
+[2024-08-25T10:48:44.403] [DEBUG] debug-file - Module 'entry' target 'default' using build option: {
+  "debuggable": true,
+  "copyFrom": "default",
+  "strictMode": {
+    "caseSensitiveCheck": true
+  },
+  "cangjieOptions": {
+    "path": "./src/main/cangjie/cjpm.toml"
+  },
+  "name": "debug"
+} in this build.
+[2024-08-25T10:48:44.404] [DEBUG] debug-file - Module entry task initialization takes 1 ms 
+[2024-08-25T10:48:44.404] [DEBUG] debug-file - hvigorfile, binding custom plugins []
+[2024-08-25T10:48:44.404] [DEBUG] debug-file - hvigorfile, no custom plugins were found in /Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/hvigorfile.ts
+[2024-08-25T10:48:44.404] [DEBUG] debug-file - hvigorfile, resolve finished /Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/hvigorfile.ts
+[2024-08-25T10:48:44.435] [DEBUG] debug-file - hvigorfile, resolve hvigorfile dependencies in 31 ms 
+[2024-08-25T10:48:44.435] [DEBUG] debug-file - project has submodules:entry
+[2024-08-25T10:48:44.437] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2024-08-25T10:48:44.437] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"Please describe the basic information.","main":"","author":"","license":"","dependencies":{}} at undefined
+[2024-08-25T10:48:44.438] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2024-08-25T10:48:44.438] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"Please describe the basic information.","main":"","author":"","license":"","dependencies":{}} at undefined
+[2024-08-25T10:48:44.439] [DEBUG] debug-file - Module entry Collected Dependency: 
+[2024-08-25T10:48:44.439] [DEBUG] debug-file - Module entry's total dependency: 0
+[2024-08-25T10:48:44.440] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2024-08-25T10:48:44.440] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"Please describe the basic information.","main":"","author":"","license":"","dependencies":{}} at undefined
+[2024-08-25T10:48:44.441] [DEBUG] debug-file - start to load updatedOhPackageInfo to the disk
+[2024-08-25T10:48:44.442] [DEBUG] debug-file - load to the disk finished
+[2024-08-25T10:48:44.442] [DEBUG] debug-file - Module TcpSocket4HM Collected Dependency: 
+[2024-08-25T10:48:44.442] [DEBUG] debug-file - Module TcpSocket4HM's total dependency: 0
+[2024-08-25T10:48:44.442] [DEBUG] debug-file - Module entry Collected Dependency: 
+[2024-08-25T10:48:44.442] [DEBUG] debug-file - Module entry's total dependency: 0
+[2024-08-25T10:48:44.443] [DEBUG] debug-file - Configuration phase cost:62 ms 
+[2024-08-25T10:48:44.444] [DEBUG] debug-file - Configuration task cost before running: 67 ms 
+[2024-08-25T10:48:44.444] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2024-08-25T10:48:44.444] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"Please describe the basic information.","main":"","author":"","license":"","dependencies":{}} at undefined
+[2024-08-25T10:48:44.445] [DEBUG] debug-file - Executing task :entry:default@CangjiePreBuild
+[2024-08-25T10:48:44.500] [DEBUG] debug-file - current product is not Atomic service.
+[2024-08-25T10:48:44.500] [DEBUG] debug-file - Use tool [darwin: JAVA_HOME, CLASSPATH]
+ [
+  {
+    JAVA_HOME: '/Applications/DevEco-Studio.app/Contents/jbr/Contents/Home'
+  },
+  { CLASSPATH: undefined }
+]
+[2024-08-25T10:48:44.500] [DEBUG] debug-file - Use tool [darwin: NODE_HOME]
+ [
+  {
+    NODE_HOME: '/Applications/DevEco-Studio.app/Contents/tools/node/bin'
+  }
+]
+[2024-08-25T10:48:44.501] [DEBUG] debug-file - entry : default@CangjiePreBuild cost memory 3.0100173950195312
+[2024-08-25T10:48:44.501] [DEBUG] debug-file - runTaskFromQueue task cost before running: 124 ms 
+[2024-08-25T10:48:44.501] [INFO] debug-file - Finished :entry:default@CangjiePreBuild... after 56 ms 
+[2024-08-25T10:48:44.501] [INFO] debug-file - Disabled :entry:default@PreBuild... 
+[2024-08-25T10:48:44.502] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2024-08-25T10:48:44.502] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"Please describe the basic information.","main":"","author":"","license":"","dependencies":{}} at undefined
+[2024-08-25T10:48:44.502] [DEBUG] debug-file - Executing task :entry:default@MergeProfile
+[2024-08-25T10:48:44.502] [DEBUG] debug-file - Change app api release type with 'Beta5'
+[2024-08-25T10:48:44.502] [DEBUG] debug-file - Change app compile API version with '5.0.0.60'
+[2024-08-25T10:48:44.502] [DEBUG] debug-file - Change app target API version with '50000012'
+[2024-08-25T10:48:44.502] [DEBUG] debug-file - Change app minimum API version with '50000012'
+[2024-08-25T10:48:44.502] [DEBUG] debug-file - Use cli appEnvironment
+[2024-08-25T10:48:44.503] [DEBUG] debug-file - entry : default@MergeProfile cost memory 0.12297821044921875
+[2024-08-25T10:48:44.503] [DEBUG] debug-file - runTaskFromQueue task cost before running: 126 ms 
+[2024-08-25T10:48:44.503] [INFO] debug-file - Finished :entry:default@MergeProfile... after 2 ms 
+[2024-08-25T10:48:44.504] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2024-08-25T10:48:44.504] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"Please describe the basic information.","main":"","author":"","license":"","dependencies":{}} at undefined
+[2024-08-25T10:48:44.509] [DEBUG] debug-file - Executing task :entry:default@GeneratePkgContextInfo
+[2024-08-25T10:48:44.509] [DEBUG] debug-file - entry : default@GeneratePkgContextInfo cost memory 0.02066802978515625
+[2024-08-25T10:48:44.509] [DEBUG] debug-file - runTaskFromQueue task cost before running: 132 ms 
+[2024-08-25T10:48:44.509] [INFO] debug-file - Finished :entry:default@GeneratePkgContextInfo... after 1 ms 
+[2024-08-25T10:48:44.510] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2024-08-25T10:48:44.510] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"Please describe the basic information.","main":"","author":"","license":"","dependencies":{}} at undefined
+[2024-08-25T10:48:44.510] [DEBUG] debug-file - Executing task :entry:default@ProcessProfile
+[2024-08-25T10:48:44.511] [DEBUG] debug-file - [
+  '/Applications/DevEco-Studio.app/Contents/tools/node/bin/node',
+  '/Applications/DevEco-Studio.app/Contents/sdk/HarmonyOS-NEXT-DB5/openharmony/ets/build-tools/ets-loader/bin/ark/ts2abc.js',
+  '--target-api-version',
+  '12',
+  '--target-api-sub-version',
+  'beta1'
+]
+[2024-08-25T10:48:44.548] [DEBUG] debug-file - 12.0.2.0
+[2024-08-25T10:48:44.548] [DEBUG] debug-file - entry : default@ProcessProfile cost memory 0.20407867431640625
+[2024-08-25T10:48:44.548] [DEBUG] debug-file - runTaskFromQueue task cost before running: 171 ms 
+[2024-08-25T10:48:44.548] [INFO] debug-file - Finished :entry:default@ProcessProfile... after 38 ms 
+[2024-08-25T10:48:44.549] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2024-08-25T10:48:44.549] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"Please describe the basic information.","main":"","author":"","license":"","dependencies":{}} at undefined
+[2024-08-25T10:48:44.549] [DEBUG] debug-file - Executing task :entry:default@ProcessRouterMap
+[2024-08-25T10:48:44.550] [DEBUG] debug-file - entry : default@ProcessRouterMap cost memory 0.09381866455078125
+[2024-08-25T10:48:44.550] [DEBUG] debug-file - runTaskFromQueue task cost before running: 173 ms 
+[2024-08-25T10:48:44.551] [INFO] debug-file - Finished :entry:default@ProcessRouterMap... after 2 ms 
+[2024-08-25T10:48:44.551] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2024-08-25T10:48:44.551] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"Please describe the basic information.","main":"","author":"","license":"","dependencies":{}} at undefined
+[2024-08-25T10:48:44.551] [DEBUG] debug-file - restool module names: entry; moduleName=entry, taskName=default@ProcessResource
+[2024-08-25T10:48:44.552] [DEBUG] debug-file - Executing task :entry:default@ProcessResource
+[2024-08-25T10:48:44.553] [DEBUG] debug-file - entry : default@ProcessResource cost memory 0.09528350830078125
+[2024-08-25T10:48:44.553] [DEBUG] debug-file - runTaskFromQueue task cost before running: 176 ms 
+[2024-08-25T10:48:44.553] [INFO] debug-file - Finished :entry:default@ProcessResource... after 1 ms 
+[2024-08-25T10:48:44.554] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2024-08-25T10:48:44.554] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"Please describe the basic information.","main":"","author":"","license":"","dependencies":{}} at undefined
+[2024-08-25T10:48:44.554] [DEBUG] debug-file - restool module names: entry; moduleName=entry, taskName=default@CompileResource
+[2024-08-25T10:48:44.555] [DEBUG] debug-file - Executing task :entry:default@CompileResource
+[2024-08-25T10:48:44.564] [DEBUG] debug-file - Use tool [/Applications/DevEco-Studio.app/Contents/sdk/HarmonyOS-NEXT-DB5/openharmony/toolchains/restool]
+ [
+  '/Applications/DevEco-Studio.app/Contents/sdk/HarmonyOS-NEXT-DB5/openharmony/toolchains/restool',
+  '-l',
+  '/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/build/default/intermediates/res/default/resConfig.json'
+]
+[2024-08-25T10:48:44.565] [DEBUG] debug-file - current process  memoryUsage: {
+  rss: 250003456,
+  heapTotal: 156860416,
+  heapUsed: 122509712,
+  external: 1456952,
+  arrayBuffers: 908485
+} os memoryUsage :17.7574462890625
+[2024-08-25T10:48:44.587] [DEBUG] debug-file - Warning: /Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/src/main/resources/base/media/layered_image.json is not png format
+
+[2024-08-25T10:48:44.588] [DEBUG] debug-file - Info: restool resources compile success.
+
+[2024-08-25T10:48:44.589] [DEBUG] debug-file - entry : default@CompileResource cost memory -1.6267166137695312
+[2024-08-25T10:48:44.589] [DEBUG] debug-file - runTaskFromQueue task cost before running: 212 ms 
+[2024-08-25T10:48:44.589] [INFO] debug-file - Finished :entry:default@CompileResource... after 34 ms 
+[2024-08-25T10:48:44.590] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2024-08-25T10:48:44.590] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"Please describe the basic information.","main":"","author":"","license":"","dependencies":{}} at undefined
+[2024-08-25T10:48:44.590] [DEBUG] debug-file - Executing task :entry:default@GenerateCangjieResource
+[2024-08-25T10:48:44.594] [DEBUG] debug-file - entry : default@GenerateCangjieResource cost memory 0.5742721557617188
+[2024-08-25T10:48:44.594] [DEBUG] debug-file - runTaskFromQueue task cost before running: 217 ms 
+[2024-08-25T10:48:44.594] [INFO] debug-file - Finished :entry:default@GenerateCangjieResource... after 4 ms 
+[2024-08-25T10:48:44.595] [DEBUG] debug-file - Executing task :entry:SyncCangjieResource
+[2024-08-25T10:48:44.595] [DEBUG] debug-file - entry : SyncCangjieResource cost memory 0.2049407958984375
+[2024-08-25T10:48:44.595] [DEBUG] debug-file - runTaskFromQueue task cost before running: 218 ms 
+[2024-08-25T10:48:44.595] [INFO] debug-file - Finished :entry:SyncCangjieResource... after 1 ms 
+[2024-08-25T10:48:44.596] [DEBUG] debug-file - BUILD SUCCESSFUL in 218 ms 
+[2024-08-25T10:48:44.596] [DEBUG] debug-file - Update task entry:default@CangjiePreBuild input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/AppScope/app.json5 cache by regenerate.
+[2024-08-25T10:48:44.596] [DEBUG] debug-file - Update task entry:default@CangjiePreBuild input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/src/main/module.json5 cache by regenerate.
+[2024-08-25T10:48:44.596] [DEBUG] debug-file - Update task entry:default@CangjiePreBuild input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/build-profile.json5 cache by regenerate.
+[2024-08-25T10:48:44.596] [DEBUG] debug-file - Update task entry:default@CangjiePreBuild input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/build-profile.json5 cache by regenerate.
+[2024-08-25T10:48:44.596] [DEBUG] debug-file - Update task entry:default@CangjiePreBuild input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/hvigor/hvigor-config.json5 cache by regenerate.
+[2024-08-25T10:48:44.596] [DEBUG] debug-file - Update task entry:default@CangjiePreBuild input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/oh-package.json5 cache by regenerate.
+[2024-08-25T10:48:44.596] [DEBUG] debug-file - Incremental task entry:default@CangjiePreBuild post-execution cost:1 ms .
+[2024-08-25T10:48:44.596] [DEBUG] debug-file - Update task entry:default@MergeProfile input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/AppScope/app.json5 cache by regenerate.
+[2024-08-25T10:48:44.596] [DEBUG] debug-file - Update task entry:default@MergeProfile input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/build-profile.json5 cache by regenerate.
+[2024-08-25T10:48:44.596] [DEBUG] debug-file - Update task entry:default@MergeProfile input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/src/main/module.json5 cache by regenerate.
+[2024-08-25T10:48:44.596] [DEBUG] debug-file - Update task entry:default@MergeProfile output file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/build/default/intermediates/merge_profile/default/module.json cache.
+[2024-08-25T10:48:44.596] [DEBUG] debug-file - Incremental task entry:default@MergeProfile post-execution cost:1 ms .
+[2024-08-25T10:48:44.596] [DEBUG] debug-file - Update task entry:default@GeneratePkgContextInfo output file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/build/default/intermediates/loader/default/pkgContextInfo.json cache.
+[2024-08-25T10:48:44.597] [DEBUG] debug-file - Incremental task entry:default@GeneratePkgContextInfo post-execution cost:1 ms .
+[2024-08-25T10:48:44.597] [DEBUG] debug-file - Update task entry:default@ProcessProfile input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/build/default/intermediates/merge_profile/default/module.json cache by regenerate.
+[2024-08-25T10:48:44.597] [DEBUG] debug-file - Update task entry:default@ProcessProfile output file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/build/default/intermediates/process_profile/default/module.json cache.
+[2024-08-25T10:48:44.597] [DEBUG] debug-file - Incremental task entry:default@ProcessProfile post-execution cost:1 ms .
+[2024-08-25T10:48:44.597] [DEBUG] debug-file - Update task entry:default@ProcessRouterMap input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/oh-package.json5 cache by regenerate.
+[2024-08-25T10:48:44.597] [DEBUG] debug-file - Update task entry:default@ProcessRouterMap input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/oh-package.json5 cache by regenerate.
+[2024-08-25T10:48:44.597] [DEBUG] debug-file - Update task entry:default@ProcessRouterMap input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/src/main/module.json5 cache by regenerate.
+[2024-08-25T10:48:44.597] [DEBUG] debug-file - Update task entry:default@ProcessRouterMap output file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/build/default/intermediates/router_map/default/temp-router-map.json cache.
+[2024-08-25T10:48:44.597] [DEBUG] debug-file - Update task entry:default@ProcessRouterMap output file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/build/default/intermediates/router_map/default/loader-router-map.json cache.
+[2024-08-25T10:48:44.597] [DEBUG] debug-file - Incremental task entry:default@ProcessRouterMap post-execution cost:1 ms .
+[2024-08-25T10:48:44.597] [DEBUG] debug-file - Update task entry:default@ProcessResource output file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/build/default/intermediates/res/default/resConfig.json cache.
+[2024-08-25T10:48:44.597] [DEBUG] debug-file - Incremental task entry:default@ProcessResource post-execution cost:1 ms .
+[2024-08-25T10:48:44.597] [DEBUG] debug-file - Update task entry:default@CompileResource input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/src/main/resources cache by regenerate.
+[2024-08-25T10:48:44.603] [DEBUG] debug-file - Update task entry:default@CompileResource input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/AppScope/resources cache by regenerate.
+[2024-08-25T10:48:44.604] [DEBUG] debug-file - Update task entry:default@CompileResource input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/build/default/intermediates/process_profile/default/module.json cache by regenerate.
+[2024-08-25T10:48:44.604] [DEBUG] debug-file - Update task entry:default@CompileResource input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/build/default/intermediates/res/default/resConfig.json cache by regenerate.
+[2024-08-25T10:48:44.604] [DEBUG] debug-file - Update task entry:default@CompileResource output file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/build/default/intermediates/res/default cache.
+[2024-08-25T10:48:44.604] [DEBUG] debug-file - Update task entry:default@CompileResource output file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/build/default/generated/r/default/ResourceTable.h cache.
+[2024-08-25T10:48:44.604] [DEBUG] debug-file - Update task entry:default@CompileResource output file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/build/default/generated/r/default cache.
+[2024-08-25T10:48:44.604] [DEBUG] debug-file - Incremental task entry:default@CompileResource post-execution cost:7 ms .
+[2024-08-25T10:48:44.604] [DEBUG] debug-file - Update task entry:default@GenerateCangjieResource input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/build/default/intermediates/res/default/ResourceTable.txt cache by regenerate.
+[2024-08-25T10:48:44.604] [DEBUG] debug-file - Update task entry:default@GenerateCangjieResource input file:/Users/liuzian/.cangjie-sdk/5.0/cangjie/SysR.cj cache by regenerate.
+[2024-08-25T10:48:44.604] [DEBUG] debug-file - Update task entry:default@GenerateCangjieResource input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/src/main/module.json5 cache by regenerate.
+[2024-08-25T10:48:44.604] [DEBUG] debug-file - Update task entry:default@GenerateCangjieResource input file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/src/main/cangjie/cjpm.toml cache by regenerate.
+[2024-08-25T10:48:44.604] [DEBUG] debug-file - Update task entry:default@GenerateCangjieResource output file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/src/main/cangjie/cj_res/src/AppR.cj cache.
+[2024-08-25T10:48:44.604] [DEBUG] debug-file - Update task entry:default@GenerateCangjieResource output file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/src/main/cangjie/cj_res/src/SysR.cj cache.
+[2024-08-25T10:48:44.604] [DEBUG] debug-file - Update task entry:default@GenerateCangjieResource output file:/Users/liuzian/Programs/HarmonyOS/Cangjie/HarmonyOS-Examples/TcpSocket4HM/Client/TcpSocket4HM/entry/src/main/cangjie/cj_res/cjpm.toml cache.
+[2024-08-25T10:48:44.604] [DEBUG] debug-file - Incremental task entry:default@GenerateCangjieResource post-execution cost:1 ms .
+[2024-08-25T10:48:44.607] [DEBUG] debug-file - There's no busy workers and idle workers need cleanup.
+[2024-08-25T10:48:44.607] [DEBUG] debug-file - hvigor build process will be closed.
+[2024-08-25T10:48:44.609] [DEBUG] debug-file - session manager: send message to worker process.
+[2024-08-25T10:48:44.609] [DEBUG] debug-file - session manager: send message to worker process.
+[2024-08-25T10:48:44.610] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2024-08-25T10:48:44.610] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
