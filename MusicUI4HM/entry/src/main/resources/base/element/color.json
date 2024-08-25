@@ -6,7 +6,15 @@
     },
     {
       "name": "music_list_bg_color",
-      "value": "#CBE9E0FF"
+      "value": "#FFFAF2FF"
+    },
+    {
+      "name": "font_secondary",
+      "value": "#99000000"
+    },
+    {
+      "name": "bg_primary",
+      "value": "#ffffffff"
     }
   ]
 }
