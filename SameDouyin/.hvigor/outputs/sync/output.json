@@ -1,0 +1,150 @@
+{
+  "ohos-module-entry": {
+    "SELECT_TARGET": "default",
+    "MODULE_BUILD_DIR": "F:\\Huawei\\Project\\CJ-Project\\HarmonyOS-Examples\\SameDouyin\\entry\\build",
+    "DEPENDENCY_INFO": {},
+    "TARGETS": {
+      "default": {
+        "SOURCE_ROOT": "F:\\Huawei\\Project\\CJ-Project\\HarmonyOS-Examples\\SameDouyin\\entry\\src\\main",
+        "RESOURCES_PATH": [
+          "F:\\Huawei\\Project\\CJ-Project\\HarmonyOS-Examples\\SameDouyin\\entry\\src\\main\\resources"
+        ],
+        "BUILD_PATH": {
+          "OUTPUT_PATH": "F:\\Huawei\\Project\\CJ-Project\\HarmonyOS-Examples\\SameDouyin\\entry\\build\\default\\outputs\\default",
+          "INTERMEDIA_PATH": "F:\\Huawei\\Project\\CJ-Project\\HarmonyOS-Examples\\SameDouyin\\entry\\build\\default\\intermediates",
+          "JS_ASSETS_PATH": "F:\\Huawei\\Project\\CJ-Project\\HarmonyOS-Examples\\SameDouyin\\entry\\build\\default\\intermediates\\loader_out\\default",
+          "JS_LITE_ASSETS_PATH": "F:\\Huawei\\Project\\CJ-Project\\HarmonyOS-Examples\\SameDouyin\\entry\\build\\default\\intermediates\\loader_out_lite\\default",
+          "RES_PATH": "F:\\Huawei\\Project\\CJ-Project\\HarmonyOS-Examples\\SameDouyin\\entry\\build\\default\\intermediates\\res\\default",
+          "RES_PROFILE_PATH": "F:\\Huawei\\Project\\CJ-Project\\HarmonyOS-Examples\\SameDouyin\\entry\\build\\default\\intermediates\\res\\default\\resources\\base\\profile",
+          "ETS_SUPER_VISUAL_PATH": "F:\\Huawei\\Project\\CJ-Project\\HarmonyOS-Examples\\SameDouyin\\entry\\build\\default\\cache\\default\\default@CompileArkTS\\esmodule",
+          "JS_SUPER_VISUAL_PATH": "F:\\Huawei\\Project\\CJ-Project\\HarmonyOS-Examples\\SameDouyin\\entry\\build\\default\\cache\\default\\default@CompileJS\\jsbundle",
+          "WORKER_LOADER": "F:\\Huawei\\Project\\CJ-Project\\HarmonyOS-Examples\\SameDouyin\\entry\\build\\default\\intermediates\\loader\\default\\loader.json",
+          "MANIFEST_JSON": "F:\\Huawei\\Project\\CJ-Project\\HarmonyOS-Examples\\SameDouyin\\entry\\build\\default\\intermediates\\manifest\\default",
+          "OUTPUT_METADATA_JSON": "F:\\Huawei\\Project\\CJ-Project\\HarmonyOS-Examples\\SameDouyin\\entry\\build\\default\\intermediates\\hap_metadata\\default\\output_metadata.json"
+        },
+        "BUILD_OPTION": {
+          "debuggable": true
+        }
+      }
+    },
+    "BUILD_OPTION": {
+      "default-default": {
+        "debuggable": true,
+        "copyFrom": "default",
+        "strictMode": {
+          "caseSensitiveCheck": true
+        },
+        "cangjieOptions": {
+          "abiFilters": [
+            "x86_64",
+            "arm64-v8a"
+          ],
+          "path": "./src/main/cangjie/cjpm.toml"
+        },
+        "name": "debug"
+      }
+    },
+    "BUILD_PROFILE_OPT": {
+      "apiType": "stageMode",
+      "buildOption": {
+        "cangjieOptions": {
+          "path": "./src/main/cangjie/cjpm.toml"
+        }
+      },
+      "buildOptionSet": [
+        {
+          "name": "default"
+        },
+        {
+          "name": "debug"
+        },
+        {
+          "name": "release"
+        }
+      ],
+      "targets": [
+        {
+          "name": "default"
+        }
+      ]
+    }
+  },
+  "ohos-project": {
+    "SELECT_PRODUCT_NAME": "default",
+    "MODULE_BUILD_DIR": "F:\\Huawei\\Project\\CJ-Project\\HarmonyOS-Examples\\SameDouyin\\build",
+    "BUNDLE_NAME": "com.example.samedouyin",
+    "BUILD_PATH": {
+      "OUTPUT_PATH": "F:\\Huawei\\Project\\CJ-Project\\HarmonyOS-Examples\\SameDouyin\\build\\outputs\\default"
+    },
+    "MODULES": [
+      {
+        "name": "entry",
+        "srcPath": "F:\\Huawei\\Project\\CJ-Project\\HarmonyOS-Examples\\SameDouyin\\entry",
+        "targets": [
+          {
+            "name": "default",
+            "applyToProducts": [
+              "default"
+            ]
+          }
+        ],
+        "belongProjectPath": "F:\\Huawei\\Project\\CJ-Project\\HarmonyOS-Examples\\SameDouyin"
+      }
+    ],
+    "PROFILE_OPT": {
+      "app": {
+        "signingConfigs": [],
+        "products": [
+          {
+            "name": "default",
+            "signingConfig": "default",
+            "compatibleSdkVersion": "5.0.0(12)",
+            "runtimeOS": "HarmonyOS",
+            "buildOption": {
+              "strictMode": {
+                "caseSensitiveCheck": true
+              },
+              "cangjieOptions": {
+                "abiFilters": [
+                  "x86_64",
+                  "arm64-v8a"
+                ]
+              }
+            }
+          }
+        ],
+        "buildModeSet": [
+          {
+            "name": "debug"
+          },
+          {
+            "name": "release"
+          }
+        ]
+      },
+      "modules": [
+        {
+          "name": "entry",
+          "srcPath": "./entry",
+          "targets": [
+            {
+              "name": "default",
+              "applyToProducts": [
+                "default"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "CONFIG_PROPERTIES": {
+      "enableSignTask": true,
+      "skipNativeIncremental": false,
+      "hvigor.keepDependency": true
+    },
+    "OVERALL_PROJECT_PATHS": [
+      "F:\\Huawei\\Project\\CJ-Project\\HarmonyOS-Examples\\SameDouyin"
+    ]
+  },
+  "version": 1
+}
