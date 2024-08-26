@@ -10,11 +10,13 @@ import std.math.*
 @Entry
 @Component
 class MyView {
-    @State // obj记录触摸刚开始时捕捉到的对象
+    // obj记录触摸刚开始时捕捉到的对象
+    @State
     var obj: Option<DPoint> = Option<DPoint>.None
     // tmpPoint用于临时存储
     var tmpPoint: ArrayList<DPoint> = ArrayList<DPoint>()
-    @State // current用于切换不同的功能: 0, 1, 2, 3分别对应["移动", "绘点", "绘圆", "双击清空"]
+    // current用于切换不同的功能: 0, 1, 2, 3分别对应["移动", "绘点", "绘圆", "双击清空"]
+    @State
     var current = 0
     @State
     var pointList: ObservedArrayList<DPoint> = ObservedArrayList<DPoint>()
@@ -31,11 +33,11 @@ class MyView {
                 ForEach(
                     pointList,
                     {
-                        p: DPoint, _: Int64 => if (p.rule == 0) {
+                        p: DPoint, _: Int64 => if (p.rule == 0 && p.visible) {
                             // 绘制无约束的自由点，颜色为黑色
                             Circle(width: 2.0 * pointRadius, height: 2.0 * pointRadius).offset(x: p.x - pointRadius,
                                 y: p.y - pointRadius)
-                        } else if (p.rule == 1) {
+                        } else if (p.rule == 1 && p.visible) {
                             // 绘制依附在某个圆上的点，颜色为蓝色
                             if (let Some(c) <- p.theCircle) {
                                 // 这里必须明确使用p.theDeg，使用模式匹配定义Some(theta)无法更新
@@ -63,9 +65,11 @@ class MyView {
                     index,
                     {
                         i: Int64, _: Int64 => if (i < circleList.size) {
-                            Circle(width: 2.0 * circleList[i].r, height: 2.0 * circleList[i].r).offset(
-                                x: circleList[i].center.x - circleList[i].r, y: circleList[i].center.y - circleList[i].r
-                            ).fillOpacity(0.0).strokeWidth(2).stroke(Color.RED)
+//                            let c = circleList[i]
+                            if (circleList[i].center.visible && circleList[i].p.visible) {
+                                Circle(width: 2.0 * circleList[i].r, height: 2.0 * circleList[i].r).offset(x: circleList[i].center.x - circleList[i].r,
+                                    y: circleList[i].center.y - circleList[i].r).fillOpacity(0.0).strokeWidth(2).stroke(Color.RED)
+                            }
                         }
                     }
                 )
@@ -157,9 +161,15 @@ func 点更新(p: DPoint, x: Float64, y: Float64): Unit {
                         f.y = 交点(c1, c2)[f.pos].y
                         // 确保有交点时重新恢复可见性
                         f.visible = true
+                        for (p in f.follower) {
+                            p.visible = true
+                        }
                     } catch (e: Exception) {
                         // 无交点时交点计算会抛出异常，捕捉到后隐藏f。
                         f.visible = false
+                        for (p in f.follower) {
+                            p.visible = false
+                        }
                     }
                 }
                 点更新(f, f.x, f.y)
