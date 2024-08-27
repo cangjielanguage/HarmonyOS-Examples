@@ -1,0 +1,125 @@
+package ohos_app_cangjie_entry
+
+internal import ohos.base.*
+internal import ohos.component.*
+internal import ohos.state_manage.*
+import ohos.image.PixelMap
+import ohos.state_macro_manage.*
+import ohos.concurrency.*
+import std.collection.*
+import ohos_app_cangjie_entry.model.{TopTabListData}
+import ohos_app_cangjie_entry.common.Constants
+import ohos_app_cangjie_entry.component.follow.Follow
+import ohos_app_cangjie_entry.component.recommended.Recommended
+import ohos_app_cangjie_entry.component.videohall.VideoHall
+import ohos.hilog.*
+import ohos_app_cangjie_entry.util.HttpUtil
+
+/* ===== Emitted by MacroCall @Entry in index.cj:18:1 ===== */
+/* 18.1 */class MyView <: CustomView {
+/* 18.2 */    private var stateVarDecl_currentIndex_: ObservedProperty < Int64 >= ObservedProperty < Int64 >("stateVarDecl_currentIndex_", 1)
+/* 18.3 */    private mut prop currentIndex: Int64 {
+/* 18.4 */        get() {
+/* 18.5 */            return this.stateVarDecl_currentIndex_.get()
+/* 18.6 */        }
+/* 18.7 */        set(v) {
+/* 18.8 */            this.stateVarDecl_currentIndex_.set(v)
+/* 18.9 */        }
+/* 18.10 */    }
+/* 18.11 */    let topTabList: ArrayList < String >= ArrayList < String >(["关注", "推荐", "放映厅"])
+/* 18.12 */    private func changeFontColor(idx: Int64): CJResource {
+/* 18.13 */        match(this.currentIndex == idx) {
+/* 18.14 */            case true => CJResource(app.color.start_window_background, 10001, "")
+/* 18.15 */            case _ => CJResource(app.color.font_color, 10001, "")
+/* 18.16 */        }
+/* 18.17 */    }
+/* 18.18 */    private func changeDividerWidth(idx: Int64): Length {
+/* 18.19 */        match(this.currentIndex == idx) {
+/* 18.20 */            case true => 30.vp
+/* 18.21 */            case _ => 0.vp
+/* 18.22 */        }
+/* 18.23 */    }
+/* 18.24 */    private func changeDividerColor(idx: Int64): Color {
+/* 18.25 */        match(this.currentIndex == idx) {
+/* 18.26 */            case true => Color.WHITE
+/* 18.27 */            case _ => Color.GRAY
+/* 18.28 */        }
+/* 18.29 */    }
+/* 18.30 */    protected override func aboutToAppear() {
+/* 18.31 */    }
+/* 18.32 */    public func build() {
+/* 18.33 */        this.observeComponentCreation({ elmtId, isInitialRender => Stack(Alignment.Top) { this.observeComponentCreation({ elmtId, isInitialRender => If { if(this.currentIndex == 0) {
+/* 18.34 */            this.ifElseBranchUpdateFunction(0, { => match(Follow(this)) {
+/* 18.35 */                case cv: CustomView => ViewStackProcessor.StartGetAccessRecordingFor(ViewStackProcessor.AllocateNewElmetIdForNextComponent())
+/* 18.36 */                CustomView.create(cv)
+/* 18.37 */                ViewStackProcessor.StopGetAccessRecording()
+/* 18.38 */                case vb: ViewBuilder => vb.build()
+/* 18.39 */                case _ => LegalCallCheck.check(Follow(this))
+/* 18.40 */            } })
+/* 18.41 */        }
+/* 18.42 */        else if(this.currentIndex == 1) {
+/* 18.43 */            this.ifElseBranchUpdateFunction(1, { => match(Recommended(this)) {
+/* 18.44 */                case cv: CustomView => ViewStackProcessor.StartGetAccessRecordingFor(ViewStackProcessor.AllocateNewElmetIdForNextComponent())
+/* 18.45 */                CustomView.create(cv)
+/* 18.46 */                ViewStackProcessor.StopGetAccessRecording()
+/* 18.47 */                case vb: ViewBuilder => vb.build()
+/* 18.48 */                case _ => LegalCallCheck.check(Recommended(this))
+/* 18.49 */            } })
+/* 18.50 */        }
+/* 18.51 */        else if(this.currentIndex == 2) {
+/* 18.52 */            this.ifElseBranchUpdateFunction(2, { => match(VideoHall(this)) {
+/* 18.53 */                case cv: CustomView => ViewStackProcessor.StartGetAccessRecordingFor(ViewStackProcessor.AllocateNewElmetIdForNextComponent())
+/* 18.54 */                CustomView.create(cv)
+/* 18.55 */                ViewStackProcessor.StopGetAccessRecording()
+/* 18.56 */                case vb: ViewBuilder => vb.build()
+/* 18.57 */                case _ => LegalCallCheck.check(VideoHall(this))
+/* 18.58 */            } })
+/* 18.59 */        }
+/* 18.60 */        else {
+/* 18.61 */            If.branchId(3)
+/* 18.62 */        }
+/* 18.63 */    } })
+/* 18.64 */    this.observeComponentCreation({ elmtId, isInitialRender => Row { this.observeComponentCreation({ elmtId, isInitialRender => Image(CJResource(app.media.search_icon, 20000, "")).width(20.vp).height(20.vp) })
+/* 18.65 */    this.observeComponentCreation({ elmtId, isInitialRender => List() { this.observeComponentCreation({ elmtId, isInitialRender => ForEach { let forEachItemGenFunction = { item: String, index: Int64 => this.observeComponentCreation({ elmtId, isInitialRender => ListItem() { this.observeComponentCreation({ elmtId, isInitialRender => Column() { this.observeComponentCreation({ elmtId, isInitialRender => Text(item).fontSize(16.vp).fontColor(changeFontColor(index)) })
+/* 18.66 */    this.observeComponentCreation({ elmtId, isInitialRender => Divider().width(changeDividerWidth(index)).strokeWidth(2.vp).color(changeDividerColor(index)).margin(top: 5.vp) }) }.padding(top: 15.vp).width(Constants.LIST_ITEM_WIDTH).onClick({ evt => this.currentIndex = index }) }) } }) }
+/* 18.67 */    
+/* 18.68 */this.forEachUpdateFunction(elmtId, topTabList, itemGenFunc: forEachItemGenFunction) } }) }.id("topTabList").listDirection(Axis.Horizontal).height(Constants.FULL_SIZE).width(Constants.LIST_WIDTH) })
+/* 18.69 */this.observeComponentCreation({ elmtId, isInitialRender => Image(CJResource(app.media.add1, 20000, "")).width(20.vp).height(20.vp) }) }.height(50.vp).width(Constants.FULL_SIZE).alignItems(VerticalAlign.Center).justifyContent(FlexAlign.SpaceAround) }) }.width(Constants.FULL_SIZE).height(Constants.FULL_SIZE) })
+/* 18.70 */()
+/* 18.71 */}
+/* 18.72 */public init(parent: Option < CustomView >, currentIndex!: Option < ObservedProperty < Int64 >>= None, localStorage!: Option < LocalStorage >= None) {
+/* 18.73 */super(parent, localStorage)
+/* 18.74 */match(currentIndex) {
+/* 18.75 */    case Some(v) => this.stateVarDecl_currentIndex_ = ObservedProperty < Int64 >("stateVarDecl_currentIndex_", v.get())
+/* 18.76 */    case _ =>()
+/* 18.77 */}
+/* 18.78 */this.stateVarDecl_currentIndex_.subscribeEx(this)
+/* 18.79 */SubscriberManager.getInstance().add(this)
+/* 18.80 */registerSelf()
+/* 18.81 */}
+/* 18.82 */public override func aboutToBeDeleted() {
+/* 18.83 */this.stateVarDecl_currentIndex_.unsubscribeEx(this)
+/* 18.84 */SubscriberManager.getInstance().delete(this)
+/* 18.85 */}
+/* 18.86 */func updateWithValueParams(currentIndex!: Option < Int64 >= Option < Int64 >.None): Unit {
+/* 18.87 */match(currentIndex) {
+/* 18.88 */    case Some(v) => this.currentIndex = v
+/* 18.89 */    case _ =>()
+/* 18.90 */}
+/* 18.91 */}
+/* 18.92 */public func rerender() {
+/* 18.93 */this.updateDirtyElements()
+/* 18.94 */}
+/* 18.95 */public func purgeVariableDependenciesOnElmtId(rmElmtId: Int64) {
+/* 18.96 */this.stateVarDecl_currentIndex_.purgeDependencyOnElmtId(rmElmtId)
+/* 18.97 */}
+/* 18.98 */}
+/* 18.99 */
+/* 18.100 */public func appEntry_0(): Bool {
+/* 18.101 */let view = MyView(Option < CustomView >.None)
+/* 18.102 */loadNativeView(view)
+/* 18.103 */}
+/* 18.104 */
+/* 18.105 */let a_p_1 = CJEntry.getInstance().registerEntry("MyView", appEntry_0)
+/* 18.106 */
+/* ===== End of the Emit ===== */

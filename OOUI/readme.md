@@ -1,7 +1,9 @@
 # OOUI
 
-> 作者：东南大学 倪焉翔
+作者: 一觉醒来又睡过去
 
 ## 效果预览
 
-<img src="./screenshots/index_chat.jpg" width="50%">
+| ![](screenshots/ChatList.png)   | ![](screenshots/ChatView.png)    |
+| ------------------------------- | -------------------------------- |
+| ![](screenshots/FriendList.png) | ![](screenshots/DynamicList.png) |

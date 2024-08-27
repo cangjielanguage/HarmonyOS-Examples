@@ -1,0 +1,199 @@
+/**
+ * Created on 2024/8/22
+ */
+package ohos_app_cangjie_entry.component.videoSwiper
+
+internal import ohos.base.*
+internal import ohos.component.*
+internal import ohos.state_manage.*
+import ohos.image.PixelMap
+import ohos.state_macro_manage.*
+import ohos.concurrency.*
+import std.collection.*
+import ohos.hilog.*
+import cj_res_entry.app
+import ohos_app_cangjie_entry.model.{VideoDataModel,VideoDataSource}
+import ohos_app_cangjie_entry.model.{TopTabListData}
+import ohos_app_cangjie_entry.common.Constants
+
+/* ===== Emitted by MacroCall @Component in videoswiper.cj:19:1 ===== */
+/* 19.1 */public class VideoSwiper <: CustomView {
+/* 19.2 */    
+/* 19.3 */    
+/* 19.4 */    private var swiperController: SwiperController = SwiperController()
+/* 19.5 */    
+/* 19.6 */    
+/* 19.7 */    private var stateVarDecl_index_: ObservedProperty < Int64 >= ObservedProperty < Int64 >("stateVarDecl_index_", 0)
+/* 19.8 */    
+/* 19.9 */    
+/* 19.10 */    private mut prop index: Int64 {
+/* 19.11 */        get() {
+/* 19.12 */            return this.stateVarDecl_index_.get()
+/* 19.13 */        }
+/* 19.14 */        set(v) {
+/* 19.15 */            this.stateVarDecl_index_.set(v)
+/* 19.16 */        }
+/* 19.17 */    }
+/* 19.18 */    
+/* 19.19 */    
+/* 19.20 */    var videoIndex: UInt32 = 0
+/* 19.21 */    
+/* 19.22 */    
+/* 19.23 */    private var stateVarDecl_imgIndexStr_: ObservedProperty < String >= ObservedProperty < String >("stateVarDecl_imgIndexStr_", "01")
+/* 19.24 */    
+/* 19.25 */    
+/* 19.26 */    private mut prop imgIndexStr: String {
+/* 19.27 */        get() {
+/* 19.28 */            return this.stateVarDecl_imgIndexStr_.get()
+/* 19.29 */        }
+/* 19.30 */        set(v) {
+/* 19.31 */            this.stateVarDecl_imgIndexStr_.set(v)
+/* 19.32 */        }
+/* 19.33 */    }
+/* 19.34 */    
+/* 19.35 */    
+/* 19.36 */    var imgIndex: Int64 = 1
+/* 19.37 */    
+/* 19.38 */    
+/* 19.39 */    let videoData: ArrayList < VideoDataModel >= ArrayList < VideoDataModel >(VideoDataModel(CJResource(app.media.ic_img01, 20000, ""), "张三", "你好你好你好。。。。", "2024-8-22 14:56", CJResource(app.media.ic_blank_person, 20000, ""), "1111", "1111", "1112", "1113", "你好", 0), VideoDataModel(CJResource(app.media.ic_img02, 20000, ""), "李四", "嗨嗨嗨嗨。。。。", "2024-8-21 14:56", CJResource(app.media.ic_blank_person, 20000, ""), "1111", "1116", "1117", "1119", "你好", 1), VideoDataModel(CJResource(app.media.ic_img03, 20000, ""), "王五", "哈哈哈哈哈哈哈。。。。", "2024-8-20 14:56", CJResource(app.media.ic_blank_person, 20000, ""), "1112", "1514", "1122", "1133", "你好", 2))
+/* 19.40 */    
+/* 19.41 */    
+/* 19.42 */    protected override func aboutToAppear() {
+/* 19.43 */        if(this.videoIndex >= 0) {
+/* 19.44 */            this.index = Int64(this.videoIndex)
+/* 19.45 */        }
+/* 19.46 */    }
+/* 19.47 */    
+/* 19.48 */    
+/* 19.49 */    
+/* 19.50 */    public func build() {
+/* 19.51 */        
+/* 19.52 */        this.observeComponentCreation({ elmtId, isInitialRender =>
+/* 19.53 */            Column() { this.observeComponentCreation({ elmtId, isInitialRender => Swiper(swiperController) { this.observeComponentCreation({ elmtId, isInitialRender => ForEach { let forEachItemGenFunction = { item: VideoDataModel, index: Int64 => this.observeComponentCreation({ elmtId, isInitialRender => Stack(Alignment.Center) { this.observeComponentCreation({ elmtId, isInitialRender => Stack(Alignment.BottomStart) { this.observeComponentCreation({ elmtId, isInitialRender => Stack(Alignment.BottomEnd) { this.observeComponentCreation({ elmtId, isInitialRender => Image("https://game.gtimg.cn/images/val/agamezlk/portrait/${this.imgIndexStr}.png").width(Constants.FULL_SIZE).height(Constants.FULL_SIZE).objectFit(ImageFit.Contain) })
+/* 19.54 */            match(RightComponent(this, head: ObservedProperty("", item.getHead()), likeCount: ObservedProperty("", item.getLickCount()), commentCount: ObservedProperty("", item.getCommentCount()), favoriteCount: ObservedProperty("", item.getFavoriteCount()), shareCount: ObservedProperty("", item.getShareCount()), index: ObservedProperty("", item.getIndex()))) {
+/* 19.55 */                case cv: CustomView => ViewStackProcessor.StartGetAccessRecordingFor(ViewStackProcessor.AllocateNewElmetIdForNextComponent())
+/* 19.56 */                CustomView.create(cv)
+/* 19.57 */                ViewStackProcessor.StopGetAccessRecording()
+/* 19.58 */                case vb: ViewBuilder => vb.build()
+/* 19.59 */                case _ => LegalCallCheck.check(RightComponent(this, head: ObservedProperty("", item.getHead()), likeCount: ObservedProperty("", item.getLickCount()), commentCount: ObservedProperty("", item.getCommentCount()), favoriteCount: ObservedProperty("", item.getFavoriteCount()), shareCount: ObservedProperty("", item.getShareCount()), index: ObservedProperty("", item.getIndex())))
+/* 19.60 */            } }.width(Constants.FULL_SIZE).height(Constants.FULL_SIZE).padding(0) })
+/* 19.61 */            match(VideoInfoComponent(this, name: ObservedProperty("", item.getName()), description: ObservedProperty("", item.getDescription()), hotspot: ObservedProperty("", item.getHotspot()), time: ObservedProperty("", item.getTime()))) {
+/* 19.62 */                case cv: CustomView => ViewStackProcessor.StartGetAccessRecordingFor(ViewStackProcessor.AllocateNewElmetIdForNextComponent())
+/* 19.63 */                CustomView.create(cv)
+/* 19.64 */                ViewStackProcessor.StopGetAccessRecording()
+/* 19.65 */                case vb: ViewBuilder => vb.build()
+/* 19.66 */                case _ => LegalCallCheck.check(VideoInfoComponent(this, name: ObservedProperty("", item.getName()), description: ObservedProperty("", item.getDescription()), hotspot: ObservedProperty("", item.getHotspot()), time: ObservedProperty("", item.getTime())))
+/* 19.67 */            }
+/* 19.68 */            this.observeComponentCreation({ elmtId, isInitialRender => Row() { this.observeComponentCreation({ elmtId, isInitialRender => Row() { this.observeComponentCreation({ elmtId, isInitialRender => Image(CJResource(app.media.ic_hot, 20000, "")).height(14.vp).width(14.vp).fillColor(Color.RED) })
+/* 19.69 */            this.observeComponentCreation({ elmtId, isInitialRender => Text("热度飙升").fontSize(14.vp).fontColor(CJResource(app.color.up_color, 10001, "")) })
+/* 19.70 */            this.observeComponentCreation({ elmtId, isInitialRender => Text(" · " + item.getHotspot()).fontSize(12.vp).maxLines(1).width(item.getHotspot().size * 12).fontColor(Color.WHITE).height(20.vp).textOverflow(TextOverflow.Ellipsis).layoutWeight(1) }) }.width(Constants.ROW_WIDTH) })
+/* 19.71 */            this.observeComponentCreation({ elmtId, isInitialRender => Row() { this.observeComponentCreation({ elmtId, isInitialRender => Divider().vertical(true).color(Color.WHITE).strokeWidth(1).height(14.vp).margin(left: 4.vp, right: 4.vp) })
+/* 19.72 */            this.observeComponentCreation({ elmtId, isInitialRender => Text("1000W人在看").fontSize(12.vp).fontColor(Color.WHITE) })
+/* 19.73 */            this.observeComponentCreation({ elmtId, isInitialRender => Image(CJResource(app.media.ic_arrow_right, 20000, "")).width(14.vp) }) }.layoutWeight(1).justifyContent(FlexAlign.End) }) }.width(Constants.FULL_SIZE).height(36.vp).backgroundColor(Color.GRAY).opacity(0.7).padding(left: 12.vp, right: 12.vp).justifyContent(FlexAlign.Start) }) }.width(Constants.FULL_SIZE).height(Constants.FULL_SIZE) }) } }) }
+/* 19.74 */            
+/* 19.75 */        this.forEachUpdateFunction(elmtId, this.videoData, itemGenFunc: forEachItemGenFunction) } }) }.index(videoIndex).width(Constants.FULL_SIZE).height(Constants.FULL_SIZE).autoPlay(false).indicator(false).loop(true).duration(UInt32(Constants.DURATION)).cachedCount(0).vertical(true).itemSpace(0).curve(Curve.Linear).onChange({ index: Int32 => this.index = Int64(index)
+/* 19.76 */            videoIndex = UInt32(index)
+/* 19.77 */            if(this.imgIndex <= 9) {
+/* 19.78 */                this.imgIndex ++
+/* 19.79 */                var idx = this.imgIndex
+/* 19.80 */                this.imgIndexStr = "0${idx}"
+/* 19.81 */            }
+/* 19.82 */            else if(this.imgIndex > 9 && this.imgIndex <= 24) {
+/* 19.83 */                this.imgIndex ++
+/* 19.84 */                this.imgIndexStr = this.imgIndex.toString()
+/* 19.85 */            }
+/* 19.86 */            else {
+/* 19.87 */                this.imgIndexStr = "01"
+/* 19.88 */                this.imgIndex = 1
+/* 19.89 */            }
+/* 19.90 */        }) }) }.width(Constants.FULL_SIZE).height(Constants.FULL_SIZE).backgroundColor(Color.BLACK)
+/* 19.91 */    })
+/* 19.92 */    
+/* 19.93 */    ()
+/* 19.94 */    
+/* 19.95 */}
+/* 19.96 */
+/* 19.97 */
+/* 19.98 */public init(parent: Option < CustomView >, swiperController!: Option < ObservedProperty < SwiperController >>= None, index!: Option < ObservedProperty < Int64 >>= None, videoIndex!: Option < ObservedProperty < UInt32 >>= None, imgIndexStr!: Option < ObservedProperty < String >>= None, imgIndex!: Option < ObservedProperty < Int64 >>= None, localStorage!: Option < LocalStorage >= None) {
+/* 19.99 */    super(parent, localStorage)
+/* 19.100 */    
+/* 19.101 */    
+/* 19.102 */    match(swiperController) {
+/* 19.103 */        case Some(v) => this.swiperController = v.get()
+/* 19.104 */        case _ =>()
+/* 19.105 */    }
+/* 19.106 */    
+/* 19.107 */    match(index) {
+/* 19.108 */        case Some(v) => this.stateVarDecl_index_ = ObservedProperty < Int64 >("stateVarDecl_index_", v.get())
+/* 19.109 */        case _ =>()
+/* 19.110 */    }
+/* 19.111 */    
+/* 19.112 */    match(videoIndex) {
+/* 19.113 */        case Some(v) => this.videoIndex = v.get()
+/* 19.114 */        case _ =>()
+/* 19.115 */    }
+/* 19.116 */    
+/* 19.117 */    match(imgIndexStr) {
+/* 19.118 */        case Some(v) => this.stateVarDecl_imgIndexStr_ = ObservedProperty < String >("stateVarDecl_imgIndexStr_", v.get())
+/* 19.119 */        case _ =>()
+/* 19.120 */    }
+/* 19.121 */    
+/* 19.122 */    match(imgIndex) {
+/* 19.123 */        case Some(v) => this.imgIndex = v.get()
+/* 19.124 */        case _ =>()
+/* 19.125 */    }
+/* 19.126 */    
+/* 19.127 */    
+/* 19.128 */    this.stateVarDecl_index_.subscribeEx(this)
+/* 19.129 */    
+/* 19.130 */    this.stateVarDecl_imgIndexStr_.subscribeEx(this)
+/* 19.131 */    
+/* 19.132 */    SubscriberManager.getInstance().add(this)
+/* 19.133 */    
+/* 19.134 */    
+/* 19.135 */    registerSelf()
+/* 19.136 */}
+/* 19.137 */
+/* 19.138 */
+/* 19.139 */public override func aboutToBeDeleted() {
+/* 19.140 */    
+/* 19.141 */    this.stateVarDecl_index_.unsubscribeEx(this)
+/* 19.142 */    
+/* 19.143 */    this.stateVarDecl_imgIndexStr_.unsubscribeEx(this)
+/* 19.144 */    
+/* 19.145 */    SubscriberManager.getInstance().delete(this)
+/* 19.146 */}
+/* 19.147 */
+/* 19.148 */
+/* 19.149 */func updateWithValueParams(swiperController!: Option < SwiperController >= Option < SwiperController >.None, index!: Option < Int64 >= Option < Int64 >.None, videoIndex!: Option < UInt32 >= Option < UInt32 >.None, imgIndexStr!: Option < String >= Option < String >.None, imgIndex!: Option < Int64 >= Option < Int64 >.None): Unit {
+/* 19.150 */    
+/* 19.151 */    match(index) {
+/* 19.152 */        case Some(v) => this.index = v
+/* 19.153 */        case _ =>()
+/* 19.154 */    }
+/* 19.155 */    
+/* 19.156 */    match(imgIndexStr) {
+/* 19.157 */        case Some(v) => this.imgIndexStr = v
+/* 19.158 */        case _ =>()
+/* 19.159 */    }
+/* 19.160 */    
+/* 19.161 */}
+/* 19.162 */
+/* 19.163 */
+/* 19.164 */public func rerender() {
+/* 19.165 */    this.updateDirtyElements()
+/* 19.166 */}
+/* 19.167 */
+/* 19.168 */
+/* 19.169 */public func purgeVariableDependenciesOnElmtId(rmElmtId: Int64) {
+/* 19.170 */    
+/* 19.171 */    this.stateVarDecl_index_.purgeDependencyOnElmtId(rmElmtId)
+/* 19.172 */    
+/* 19.173 */    this.stateVarDecl_imgIndexStr_.purgeDependencyOnElmtId(rmElmtId)
+/* 19.174 */    
+/* 19.175 */}
+/* 19.176 */
+/* 19.177 */
+/* 19.178 */}
+/* 19.179 */
+/* ===== End of the Emit ===== */

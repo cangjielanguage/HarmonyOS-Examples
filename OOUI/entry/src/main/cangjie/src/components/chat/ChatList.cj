@@ -1,5 +1,5 @@
 /**
- * Created on 2024/8/9
+ * Created on 2024/8/26
  */
 package ohos_app_cangjie_entry.components.chat
 
@@ -12,11 +12,17 @@ import ohos.resource_manager.*
 import ohos_app_cangjie_entry.util.*
 import ohos_app_cangjie_entry.entity.*
 import ohos_app_cangjie_entry.mock.*
+import ohos.router.Router
+import ohos_app_cangjie_entry.global.*
 
 @Component
 public class ChatList {
     // 聊天项点击的回调
-    func privateChatOnClick(target: (Chat, User)) {}
+    func privateChatOnClick(target: (Chat, User)) {
+        CURRENT_CHAT.set(target[0])
+        TARGET_USER.set(target[1])
+        Router.push(url: "ChatView")
+    }
 
     let tabsController: TabsController = TabsController()
 
@@ -56,7 +62,7 @@ public class ChatList {
                         )
                     }
                 })
-            }.padding(left: 20, right: 20)
+            }.padding(left: 20, right: 20, bottom: 50)
             .backgroundColor(0xffffff)
         }.width(100.percent)
         .height(100.percent)
