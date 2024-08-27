@@ -3,23 +3,17 @@
  */
 package ohos_app_cangjie_entry
 
-internal import ohos.base.*
-internal import ohos.component.*
-internal import ohos.state_manage.*
 import ohos.state_macro_manage.*
 import std.math.*
 import std.collection.*
 
 // D = Dynamic
+// 定义动态几何需要使用的几何类
+
 // 点的默认半径
 const pointRadius = 5.0
 
-extend DCircle <: ToString {
-    public func toString() {
-        return [this.center.x, this.center.y, this.r].toString()
-    }
-}
-
+// 动点
 @Observed
 public class DPoint {
     @Publish
@@ -28,7 +22,8 @@ public class DPoint {
     var y: Float64 = 0.0
 
     // 显隐控制
-    @Publish var visible = true
+    @Publish
+    var visible = true
     // 记录受该点影响的其它点，用于动态更新
     var follower: ArrayList<DPoint> = ArrayList<DPoint>()
 
@@ -45,7 +40,7 @@ public class DPoint {
     var c2: Option<DCircle> = Option<DCircle>.None
     var pos: Int64 = 0
 }
-
+// 动圆
 @Observed
 public class DCircle {
     @Publish
@@ -63,8 +58,32 @@ public class DCircle {
     }
 }
 
+@Observed
+public class DLine {
+    @Publish
+    var p: DPoint
+    @Publish
+    var q: DPoint
+}
+
+extend DCircle <: ToString {
+    public func toString() {
+        return [this.center.x, this.center.y, this.r].toString()
+    }
+}
+
+extend DPoint <: Equatable<DPoint> {
+    public operator func ==(that: DPoint) {
+        return refEq(this, that)
+    }
+
+    public operator func !=(that: DPoint) {
+        return !(this == that)
+    }
+}
+
 // 默认事件无法满足要求,需要自行定义并且绑定到Shape然后自行使用下面的三个函数处理
-// 获取离pos最近的点(< 20.0)，否则为None
+// getPoint获取离pos最近的点(< 20.0)，否则为None
 func getPoint(pos: (Float64, Float64), pointList: ObservedArrayList<DPoint>): Option<DPoint> {
     let x = pos[0]
     let y = pos[1]
@@ -85,7 +104,7 @@ func getPoint(pos: (Float64, Float64), pointList: ObservedArrayList<DPoint>): Op
         return pointList[minPosition]
     }
 }
-// 获取离pos最近的圆(<20.0)，否则为None
+// getCircle获取离pos最近的圆(<20.0)，否则为None
 func getCircle(pos: (Float64, Float64), circleList: ArrayList<DCircle>): Option<DCircle> {
     if (circleList.size == 0) {
         return None
@@ -112,7 +131,7 @@ func getCircle(pos: (Float64, Float64), circleList: ArrayList<DCircle>): Option<
     }
 }
 
-// 获取离点击点最近的两个圆，
+// get2Circle获取离点击点最近的两个圆，若点击位置不在两个圆旁边，则返回None
 func get2Circle(pos: (Float64, Float64), circleList: ArrayList<DCircle>): Option<(DCircle, DCircle)> {
     if (circleList.size == 0) {
         return None
@@ -145,4 +164,16 @@ func 交点(c1: DCircle, c2: DCircle): Array<点> {
     let c11 = 圆(点(c1.center.x, c1.center.y), c1.r)
     let c21 = 圆(点(c2.center.x, c2.center.y), c2.r)
     return 交点(c11, c21)
+}
+
+func 距离(pos: (Float64, Float64), q: DPoint) {
+    return sqrt((q.x - pos[0]) ** 2 + (q.y - pos[1]) ** 2)
+}
+
+func 距离(pos: (Float64, Float64), c: DCircle) {
+    return abs(距离(pos, c.center) - c.r)
+}
+
+func 距离(pos: (Float64, Float64), l: DLine) {
+    距离(点(pos[0], pos[1]), 直线(点(l.p.x, l.p.y), 点(l.q.x, l.q.y)))
 }

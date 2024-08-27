@@ -1,20 +1,22 @@
 package ohos_app_cangjie_entry
 
-import ohos.base.*
-import ohos.component.*
-import ohos.state_manage.*
+internal import ohos.base.*
+internal import ohos.component.*
+internal import ohos.state_manage.*
 import ohos.state_macro_manage.*
-import std.collection.*
-import std.math.*
+internal import std.collection.*
+internal import std.math.*
 
 @Entry
 @Component
 class MyView {
-    @State // obj记录触摸刚开始时捕捉到的对象
+    // obj记录触摸刚开始时捕捉到的对象
+    @State
     var obj: Option<DPoint> = Option<DPoint>.None
     // tmpPoint用于临时存储
     var tmpPoint: ArrayList<DPoint> = ArrayList<DPoint>()
-    @State // current用于切换不同的功能: 0, 1, 2, 3分别对应["移动", "绘点", "绘圆", "双击清空"]
+    // current用于切换不同的功能: 0, 1, 2, 3分别对应["移动", "绘点", "绘圆", "双击清空"]
+    @State
     var current = 0
     @State
     var pointList: ObservedArrayList<DPoint> = ObservedArrayList<DPoint>()
@@ -31,11 +33,11 @@ class MyView {
                 ForEach(
                     pointList,
                     {
-                        p: DPoint, _: Int64 => if (p.rule == 0) {
+                        p: DPoint, _: Int64 => if (p.rule == 0 && p.visible) {
                             // 绘制无约束的自由点，颜色为黑色
                             Circle(width: 2.0 * pointRadius, height: 2.0 * pointRadius).offset(x: p.x - pointRadius,
                                 y: p.y - pointRadius)
-                        } else if (p.rule == 1) {
+                        } else if (p.rule == 1 && p.visible) {
                             // 绘制依附在某个圆上的点，颜色为蓝色
                             if (let Some(c) <- p.theCircle) {
                                 // 这里必须明确使用p.theDeg，使用模式匹配定义Some(theta)无法更新
@@ -63,9 +65,11 @@ class MyView {
                     index,
                     {
                         i: Int64, _: Int64 => if (i < circleList.size) {
-                            Circle(width: 2.0 * circleList[i].r, height: 2.0 * circleList[i].r).offset(
-                                x: circleList[i].center.x - circleList[i].r, y: circleList[i].center.y - circleList[i].r
-                            ).fillOpacity(0.0).strokeWidth(2).stroke(Color.RED)
+//                            let c = circleList[i]
+                            if (circleList[i].center.visible && circleList[i].p.visible) {
+                                Circle(width: 2.0 * circleList[i].r, height: 2.0 * circleList[i].r).offset(x: circleList[i].center.x - circleList[i].r,
+                                    y: circleList[i].center.y - circleList[i].r).fillOpacity(0.0).strokeWidth(2).stroke(Color.RED)
+                            }
                         }
                     }
                 )
@@ -75,7 +79,7 @@ class MyView {
                 event: TouchEvent => if (current == 0) {
                     if (event.eventType.toString() == "Down") {
                         // 获取触摸开始时的点，保存到obj中
-                        obj = getPoint(( event.touches[0].x, event.touches[0].y), pointList)
+                        obj = getPoint((event.touches[0].x, event.touches[0].y), pointList)
                     } else if (event.eventType.toString() == "Move") {
                         // 在手指移动过程中自动更新触摸到的点的位置
                         if (let Some(p) <- obj) {
@@ -136,7 +140,7 @@ class 功能按钮 {
 }
 
 // 根据触摸坐标(x, y)实时更新点p的坐标
-func 点更新(p: DPoint, x: Float64, y: Float64) {
+func 点更新(p: DPoint, x: Float64, y: Float64): Unit {
     match (p.rule) {
         // 自由点直接更新坐标
         case 0 =>
@@ -151,17 +155,24 @@ func 点更新(p: DPoint, x: Float64, y: Float64) {
                 }
                 // f为和p相关的某个圆的一个交点
                 if (let (Some(c1), Some(c2)) <- (f.c1, f.c2)) {
-                    // 交点无法保证永远存在性
+                    // 交点无法保证永远存在
                     try {
                         f.x = 交点(c1, c2)[f.pos].x
                         f.y = 交点(c1, c2)[f.pos].y
                         // 确保有交点时重新恢复可见性
                         f.visible = true
+                        for (p in f.follower) {
+                            p.visible = true
+                        }
                     } catch (e: Exception) {
-                        // 无交点时交点计算会抛出异常，扑捉到后隐藏f。
+                        // 无交点时交点计算会抛出异常，捕捉到后隐藏f。
                         f.visible = false
+                        for (p in f.follower) {
+                            p.visible = false
+                        }
                     }
                 }
+                点更新(f, f.x, f.y)
             }
         // 圆上的点更新时不可脱离圆
         case 1 => if (let Some(c) <- p.theCircle) {
@@ -205,6 +216,15 @@ func 绘点(event: ClickEvent, pointList: ObservedArrayList<DPoint>, circleList:
             c1.p.follower.append(newPoint)
             c2.p.follower.append(newPoint)
             pointList.append(newPoint)
+            let updatePoints = [c1.center, c2.center, c1.p, c2.p]
+            for (i in 0..pointList.size) {
+                let pt = pointList[i]
+                for (u in updatePoints) {
+                    if (pt.follower.contains(u)) {
+                        pt.follower.append(newPoint)
+                    }
+                }
+            }
         } else {
             // 吸附在圆上
             let theta = atan2(x - c.center.x, y - c.center.y)
@@ -215,6 +235,15 @@ func 绘点(event: ClickEvent, pointList: ObservedArrayList<DPoint>, circleList:
             pointList.append(newPoint)
             c.center.follower.append(newPoint)
             c.p.follower.append(newPoint)
+            let updatePoints = [c.center, c.p]
+            for (i in 0..pointList.size) {
+                let pt = pointList[i]
+                for (u in updatePoints) {
+                    if (pt.follower.contains(u)) {
+                        pt.follower.append(newPoint)
+                    }
+                }
+            }
         }
     }
     // 点击位置不在圆上

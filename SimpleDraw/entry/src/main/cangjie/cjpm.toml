@@ -26,6 +26,6 @@
   package-option = {}
 
 [profile]
-  build = {incremental = false, lto = ""}
+  build = {incremental = true, lto = ""}
   customized-option = {debug = "-g -Woff all", release = "--fast-math -O2 -Woff all"}
   test = {}
