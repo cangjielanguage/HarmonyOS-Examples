@@ -240,7 +240,6 @@ func 绘点(event: ClickEvent, pointList: ObservedArrayList<DPoint>, circleList:
                 let pt = pointList[i]
                 for (u in updatePoints) {
                     if (pt.follower.contains(u)) {
-                        AppLog.info("测试")
                         pt.follower.append(newPoint)
                     }
                 }

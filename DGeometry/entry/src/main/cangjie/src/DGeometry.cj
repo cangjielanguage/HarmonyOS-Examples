@@ -58,6 +58,14 @@ public class DCircle {
     }
 }
 
+@Observed
+public class DLine {
+    @Publish
+    var p: DPoint
+    @Publish
+    var q: DPoint
+}
+
 extend DCircle <: ToString {
     public func toString() {
         return [this.center.x, this.center.y, this.r].toString()
@@ -156,4 +164,16 @@ func 交点(c1: DCircle, c2: DCircle): Array<点> {
     let c11 = 圆(点(c1.center.x, c1.center.y), c1.r)
     let c21 = 圆(点(c2.center.x, c2.center.y), c2.r)
     return 交点(c11, c21)
+}
+
+func 距离(pos: (Float64, Float64), q: DPoint) {
+    return sqrt((q.x - pos[0]) ** 2 + (q.y - pos[1]) ** 2)
+}
+
+func 距离(pos: (Float64, Float64), c: DCircle) {
+    return abs(距离(pos, c.center) - c.r)
+}
+
+func 距离(pos: (Float64, Float64), l: DLine) {
+    距离(点(pos[0], pos[1]), 直线(点(l.p.x, l.p.y), 点(l.q.x, l.q.y)))
 }
