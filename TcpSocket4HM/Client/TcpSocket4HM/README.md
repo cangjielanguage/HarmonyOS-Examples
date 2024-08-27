@@ -8,6 +8,7 @@
 ## 项目运行效果
 ![img.png](screenshots%2Fimg.png)
 ### Client端
+![img_1.png](screenshots%2Fimg_1.png)
 #### Client端使用仓颉SDK，共一个页面，为index.cj。在entry/src/main/cangjie/src中，有两个文件夹，分别为models文件夹和utils文件夹
 
 ### models文件夹
@@ -21,8 +22,7 @@
 #### 存放统一日志类HiLog和Tcp通信类Socket4CJ
 
 ### Server端
+![img_2.png](screenshots%2Fimg_2.png)
+#### Server端地址为上一级文件夹的Sever目录
 
-#### Gitee地址：https://gitee.com/liuzian310011/tcp-socket-server4-cj.git
-
-##### 克隆仓库请使用如下命令：git clone https://gitee.com/liuzian310011/tcp-socket-server4-cj.git
-
+##### Sever端主要为接收客户端（Client）消息、给客户端发送消息等
