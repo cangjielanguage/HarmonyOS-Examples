@@ -1,11 +1,11 @@
 package ohos_app_cangjie_entry
 
-import ohos.base.*
-import ohos.component.*
-import ohos.state_manage.*
+internal import ohos.base.*
+internal import ohos.component.*
+internal import ohos.state_manage.*
 import ohos.state_macro_manage.*
-import std.collection.*
-import std.math.*
+internal import std.collection.*
+internal import std.math.*
 
 @Entry
 @Component
