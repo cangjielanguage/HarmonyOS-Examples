@@ -37,16 +37,28 @@
       "value": "关注"
     },
     {
-      "name": "featured",
-      "value": "精选"
-    },
-    {
       "name": "recommend",
       "value": "推荐"
     },
     {
       "name": "movie_room",
       "value": "放映厅"
+    },
+    {
+      "name": "home",
+      "value": "首页"
+    },
+    {
+      "name": "friend",
+      "value": "朋友"
+    },
+    {
+      "name": "message",
+      "value": "消息"
+    },
+    {
+      "name": "my",
+      "value": "我"
     }
   ]
 }
