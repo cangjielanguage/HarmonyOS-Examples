@@ -321,6 +321,11 @@ public class RightComponent {
                 Image(@r(app.media.share1)).height(30.vp).width(35.vp).objectFit(ImageFit.ScaleDown)
                 Text('分享').fontSize(10.vp).fontColor(Color.WHITE).opacity(0.7)
             }.width(Constants.COLUMN_WIDTH).height(50.vp)
+            //唱片
+            Row() {
+                Image(@r(app.media.ic_movie_fill)).width(30.vp).height(30.vp).borderRadius(
+                    50).margin(left: 2)
+            }.width(Constants.COLUMN_WIDTH).height(60.vp)
         }.margin(bottom: 36.vp).height(Constants.COLUMN_HEIGHT).width(60.vp).justifyContent(FlexAlign.End)
     }
 }

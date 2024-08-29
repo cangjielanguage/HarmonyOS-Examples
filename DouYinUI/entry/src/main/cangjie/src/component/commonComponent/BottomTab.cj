@@ -15,18 +15,37 @@ import cj_res_entry.app
 public class BottomTab {
     @Link var currentIndex: Int64
 
-    let bottomTabList: Array<CJResource> = [@r(app.string.home), @r(app.string.friend),@r(app.media.ic_plus_square),@r(app.string.message), @r(app.string.my)]
+
+    //根据用户的点击index更改bottomTab中的字体的颜色
+    private func changeTextColorByIndex(index:Int64):CJResource{
+        if (this.currentIndex != index) {
+        	return @r(app.color.dark_gray_color)
+        }else if (this.currentIndex == index && this.currentIndex != 0) {
+            return @r(app.color.light_black)
+        }else{
+        	return @r(app.color.nor_white)
+        }
+    }
+
+    //根据用户点击的index更改bottomTab中间添加按钮的颜色
+    private func changeAddColorByIndex():CJResource {
+        if (this.currentIndex == 0) {
+        	return @r(app.color.nor_white)
+        }else {
+        	return @r(app.color.light_black)
+        }
+    }
 
     func build() {
         List() {
             ForEach(
-                bottomTabList,
+                Constants.bottomTabList,
                 itemGeneratorFunc: {
                     item: CJResource, index: Int64 => ListItem() {
                         Row() {
-                            Text(item).fontSize(16.vp).fontColor(Color.WHITE)
+                            Text(item).fontSize(16.vp).fontColor(changeTextColorByIndex(index))
                             if (index == 2) {
-                                Image(item).width(28.vp).aspectRatio(1).fillColor(Color.WHITE)
+                                Image(item).width(28.vp).aspectRatio(1).fillColor(changeAddColorByIndex())
                             }
                         }.padding(top: 15.vp).width(20.percent).height(Constants.FULL_SIZE)
                         .justifyContent(FlexAlign.Center)

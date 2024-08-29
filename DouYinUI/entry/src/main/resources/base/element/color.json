@@ -17,16 +17,20 @@
       "value": "#bbbbbb"
     },
     {
-      "name": "up_color",
-      "value": "#ff3300"
-    },
-    {
       "name": "comment_text_color",
       "value": "#5B5B5B"
     },
     {
       "name": "comment_nor_text_color",
       "value": "#b1b1b1"
+    },
+    {
+      "name": "dark_gray_color",
+      "value": "#82878d"
+    },
+    {
+      "name": "light_black",
+      "value": "#181d23"
     }
   ]
 }
