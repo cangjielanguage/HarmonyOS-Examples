@@ -125,7 +125,7 @@ class CaculatorTool {
                 case r'/' | r'÷' => if (right == 0.0) {
                     throw ExpressionException("Divide By Zero Error")
                 } else {
-                    values.append(left - right)
+                    values.append(left / right)
                 }
                 case _ => ()
             }
