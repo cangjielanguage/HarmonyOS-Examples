@@ -8,7 +8,10 @@
 
 ### 首页
 #### 推荐
-![recommended](./screenshots/image-20240826200558897.png)
+![recommended](./screenshots/home.png)
 
 #### 评论区
-![comments](./screenshots/image-20240826200749261.png)
+![comments](./screenshots/comment.png)
+
+### 消息
+![message.png](./screenshots/message.png)

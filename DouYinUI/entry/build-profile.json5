@@ -3,6 +3,11 @@
   "buildOption": {
     "cangjieOptions": {
       "path": "./src/main/cangjie/cjpm.toml"
+    },
+    "externalNativeOptions": {
+      "path": "./src/main/cpp/CMakeLists.txt",
+      "arguments": "",
+      "cppFlags": "",
     }
   },
   "buildOptionSet": [

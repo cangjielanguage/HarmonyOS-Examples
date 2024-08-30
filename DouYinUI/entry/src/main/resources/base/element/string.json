@@ -21,18 +21,6 @@
       "value": "分享"
     },
     {
-      "name": "upgrade_hot",
-      "value": "上升热点"
-    },
-    {
-      "name": "concern",
-      "value": "98万人在看"
-    },
-    {
-      "name": "online_people",
-      "value": "98万人在看"
-    },
-    {
       "name": "focus",
       "value": "关注"
     },
@@ -41,8 +29,36 @@
       "value": "推荐"
     },
     {
-      "name": "movie_room",
-      "value": "放映厅"
+      "name": "winnow",
+      "value": "精选"
+    },
+    {
+      "name": "playlet",
+      "value": "短剧"
+    },
+    {
+      "name": "address",
+      "value": "广州"
+    },
+    {
+      "name": "children",
+      "value": "少儿"
+    },
+    {
+      "name": "exp",
+      "value": "经验"
+    },
+    {
+      "name": "free_tv",
+      "value": "免费看剧"
+    },
+    {
+      "name": "game",
+      "value": "游戏"
+    },
+    {
+      "name": "live",
+      "value": "直播"
     },
     {
       "name": "home",

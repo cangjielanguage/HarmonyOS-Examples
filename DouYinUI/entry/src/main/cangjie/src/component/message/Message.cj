@@ -12,8 +12,8 @@ import ohos.state_macro_manage.*
 public class Message{
     func build() {
         Column(){
-            Text("消息")
-            .fontSize(50.vp)
+            MessageTop()
+            MessageBody()
         }
         .width(100.percent)
         .height(100.percent)
