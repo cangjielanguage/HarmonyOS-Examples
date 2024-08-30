@@ -1,25 +1,45 @@
 /**
  * Created on 2024/8/11
  */
+
 package ohos_app_cangjie_entry.constants
 import std.collection.{ArrayList, HashMap}
-import ohos.base.CJResource
+import ohos.base.*
 import ohos.state_macro_manage.r
 import cj_res_entry.app
 import ohos_app_cangjie_entry.models.{HomeMenuModel, ShopInfoModel, ProductInfoModel}
 public class HomeConstants {
     public static let HOME_HEADER_HEIGNT: Int64  = 34
 
+    public static let HOME_HEADER_TOP_PADDING: Int64 = 10
+
 
     public static let HOME_SEARCH_GUESS: ArrayList<String> = ArrayList<String>("麻辣烫", "火锅", "胡辣汤", "包子", "红烧鱼", "冒菜")
 
+    public static let HOME_BANNER_TOP_MARGIN = 10
     public static let HOME_BANNER_HEIGHT: Int64 = 200
-    public static let HOME_BANNER_PADDING: Int64 = 20
     public static let HOME_BANNER_LIST: ArrayList<CJResource> = ArrayList<CJResource>(@r(app.media.ic_banner_1),
         @r(app.media.ic_banner_2), @r(app.media.ic_banner_3), @r(app.media.ic_banner_4), @r(app.media.ic_banner_5))
 
+    public static let HOME_MENU_TOP_MARGIN = 10
     public static let HOME_MENU_PADDING = 4
-    public static let HOME_MENU_HEIGHT = 200
+    public static let HOME_MENU_HEIGHT_SM = 200
+    public static let HOME_MENU_HEIGHT_MD = 100
+    public static let HOME_MENU_HEIGHT_LG = 100
+
+    public static let HOME_MENU_LIST_SPACE_SM: Int64 = 0
+    public static let HOME_MENU_LIST_SPACE_MD: Int64 = 36
+    public static let HOME_MENU_LIST_SPACE_LG: Int64 = 72
+
+    public static let HOME_MENU_ITEM_HEIGHT_SM: Int64 = 94
+    public static let HOME_MENU_ITEM_HEIGHT_MD: Int64 = 100
+    public static let HOME_MENU_ITEM_HEIGHT_LG: Int64 = 100
+
+    public static let HOME_MENU_ITEM_WIDTH_SM: Length = Length(20, unitType: LengthType.percent)
+    public static let HOME_MENU_ITEM_WIDTH_MD: Length = Length(94)
+    public static let HOME_MENU_ITEM_WIDTH_LG: Length = Length(94)
+
+
     public static let HOME_MENU_LIST: ArrayList<HomeMenuModel> = ArrayList<HomeMenuModel>(
         HomeMenuModel(@r(app.media.menu_1), "精选早餐"),
         HomeMenuModel(@r(app.media.menu_6), "优惠券礼包"),
@@ -33,7 +53,7 @@ public class HomeConstants {
         HomeMenuModel(@r(app.media.menu_10), "领取优惠券")
     )
 
-    public static let HOME_SHOP_RECOMMEND_HEIGHT = 140
+    public static let HOME_SHOP_RECOMMEND_HEIGHT = 120
     // 附近商家
     public static let NEARBY_SHOP_LIST: ArrayList<ShopInfoModel> = ArrayList<ShopInfoModel>(
         ShopInfoModel(@r(app.media.shop_logo_1), "河北饭店", "5.0", 300, ArrayList<String>("优选商家")),
