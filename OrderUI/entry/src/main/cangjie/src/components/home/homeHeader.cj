@@ -11,25 +11,29 @@ import ohos.state_macro_manage.*
 import ohos.resource_manager.*
 import ohos_app_cangjie_entry.constants.*
 import cj_res_entry.app
+import ohos_app_cangjie_entry.utils.ResourceUtil
 
 @Component
 public class HomeHeader {
+    @StorageLink["currentBreakpoint"] var currentBreakpoint: String = ""
     func build() {
-        Row(BaseConstants.ROW_SPACE_4) {
+        Row(BaseConstants.ROW_COLUMN_SPACE_WIDE) {
             HomePosition()
 
             HomeSearch()
 
             Image(@r(app.media.ic_scan))
-                .width(@r(app.float.icon_width_two))
-                .height(@r(app.float.icon_height_two))
+                .width(@r(app.float.icon_width_large))
+                .height(@r(app.float.icon_height_large))
         }
         .alignItems(VerticalAlign.Center)
         .justifyContent(FlexAlign.Start)
         .height(HomeConstants.HOME_HEADER_HEIGNT)
         .width(100.percent)
-        .padding(top: BaseConstants.BASE_PADDING, right: BaseConstants.BASE_PADDING,
-            bottom: 0, left: BaseConstants.BASE_PADDING)
-//        .backgroundColor(@r(app.color.background_primary))
+        .padding(
+            right: ResourceUtil.getBasePadding().getValue(this.currentBreakpoint),
+            left: ResourceUtil.getBasePadding().getValue(this.currentBreakpoint),
+            top: Length(HomeConstants.HOME_HEADER_TOP_PADDING)
+        )
     }
 }

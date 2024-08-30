@@ -16,85 +16,20 @@ import ohos_app_cangjie_entry.constants.*
 @Entry
 @Component
 class MyView {
-    @State
-    var currentIndex: Int32 = 0
-
-    let tabList: ArrayList<TabBar> =  ArrayList<TabBar>(
-            TabBar(@r(app.media.ic_home), @r(app.media.ic_home_select), "首页", "home"),
-            TabBar(@r(app.media.ic_message), @r(app.media.ic_message_select), "消息", "message"),
-            TabBar(@r(app.media.ic_me), @r(app.media.ic_me_select), "我的", "me")
-        )
-
-    // 文档的 onPageShow()
-    protected override func onShow() {
-
-    }
-    // 文档的 onPageHide()
-    protected override func onHide() {
-
-    }
-    // 文档的 onBackPress()
-    protected override func onBackPress() {
-        return false
-    }
-
-    @Builder
-    func tabBarBuilder(index: Int64) {
-        Column() {
-//            if (item.getName() == this.tabList.getData(Int64(this.currentIndex)).getName()) {
-            if(index == Int64(this.currentIndex)) {
-                Image(this.tabList[index].getSelectIcon())
-                .width(20)
-                .height(20)
-
-                Text(this.tabList[index].getTitle())
-                .fontSize(@r(app.float.font_size_small))
-                .fontColor(@r(app.color.text_color_primary))
-
-            }else {
-                Image(this.tabList[0].getIcon())
-                .width(20)
-                .height(20)
-
-                Text(this.tabList[0].getTitle())
-                .fontSize(@r(app.float.font_size_small))
-                .fontColor(@r(app.color.text_color_primary))
-            }
-        }
-    }
+    @StorageLink["bottomRectHeight"] var bottomRectHeight: Length = Length(0)
+    @StorageLink["topRectHeight"] var topRectHeight: Length = Length(0)
 
     func build() {
     	Column() {
-            Tabs(BarPosition.End) {
-                ForEach(this.tabList, itemGeneratorFunc: {
-                    tabBar: TabBar, index: Int64 =>
-                    TabContent() {
-                        if(index == 0) {
-                            Home()
-                        } else if (index == 1) {
-                            Message()
-                        } else if (index == 2) {
-                            Me()
-                        }
-                    }
-                    // TODO 这里图标先写死，等搞清楚如何自定义tabBar时再来实现，自定义tabBar，使用tabBarBuilder()函数
-                    // TODO 这里icon目前还不支持@r(app.media.ic_home)这种写法，等官方回复再说
-                    .tabBar(icon: @r(app.media.ic_home), text: tabBar.getTitle())
-                })
-            }
-            .vertical(false)
-            .scrollable(true)
-            .barMode(BarMode.Fixed)
-            .animationDuration(400)
-            .onChange({index: Int32 =>
-                this.currentIndex = index
-            })
-            .width(100.percent)
-
+            Home()
     	}
+        // TODO 这里手动设置避让安全区，如果后面tabs 默认躲避 安全区，可以再修改
+        .padding(top: this.topRectHeight, bottom: this.bottomRectHeight)
+        // TODO 如果后面tabs 默认躲避 安全区，可以设置tabs的背景色即可
+        .backgroundColor(@r(app.color.background_secondary))
+        // TODO 后面tabs 默认支持安全区避让特性，可以删除
+        .expandSafeArea(types: [SafeAreaType.SYSTEM], edges: [SafeAreaEdge.BOTTOM, SafeAreaEdge.TOP])
         .height(100.percent)
         .width(100.percent)
-        .backgroundColor(@r(app.color.background_secondary))
-        .expandSafeArea(types: [SafeAreaType.SYSTEM], edges: [SafeAreaEdge.BOTTOM, SafeAreaEdge.TOP])
     }
 }

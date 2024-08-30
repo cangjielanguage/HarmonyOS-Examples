@@ -14,14 +14,11 @@ import ohos_app_cangjie_entry.constants.*
 @Component
 public class HomeSearch {
     func build() {
-        Row(BaseConstants.ROW_SPACE_4) {
+        Row(BaseConstants.ROW_COLUMN_SPACE_THIN) {
             Image(@r(app.media.ic_search))
-                .width(@r(app.float.icon_width_one))
-                .height(@r(app.float.icon_height_one))
-                .margin(top: Length(BaseConstants.NUMBER_0),
-                    left: Length(BaseConstants.NUMBER_8),
-                    bottom: Length(BaseConstants.NUMBER_0),
-                    right: Length(BaseConstants.NUMBER_0))
+                .width(@r(app.float.icon_width_small))
+                .height(@r(app.float.icon_height_small))
+                .margin(left: Length(BaseConstants.NUMBER_8))
 
             Swiper() {
                 ForEach(HomeConstants.HOME_SEARCH_GUESS, itemGeneratorFunc: {item: String, _: Int64 =>
