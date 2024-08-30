@@ -4,7 +4,7 @@
 
 ## 效果预览
 
-![preview](./screenshots/2024-08-26%2020-10-29.gif)
+![preview](./screenshots/preview.gif)
 
 ### 首页
 #### 推荐
