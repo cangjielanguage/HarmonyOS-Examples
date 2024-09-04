@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="cce9145b-dfad-4cdf-9e78-0ab1b14f86bb" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/../BankUI/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/AppScope/app.json5" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/AppScope/resources/base/element/string.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/AppScope/resources/base/media/app_icon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/build-profile.json5" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/code-linter.json5" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/build-profile.json5" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/hvigorfile.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/oh-package.json5" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/cangjie/cjpm.lock" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/cangjie/cjpm.toml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/cangjie/src/Component/homeAdvertisement.cj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/cangjie/src/Component/homeBanner.cj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/cangjie/src/Component/homeEntrance.cj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/cangjie/src/Component/homeHeader.cj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/cangjie/src/Component/homeLocation.cj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/cangjie/src/Component/homeNews.cj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/cangjie/src/Component/homeRecommend.cj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/cangjie/src/Component/homeSwiper.cj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/cangjie/src/Model/homeDataModel.cj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/cangjie/src/Page/home.cj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/cangjie/src/Page/login.cj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/cangjie/src/Page/profile.cj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/cangjie/src/ability_stage.cj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/cangjie/src/index.cj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/cangjie/src/main_ability.cj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/module.json5" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/element/color.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/element/string.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/BankofChinalogo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/activity_advertisement1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/activity_advertisement2.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/background.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/cangjie_banner.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/foreground.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_app_background.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_creditcard_actived.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_creditcard_normal.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_delete.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_hide.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_home_account.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_home_actived.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_home_login.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_home_news.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_home_normal.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_home_pay.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_home_quit.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_home_scan.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_home_service.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_home_transfer.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_life_actived.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_life_normal.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_location_gps.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_location_telephone.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_mine_actived.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_mine_normal.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_news_hot.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_no_search.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_person.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_profile_account.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_profile_service.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_profile_tokens.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_public_arrow_left.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_public_arrow_right.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_public_search.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_public_swiper1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_public_swiper2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_public_swiper3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_show.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_sub_activity.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_sub_bill_manage.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_sub_exchange.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_sub_insure.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_sub_life_bill.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_sub_loan.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_sub_more.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_sub_phone_bill.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_sub_vip.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_sub_wealth.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_vip.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_wealth_actived.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/ic_wealth_normal.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/layered_image.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/login_method1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/login_method2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/login_method3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/logo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/media/startIcon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/base/profile/main_pages.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/en_US/element/string.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/entry/src/main/resources/zh_CN/element/string.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/hvigor/cangjie-build-support-1.0.3.tgz" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/hvigor/hvigor-config.json5" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/hvigorfile.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/oh-package-lock.json5" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../BankUI/oh-package.json5" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="GotoFileConfiguration">
+    <file-type-list>
+      <filtered-out-file-type name="CangjieMacrocall" />
+    </file-type-list>
+  </component>
+  <component name="HiLogStateProjectLevelPreference">
+    <panelStates>
+      <hilogPanelState>
+        <option name="level" value="ERROR" />
+        <option name="logPanelType" value="ONLINE" />
+        <option name="processName" value="com.example.cangjie_bankproject" />
+      </hilogPanelState>
+    </panelStates>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4
+}</component>
+  <component name="ProjectId" id="2lDurhTFH8p9kctHqfPKGDLEIXf" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "29Q0223826000963": "5375573911725437755402",
+    "ASKED_ADD_EXTERNAL_FILES": "true",
+    "Application.entry.executor": "Run",
+    "MODULE_HAP_TIME": "{\"29Q0223826000963entry\":\"2024-09-04T08:15:52.228714620Z\"}",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "ace.nodejs.version": "18.20.1",
+    "auto_debug_bundleName": "0000002F0339027B2F3DF04E574DC6263E7DC0199F02BDE83B5D2E22864AEEBF26C8BC6C79E513540729149D8572A6EBD396E88560165542A7CCB6A5C990AA",
+    "auto_debug_cert_list": "00000023F897E258980E37C1C9E40802D9A3FFBC086DECE834D121725901ED81790BC71F294EBF972E9AE7597CCAD369554468",
+    "auto_debug_device_list": "000000AFED91C9E0F9E77872445C32A1935E9C6F25911DBFBCFDB9DF2FEAF9708D2C7D35EE8EAE0B709611E692163583A6BDC82CFFCCAFBA6B98BF7DA815EA42BC864730FDF82DA9773F7D2AAD9B08BAA33116CEFEC5CD92A424D2776B6AFEDC5259CF2C06AB7CAFEE2D58AF733F53E17E1CC47FAEB7C646E269896BA7DBFC228F6E7634A1B31038C3B66A593C36BBE9CAFDA384DC92AE01BD37A1DFCF9D32F68E4D90B2152C74DA5650F66E06C2FA7BA06FC22C58D4D17AA878F2E751AEB2",
+    "auto_debug_package_name": "0000002F6FA8C1E8F64CAD83ECF851B7FC2EDE899AC73E0759B29ACED652FDE0CD2EE21D3B5E248C2F657655886F08D718049770C656AD3855612C0F74067D",
+    "auto_debug_team_id": "00000021F5D4085D96F22E1BEB032F2F1B282D332CFD1794AF1934C409301093126C7D13443B94C25626D82C41A0659EAB",
+    "last_opened_file_path": "/Users/xiongyidaryl/Desktop/CangjieProject/HarmonyOS-Examples/Cangjie_BankProject",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "preferences.pluginManager"
+  },
+  "keyToStringList": {
+    "reqPermissions": [
+    ]
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/entry/src/main/resources/base" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/entry/src/main/resources/base/media" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Application.entry">
+    <configuration name="entry" type="HotReLoadTask" factoryName="Hot Reload">
+      <MODULE_NAME />
+      <REINSTALL_APPLICATION>true</REINSTALL_APPLICATION>
+      <ENVIRONMENT_VARIABLES>[]</ENVIRONMENT_VARIABLES>
+      <DEBUG_LINE_ENABLE_DATA>false</DEBUG_LINE_ENABLE_DATA>
+      <AUTO_DEPENDENCIES_DATA>true</AUTO_DEPENDENCIES_DATA>
+      <INSTALL_FLAGS_CONFIG_KEY />
+      <LAUNCH_FLAGS_CONFIG_KEY />
+      <LAUNCH_ABILITY_CONFIG_TYPE>Default Ability</LAUNCH_ABILITY_CONFIG_TYPE>
+      <LAUNCH_ABILITY_CONFIG_VALUE />
+      <SYMBOL_DIRS>[]</SYMBOL_DIRS>
+      <DEBUGGER_TYPE>Detect Automatically</DEBUGGER_TYPE>
+      <MULTI_HAP_MODULE_DATA>[]</MULTI_HAP_MODULE_DATA>
+      <SHOW_STATIC_VARIABLES>true</SHOW_STATIC_VARIABLES>
+      <LOGGING_TARGET_CHANNELS>lldb process:gdb-remote packets</LOGGING_TARGET_CHANNELS>
+      <USER_POST_ATTACH_COMMANDS>[]</USER_POST_ATTACH_COMMANDS>
+      <USER_STARTUP_COMMANDS>[]</USER_STARTUP_COMMANDS>
+      <ETS_SOURCE_PARIS>[]</ETS_SOURCE_PARIS>
+      <DEPLOY_MULTI_HAP>false</DEPLOY_MULTI_HAP>
+      <ASAN_ENABLE_DATA>false</ASAN_ENABLE_DATA>
+      <TSAN_ENABLE_DATA>false</TSAN_ENABLE_DATA>
+      <ERROR_INFO_ENHANCE_ENABLE_DATA>false</ERROR_INFO_ENHANCE_ENABLE_DATA>
+      <MULTI_THREAD_CHECK_SELECTED_DATA>false</MULTI_THREAD_CHECK_SELECTED_DATA>
+      <HOT_RELOAD_MODULE_NAME>entry</HOT_RELOAD_MODULE_NAME>
+      <method v="2">
+        <option name="Build.Hvigor.HotReloadBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Cangjie_BankProject [SyncCangjieResource]" type="HvigorRunConfiguration" factoryName="HvigorRunConfiguration" temporary="true">
+      <option name="applicationParameters" value="--mode module -p module=entry@default SyncCangjieResource --analyze=normal --parallel --incremental" />
+      <option name="nodeInterpreter" value="$APPLICATION_HOME_DIR$/tools/node/bin" />
+      <option name="scriptFile" value="$APPLICATION_HOME_DIR$/tools/hvigor/bin/hvigorw.js" />
+      <option name="workingDir" value="$PROJECT_DIR$" />
+      <method v="2" />
+    </configuration>
+    <configuration name="entry" type="OhosDebugTask" factoryName="OpenHarmony App">
+      <MODULE_NAME>entry</MODULE_NAME>
+      <REINSTALL_APPLICATION>true</REINSTALL_APPLICATION>
+      <ENVIRONMENT_VARIABLES>[]</ENVIRONMENT_VARIABLES>
+      <DEBUG_LINE_ENABLE_DATA>false</DEBUG_LINE_ENABLE_DATA>
+      <AUTO_DEPENDENCIES_DATA>true</AUTO_DEPENDENCIES_DATA>
+      <INSTALL_FLAGS_CONFIG_KEY />
+      <LAUNCH_FLAGS_CONFIG_KEY />
+      <LAUNCH_ABILITY_CONFIG_TYPE>Default Ability</LAUNCH_ABILITY_CONFIG_TYPE>
+      <LAUNCH_ABILITY_CONFIG_VALUE />
+      <SYMBOL_DIRS>[]</SYMBOL_DIRS>
+      <DEBUGGER_TYPE>Detect Automatically</DEBUGGER_TYPE>
+      <MULTI_HAP_MODULE_DATA>[]</MULTI_HAP_MODULE_DATA>
+      <SHOW_STATIC_VARIABLES>true</SHOW_STATIC_VARIABLES>
+      <LOGGING_TARGET_CHANNELS>lldb process:gdb-remote packets</LOGGING_TARGET_CHANNELS>
+      <USER_POST_ATTACH_COMMANDS>[]</USER_POST_ATTACH_COMMANDS>
+      <USER_STARTUP_COMMANDS>[]</USER_STARTUP_COMMANDS>
+      <ETS_SOURCE_PARIS>[]</ETS_SOURCE_PARIS>
+      <DEPLOY_MULTI_HAP>false</DEPLOY_MULTI_HAP>
+      <ASAN_ENABLE_DATA>false</ASAN_ENABLE_DATA>
+      <TSAN_ENABLE_DATA>false</TSAN_ENABLE_DATA>
+      <ERROR_INFO_ENHANCE_ENABLE_DATA>false</ERROR_INFO_ENHANCE_ENABLE_DATA>
+      <MULTI_THREAD_CHECK_SELECTED_DATA>false</MULTI_THREAD_CHECK_SELECTED_DATA>
+      <method v="2">
+        <option name="Build.Hvigor.BeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Hvigor.Cangjie_BankProject [SyncCangjieResource]" />
+        <item itemvalue="Hvigor.Cangjie_BankProject [SyncCangjieResource]" />
+        <item itemvalue="Hvigor.Cangjie_BankProject [SyncCangjieResource]" />
+        <item itemvalue="Hvigor.Cangjie_BankProject [SyncCangjieResource]" />
+        <item itemvalue="Hvigor.Cangjie_BankProject [SyncCangjieResource]" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="VcsManagerConfiguration">
+    <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
+  </component>
+</project>
