@@ -19,19 +19,19 @@ public class HomeNews{
             '震惊!今日黄金价格跌破史低' ,
             '08.30，今日证券'])
 
-    func build(){
-        Row(){
+    func build() {
+        Row() {
             Image(@r(app.media.ic_news_hot))
-            .width(80)
-            .height(80)
-            .margin(left:12)
-        Swiper(controller) {
-            ForEach(
-                newsList,
-                itemGeneratorFunc: {
-                    item: String, index: Int64 => Text(item).fontSize(20).fontColor(Color.BLACK)
-                })
-        }.autoPlay(true).indicator(false).vertical(true).itemSpace(10).width(100.percent).padding(left:6,right:12,bottom:8,top:8)
+                .width(80)
+                .height(80)
+                .margin(left:12)
+            Swiper(controller) {
+                ForEach(
+                    newsList,
+                    itemGeneratorFunc: {
+                        item: String, index: Int64 => Text(item).fontSize(20).fontColor(Color.BLACK)
+                    })
+            }.autoPlay(true).indicator(false).vertical(true).itemSpace(10).width(100.percent).padding(left:6,right:12,bottom:8,top:8)
+        }
     }
 }
-    }
