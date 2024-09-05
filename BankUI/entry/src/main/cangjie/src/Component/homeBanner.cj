@@ -14,7 +14,7 @@ public class HomeBanner {
                 BannerList,
                 itemGeneratorFunc: {
                     item: iconItem, index: Int64 => Column() {
-                        Image(item.getImage()).width(40.vp).height(40.vp).margin(bottom: 4.vp)
+                        Image(item.getImage()).width(40.vp).height(40.vp).margin(bottom: 4.vp).fillColor(0xF0FFF0)
                         Text(item.getTitle()).fontSize(12).textAlign(TextAlign.Center).fontWeight(FontWeight.W400)
                     }
                 }
