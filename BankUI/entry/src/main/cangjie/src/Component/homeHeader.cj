@@ -63,7 +63,7 @@ public class HomeHeader {
                     weight: FontWeight.W400).textAlign(TextAlign.Start).width(100.percent).height(40.vp).fontWeight(
                     W400).fontSize(14).backgroundColor(Color.WHITE)
                 Image(@r(app.media.ic_public_search)).width(16.vp).height(16.vp).margin(right: 20.vp)
-            }.height(56.vp).width(70.percent)
+            }.height(56.vp).width(70.percent).onClick({event => Router.push(url: 'Search')})
             ForEach(
                 HeaderIconList,
                 itemGeneratorFunc: {

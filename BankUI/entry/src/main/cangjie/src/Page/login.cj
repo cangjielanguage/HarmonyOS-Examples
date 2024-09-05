@@ -31,9 +31,9 @@ public class Login {
         if (this.account == '' || this.password == '') {
             PromptAction.showToast(message: "输入不能为空")
         } else {
-//            this.isShowProgress = true
             this.isLoginCheck = true
             Router.push(url: "MyView")
+//            TODO TimerRouter跳转存在bug,后续待处理
 //            Timer.once(1000 * Duration.millisecond){ =>
 //                    this.isShowProgress = false
 //                    this.isLoginCheck = true
