@@ -30,7 +30,7 @@ public class Profile {
     var show: CJResource = @r(app.media.ic_show)
     @State
     var property: String = '99999'
-
+//    TODO Tabs相关生命周期/跳转存在bug,后续待处理
 //    protected override func aboutToAppear() {
 //        AppLog.info('profile aboutToAppear finish')
 //        if (this.isLoginCheck == false) {
