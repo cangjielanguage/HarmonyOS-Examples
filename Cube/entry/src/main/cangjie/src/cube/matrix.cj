@@ -1,4 +1,4 @@
-package cangjie_hmos_example.cube
+package ohos_app_cangjie_entry.cube
 
 type Vector = Array<(Face, Int64)>
 type Matrix = Array<Vector>

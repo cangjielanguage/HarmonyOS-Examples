@@ -1,4 +1,4 @@
-package cangjie_hmos_example.cube
+package ohos_app_cangjie_entry.cube
 
 public enum Rotation <: ToString & Hashable & Equatable<Rotation> {
     // 在魔方研究中，通常用 Front/Back/Left/Right/Up/Down 表示六个面以及对应的原子操作，即正对此面顺时针旋转 90 度

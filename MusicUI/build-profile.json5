@@ -10,6 +10,9 @@
         "buildOption": {
           "strictMode": {
             "caseSensitiveCheck": true
+          },
+          "cangjieOptions": {
+            "abiFilters": ["x86_64"]
           }
         }
       }
