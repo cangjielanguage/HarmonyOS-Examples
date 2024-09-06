@@ -1,4 +1,4 @@
-package cangjie_hmos_example
+package ohos_app_cangjie_entry
 
 internal import ohos.base.*
 internal import ohos.component.*
@@ -6,7 +6,7 @@ internal import ohos.state_manage.*
 import ohos.state_macro_manage.*
 
 import std.collection.*
-import cangjie_hmos_example.cube.*
+import ohos_app_cangjie_entry.cube.*
 
 let colorMap = HashMap<Face, UInt32>([
     (F, 0x009E60), (B, 0x0051BA),
@@ -46,7 +46,7 @@ class CubeFace {
                 // ForEach(data, itemGeneratorFunc: { block: (Face, Int64), _: Int64 =>
                 //     GridItem { Text(block[1].toString()).block(colorMap[block[0]]) }
                 // })
-                GridItem { Text(data[0][1].toString()).block(colorMap[data[0][0]]) } 
+                GridItem { Text(data[0][1].toString()).block(colorMap[data[0][0]]) }
                 GridItem { Text(data[1][1].toString()).block(colorMap[data[1][0]]) }
                 GridItem { Text(data[2][1].toString()).block(colorMap[data[2][0]]) }
                 GridItem { Text(data[3][1].toString()).block(colorMap[data[3][0]]) }
