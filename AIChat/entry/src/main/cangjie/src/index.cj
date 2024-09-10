@@ -62,6 +62,7 @@ import encoding.json.stream.*
 import std.io.ByteArrayStream
 import std.time.Duration
 import std.sync.sleep
+import ohos.preferences.*
 
 @Entry
 @Component
@@ -90,7 +91,7 @@ class MyView {
       var base_url: String = "";
       var system_prompt: String = "";
 
-			var my_preference = Preferences.getPreferences(getContext(), "save")
+        var my_preference = Preferences.getPreferences(getContext(), "save")
       // model
       if (my_preference.has("model")) {
 				match(my_preference.get("model", ValueType.string(""))) {
@@ -355,7 +356,7 @@ class MyView {
                     this.messages.append(Message(RoleType.System, this.system_prompt));
                   }
                })
-          }.width(100.percent)
+          }.width(100.percent).padding(10)
         }.expandSafeArea(
             types: [SafeAreaType.SYSTEM, SafeAreaType.KEYBOARD],
             edges: [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]
@@ -393,6 +394,7 @@ class MyView {
 			  		  .layoutWeight(1)
 			  		  .borderRadius(6.fp)
 			  		  .margin(right: 10)
+                    .constraintSize(minHeight: 40.vp)
               .onChange({change_str: String => this.prompt = change_str;})
               .onClick({event: ClickEvent =>
                  match (event.source) {
