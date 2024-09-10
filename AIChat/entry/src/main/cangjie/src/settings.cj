@@ -2,23 +2,42 @@
  * Created on 31/8/2024
  */
 package ohos_app_cangjie_entry
-internal import ohos.component.Blank
-internal import ohos.component.Checkbox
-internal import ohos.component.Slider
-internal import ohos.component.SliderChangeMode
-internal import ohos.preferences.*;
-import ohos.state_macro_manage.Entry
-import ohos.state_macro_manage.Component
-import ohos.state_macro_manage.State
-import ohos.state_macro_manage.r
-import ohos.state_macro_manage.Builder
+
+import ohos.state_macro_manage.*
 import ohos.router.Router
-import ohos.component.InputType
+import ohos.component.*
 import std.convert.Parsable
 import std.format.Formatter
+import ohos_app_cangjie_entry.components.*
+import ohos.base.*
+import ohos.state_manage.*
+import ohos.preferences.*
 
 public func getContext(): CPointer<Unit> {
     return getStageContext(gloabl_context.getOrThrow())
+}
+
+@Builder
+func Title(title: CJResource) {
+    Row() {
+        Text(title).fontSize(32).fontWeight(FontWeight.W700)
+    }.width(100.percent)
+    .margin(bottom: 30, top: 30)
+    .justifyContent(FlexAlign.Start)
+}
+
+@Builder
+func Btn(title: CJResource, onClick: (ClickEvent) -> Unit) {
+    Button(title)
+    .shape(ShapeType.Normal)
+    .fontColor(0xffffff)
+    .fontSize(16)
+    .width(70)
+    .height(40)
+    .shape(ShapeType.Normal)
+    .borderRadius(6.fp)
+    .backgroundColor(0x161315)
+    .onClick(onClick)
 }
 
 
@@ -104,152 +123,94 @@ class Settings {
       }
     }
 
-    protected func onPageShow() {
-
+    func back(e: ClickEvent) {
+        Router.back()
     }
 
-    func build() {
-			 Column {
-         Text(@r(app.string.setting)).fontSize(30).fontWeight(FontWeight.Bold)
-         // model
-         Text(@r(app.string.model)).fontSize(24).textAlign(TextAlign.Start).align(Alignment.Start)
-         TextInput(text: this.model)
-           .placeholderColor(Color.GRAY)
-           .setType(InputType.Normal)
-           .caretColor(Color.BLUE)
-           .height(50)
-           .fontSize(24)
-           .fontColor(Color.BLACK)
-           .borderRadius(10)
-           .padding(left: 20)
-           .borderRadius(6.fp)
-			     .margin(left: 10, right: 10)
-           .onChange({temp_str: String => this.model = temp_str})
-         // api_key
-         Text(@r(app.string.api_key)).fontSize(24).textAlign(TextAlign.Start).align(Alignment.Start)
-         TextInput(text: this.api_key)
-           .placeholderColor(Color.GRAY)
-           .setType(InputType.Password)
-           .caretColor(Color.BLUE)
-           .height(50)
-           .fontSize(24)
-           .fontColor(Color.BLACK)
-           .borderRadius(10)
-           .padding(left: 20)
-           .borderRadius(6.fp)
-			     .margin(left: 10, right: 10)
-           .onChange({temp_str: String => this.api_key = temp_str})
-         // base_url
-         Text(@r(app.string.base_url)).fontSize(24).textAlign(TextAlign.Start).align(Alignment.Start)
-         TextArea(text: this.base_url)
-           .placeholderColor(Color.GRAY)
-           .caretColor(Color.BLUE)
-           .height(80)
-           .fontSize(24)
-           .fontColor(Color.BLACK)
-           .borderRadius(10)
-           .align(Alignment.Center)
-           .padding(left: 20)
-           .borderRadius(6.fp)
-			     .margin(left: 10, right: 10)
-           .onChange({temp_str: String => this.base_url = temp_str})
-         // system_prompt
-         Text(@r(app.string.system_prompt)).fontSize(24).textAlign(TextAlign.Start).align(Alignment.Start)
-         TextArea(text: this.system_prompt)
-           .placeholderColor(Color.GRAY)
-           .caretColor(Color.BLUE)
-           .fontSize(24)
-           .fontColor(Color.BLACK)
-           .borderRadius(10)
-           .padding(left: 20)
-           .borderRadius(6.fp)
-			     .margin(left: 10, right: 10)
-           .onChange({temp_str: String => this.system_prompt = temp_str})
-         // other model configure
-         Text(" ")
-         Text(@r(app.string.model_generator_configure)).fontSize(30).fontWeight(FontWeight.Bold)
-         // max_tokens
-         Row {
-           Text(@r(app.string.max_tokens)).fontSize(24).textAlign(TextAlign.Start).align(Alignment.Start)
-           TextInput(text: "${this.max_tokens}")
-             .placeholderColor(Color.GRAY)
-             .caretColor(Color.BLUE)
-             .fontSize(24)
-             .fontColor(Color.BLACK)
-             .width(120)
-             .borderRadius(10)
-             .borderRadius(6.fp)
-			       .margin(left: 10, right: 10)
-             .onChange({temp_str: String => this.max_tokens = Int64.parse(temp_str)})
-         }.margin(left: 10, right: 10)
+    func save(e: ClickEvent) {
+        var my_preference = Preferences.getPreferences(getContext(), "save")
+        my_preference.put("model", ValueType.string(this.model));
+        my_preference.put("api_key", ValueType.string(this.api_key));
+        my_preference.put("base_url", ValueType.string(this.base_url));
+        my_preference.put("system_prompt", ValueType.string(this.system_prompt));
+        my_preference.put("max_tokens", ValueType.integer(this.max_tokens));
+        my_preference.put("temperature", ValueType.double(this.temperature));
+        my_preference.put("top_p", ValueType.double(this.top_p));
+        my_preference.put("stream", ValueType.bool(this.stream));
+        my_preference.flush();
+        PromptAction.showToast(message: "Configure save ok! \n 配置保存成功！");
+    }
 
-         // temperature
-         Row {
-          Text(@r(app.string.temperature)).fontSize(24).textAlign(TextAlign.Start).align(Alignment.Start)
-          Text("${this.temperature}")
-         }
-         Row {
-          Slider(
-             value: this.temperature,
-             min: 0.0,
-             max: 2.0,
-             step: 0.1
-          ).onChange({value: Float64, _: SliderChangeMode => this.temperature = value;})
-         }
-         // top_p
-         Row {
-          Text(@r(app.string.top_p)).fontSize(24).textAlign(TextAlign.Start).align(Alignment.Start)
-          Text(" ${this.top_p}")
-         }
-         Row {
-          Slider(
-             value: this.top_p,
-             min: 0.0,
-             max: 1.0,
-             step: 0.05
-          ).onChange({value: Float64, _: SliderChangeMode => this.top_p = value;})
-         }
-         // stream
-         Row {
-            Text(@r(app.string.stream)).fontSize(24).textAlign(TextAlign.Start).align(Alignment.Start)
-						Checkbox().select(this.stream).onChange({item: Bool => this.stream = item;})
-         }
-         // button
-         Row {
-            Button(@r(app.string.back))
-              .margin(left: 10)
-              .shape(ShapeType.Normal)
-			  		  .height(40)
-			  		  .width(60)
-			  		  .fontSize(12)
-			  		  .fontColor(0xffffff)
-			  		  .borderRadius(6.fp)
-			  		  .backgroundColor(Color(67, 151, 247))
-              .onClick({=> Router.back()})
-            Blank()
-            Button(@r(app.string.save))
-              .margin(right: 10)
-              .shape(ShapeType.Normal)
-			  		  .height(40)
-			  		  .width(60)
-			  		  .fontSize(12)
-			  		  .fontColor(0xffffff)
-			  		  .borderRadius(6.fp)
-			  		  .backgroundColor(Color(67, 151, 247))
-              .onClick({=>
-                 var my_preference = Preferences.getPreferences(getContext(), "save")
-								 my_preference.put("model", ValueType.string(this.model));
-								 my_preference.put("api_key", ValueType.string(this.api_key));
-								 my_preference.put("base_url", ValueType.string(this.base_url));
-                 my_preference.put("system_prompt", ValueType.string(this.system_prompt));
-                 my_preference.put("max_tokens", ValueType.integer(this.max_tokens));
-                 my_preference.put("temperature", ValueType.double(this.temperature));
-                 my_preference.put("top_p", ValueType.double(this.top_p));
-                 my_preference.put("stream", ValueType.bool(this.stream));
-                 my_preference.flush();
-                 PromptAction.showToast(message: "Configure save ok! \n 配置保存成功！");
-              })
-         }.margin(top: 20).width(100.percent)
-       }
+
+    func build() {
+        Scroll() {
+            Column {
+                Column() {
+                    Title(@r(app.string.setting))
+                    // model name
+                    FormInput(label: @r(app.string.model),
+                            inputType: InputType.Normal,
+                            multi: false,
+                            value: this.model)
+                    // api-key
+                    FormInput(label: @r(app.string.api_key),
+                            inputType: InputType.Password,
+                            multi: false,
+                            value: this.api_key)
+                    // base_url
+                    FormInput(label: @r(app.string.base_url),
+                            inputType: InputType.Normal,
+                            multi: true,
+                            value: this.base_url)
+                    // system_prompt
+                    FormInput(label: @r(app.string.system_prompt),
+                            inputType: InputType.Normal,
+                            multi: true,
+                            value: this.system_prompt)
+                }
+            Divider().strokeWidth(1).color(0x161315)
+            .width(50.percent)
+            .margin(top: 20, bottom: 20)
+            // other model configure
+            Column() {
+                Title(@r(app.string.model_generator_configure))
+                // max_tokens
+                IntSliderInput(label: @r(app.string.max_tokens),
+                        value: this.max_tokens,
+                        min: 500,
+                        max: 2500,
+                        step: 100,
+                        showSteps: true)
+                // temperature
+                FloatSliderInput(label: @r(app.string.temperature),
+                        value: this.temperature,
+                        min: 0.0,
+                        max: 2.0,
+                        step: 0.1,
+                        showSteps: true)
+                // top_p
+                FloatSliderInput(label: @r(app.string.top_p),
+                        value: this.top_p,
+                        min: 0.0,
+                        max: 1.0,
+                        step: 0.05,
+                        showSteps: true)
+                // stream
+                ToggleInput(label: @r(app.string.stream),
+                        value: this.stream)
+            }
+
+             // button
+             Row {
+                Btn(@r(app.string.back), back)
+                Btn(@r(app.string.save), save)
+             }.width(100.percent)
+            .margin(top: 20)
+            .justifyContent(FlexAlign.SpaceBetween)
+           }.alignItems(HorizontalAlign.Start)
+            .padding(left: 20, right: 20)
+          }.scrollable(ScrollDirection.Vertical)
+        .width(100.percent)
+        .height(100.percent)
     }
 }
