@@ -247,15 +247,19 @@ class MyView {
             let buffer = Array<Byte>(10240, item: 0);
             var finish_reason: Option<String> = None;
             var length = 0;
+            var total_length = 0;
             while(finish_reason.isNone() && temp_text2 != "[DONE]") {
               length = response.body.read(buffer);
-              let res_text = String.fromUtf8(buffer[..length]);
-              for (temp_text in res_text.split("\n")) {
+              total_length += length;
+              let raw_text = String.fromUtf8(buffer[..length]);
+              // Hilog.info(0, "raw_text", "=== length: ${length} / ${total_length}; raw text: ${raw_text} ===")
+              for (temp_text in raw_text.split("\n")) {
                 temp_text2 =  if (temp_text.startsWith("data: ")) {
                   temp_text["data: ".size..];
                 } else {
                   temp_text
                 };
+                // Hilog.info(0, "temp_text", "=== temp text: ${temp_text} ===")
                 if (temp_text2.size == 0) {
                   continue;
                 }
@@ -292,8 +296,11 @@ class MyView {
             }
           } catch (e: Exception) {
             Hilog.error(0, "error", "ERROR: ${e.message}, reviced text: ${temp_text2}")
-            launch {
-              PromptAction.showToast(message: "Error! ${e.message}");
+            // 中途中断，不做警告
+            if (this.temp_assistant_content.size == 0) {
+              launch {
+                PromptAction.showToast(message: "Error! ${e.message}");
+              }
             }
             if (this.temp_assistant_content.size > 0) {
               // update messages and history
