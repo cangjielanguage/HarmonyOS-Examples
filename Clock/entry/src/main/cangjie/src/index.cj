@@ -9,6 +9,7 @@ import ohos_app_cangjie_entry.utils.*
 import std.time.*
 import std.sync.*
 import ohos.display.*
+import ohos.concurrency.*
 
 @Entry
 @Component
@@ -46,40 +47,40 @@ class MyView {
         }
     }
 
-    //TODO 添加生命周期后存在一定时间后异常表现
-//    protected override func onPageShow() {
-//        this.updateTime()
-//        this.timer = Timer.repeat(
-//            Duration.Zero,
-//            Duration.second,
-//            {
-//                =>
-//                AppLog.info("width: ${this.canvasWidth.toString()}")
-//                this.updateTime()
-//            },
-//            style: CatchupStyle.Skip
-//        )
-//    }
-//
-//    protected override func onPageHide(){
-//        this.timer.cancel()
-//    }
-//TODO 发现一段时间getDefalutDisplaySync获取height会报错，待排查
-//    protected override func aboutToAppear() {
-//        try {
-//            let displayClass: Display = getDefaultDisplaySync()
-//            if (displayClass.width > displayClass.height) {
-//                this.canvasWidth = Float64(displayClass.height) * 0.25
-//                AppLog.info("width: ${this.canvasWidth.toString()}")
-//            } else {
-//                this.canvasWidth = Float64(displayClass.width) * 0.25
-//                AppLog.info("width2: ${this.canvasWidth.toString()}")
-//            }
-//            this.radius = this.canvasWidth / 2.0
-//        } catch (exception: Exception) {
-//            AppLog.error(exception.toString())
-//        }
-//    }
+    protected override func onPageShow() {
+        this.updateTime()
+        this.timer = Timer.repeat(
+            Duration.Zero,
+            Duration.second,
+            {
+                => launch {
+                    AppLog.info("width: ${this.canvasWidth.toString()}")
+                    this.updateTime()
+                }
+            },
+            style: CatchupStyle.Skip
+        )
+    }
+
+    protected override func onPageHide() {
+        this.timer.cancel()
+    }
+    //TODO 发现一段时间getDefalutDisplaySync获取height会报错，待排查
+    protected override func aboutToAppear() {
+        try {
+            let displayClass: Display = getDefaultDisplaySync()
+            if (displayClass.width > displayClass.height) {
+                this.canvasWidth = Float64(displayClass.height) * 0.25
+                AppLog.info("width: ${this.canvasWidth.toString()}")
+            } else {
+                this.canvasWidth = Float64(displayClass.width) * 0.25
+                AppLog.info("width2: ${this.canvasWidth.toString()}")
+            }
+            this.radius = this.canvasWidth / 2.0
+        } catch (exception: Exception) {
+            AppLog.error(exception.toString())
+        }
+    }
 
     func build() {
         Stack(Alignment.Center) {
@@ -91,9 +92,10 @@ class MyView {
                         Duration.Zero,
                         Duration.second,
                         {
-                            =>
-                            AppLog.info("width: ${this.canvasWidth.toString()}")
-                            this.updateTime()
+                            => launch {
+                                AppLog.info("width: ${this.canvasWidth.toString()}")
+                                this.updateTime()
+                            }
                         }
                     )
                 }
