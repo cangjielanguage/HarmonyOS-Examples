@@ -10,33 +10,27 @@ import ohos.state_macro_manage.*
 import ohos_app_cangjie_entry.mock.*
 import ohos_app_cangjie_entry.component.card.*
 import ohos_app_cangjie_entry.utils.*
+import ohos_app_cangjie_entry.event.*
+import std.collection.*
 
 @Component
 public class WaterColumn {
 
-    @Prop @Watch[onDataChange] var datas: ObservedArrayList<MockData>
+    @Prop var dataList: ArrayList<MockData>
 
     @Prop var gap: Int64
 
     let dataChangeListener = DataChangeListener(1)
 
-    var lastLength: Int64 = 0
-
     @State var dataSource: Option<MyDataSource<MockData>> = Option<MyDataSource<MockData>>.None
 
-    func onDataChange() {
-        if (let Some(_) <- this.dataSource) {
-            if (lastLength != this.datas.size) {
-                this.dataChangeListener.onDataAdd(lastLength)
-                this.lastLength = this.datas.size
-            }
-        }
-    }
-
     protected override func aboutToAppear() {
-        this.dataSource = MyDataSource<MockData>(this.datas)
-        this.dataSource.getOrThrow().onRegisterDataChangeListener(dataChangeListener)
-        this.lastLength = this.datas.size
+        let dataSource = MyDataSource<MockData>(this.dataList)
+        dataSource.onRegisterDataChangeListener(this.dataChangeListener)
+        this.dataSource = dataSource
+        let f: () -> Unit = { => dataChangeListener.onDataReloaded() }
+        GLOBAL_EVENT_BUS.on("dataChange", f)
+        return
     }
 
     func build() {

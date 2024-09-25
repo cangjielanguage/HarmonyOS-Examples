@@ -25,26 +25,30 @@ public class VideoData {
 }
 
 public class MockData {
-    private static var no: Int64 = 0
+    private static var nextNoId: Int64 = 0
     public var mediaType: MediaType
     public var title: String
     public var desc: String
-    public var noId: Int64
+    public var noId: Int64 = 0
+
+    public init(mediaType: MediaType,title: String, desc: String) {
+        this.mediaType = mediaType
+        this.title = title
+        this.desc = desc
+        this.noId = nextNoId
+        nextNoId ++
+    }
 
     public init(imageData: ImageData) {
-        this.mediaType = MediaType.IMAGE(imageData.src)
-        this.title = imageData.title
-        this.desc = imageData.desc
-        this.noId = MockData.no
-        MockData.no++
+        this(MediaType.IMAGE(imageData.src), imageData.title, imageData.desc)
     }
 
     public init(videoData: VideoData) {
-        this.mediaType = MediaType.VIDEO((videoData.src, videoData.preview))
-        this.title = videoData.title
-        this.desc = videoData.desc
-        this.noId = MockData.no
-        MockData.no++
+        this(MediaType.VIDEO((videoData.src, videoData.preview)), videoData.title, videoData.desc)
+    }
+
+    public init(mockData: MockData) {
+        this(mockData.mediaType, mockData.title, mockData.desc)
     }
 }
 
@@ -117,7 +121,6 @@ let mockVideoDataList = [
 public func mockData() {
     var mockDataList = ArrayList<MockData>()
     var ind = 0
-
     for(_ in 0..10) {
         ind = GLOBAL_RANDOM.nextInt64() % mockImageDataList.size
         if (ind < 0) {

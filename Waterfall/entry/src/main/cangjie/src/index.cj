@@ -8,6 +8,7 @@ import ohos_app_cangjie_entry.mock.*
 import ohos_app_cangjie_entry.component.waterfall.WaterColumn
 import ohos_app_cangjie_entry.utils.*
 import std.collection.*
+import ohos_app_cangjie_entry.event.*
 
 const GAP = 5;
 
@@ -16,36 +17,35 @@ const GAP = 5;
 class IndexView {
 
     @State
-    var leftData: ObservedArrayList<MockData> = ObservedArrayList<MockData>([])
+    var leftData: ArrayList<MockData> = ArrayList<MockData>([])
 
     @State
-    var rightData: ObservedArrayList<MockData> = ObservedArrayList<MockData>([])
+    var rightData: ArrayList<MockData> = ArrayList<MockData>([])
 
     func addData() {
+        let flag = leftData.size != 0
         leftData.appendAll(mockData())
         rightData.appendAll(mockData())
+        if (flag) {
+            GLOBAL_EVENT_BUS.emit("dataChange")
+        }
     }
 
     protected override func aboutToAppear() {
         this.addData()
     }
 
-    func onScroll(e: OffsetResult) {
-        AppLog.error("滑动到: 1")
-    }
-
     func build() {
         Scroll() {
             Row(GAP) {
-                WaterColumn(datas: leftData, gap: GAP)
+                WaterColumn(dataList: leftData, gap: GAP)
 
-                WaterColumn(datas: rightData, gap: GAP)
+                WaterColumn(dataList: rightData, gap: GAP)
             }.padding(GAP)
             .alignItems(VerticalAlign.Top)
         }.scrollable(ScrollDirection.Vertical)
         .onScrollEdge({ edge =>
             if (let Bottom <- edge) {
-                nativeLog("到底了")
                 this.addData()
             }
         })

@@ -9,9 +9,9 @@ import ohos.state_macro_manage.*
 import ohos.state_manage.*
 
 public class MyDataSource<T> <: IDataSource<T> {
-    public MyDataSource(let data_: ObservedArrayList<T>) {}
+    public MyDataSource(let data_: ArrayList<T>) {}
 
-    public var listenerOp: Option<DataChangeListener> = None
+    private var listenerOp: Option<DataChangeListener> = None
 
     public func getData(index: Int64): T {
         return data_[index]
