@@ -8,7 +8,8 @@ import ohos_app_cangjie_entry.mock.*
 import ohos_app_cangjie_entry.component.waterfall.WaterColumn
 import ohos_app_cangjie_entry.utils.*
 import std.collection.*
-import ohos_app_cangjie_entry.event.*
+import std.sync.Timer
+import std.time.Duration
 
 const GAP = 5;
 
@@ -17,17 +18,24 @@ const GAP = 5;
 class IndexView {
 
     @State
-    var leftData: ArrayList<MockData> = ArrayList<MockData>([])
+    var leftData: ObservedArrayList<MockData> = ObservedArrayList<MockData>([])
 
     @State
-    var rightData: ArrayList<MockData> = ArrayList<MockData>([])
+    var rightData: ObservedArrayList<MockData> = ObservedArrayList<MockData>([])
+
+    var timer: Option<Timer> = Option<Timer>.None
+
+    func clearTimer(): Option<Duration> {
+        this.timer = Option<Timer>.None
+        nativeLog("500毫秒以后解锁")
+        return Option<Duration>.None
+    }
 
     func addData() {
-        let flag = leftData.size != 0
-        leftData.appendAll(mockData())
-        rightData.appendAll(mockData())
-        if (flag) {
-            GLOBAL_EVENT_BUS.emit("dataChange")
+        if (let None <- this.timer) {
+            leftData.appendAll(mockData())
+            rightData.appendAll(mockData())
+            timer = Timer.after(Duration.millisecond * 500, this.clearTimer)
         }
     }
 
