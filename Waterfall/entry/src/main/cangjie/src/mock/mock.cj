@@ -75,11 +75,6 @@ let mockImageDataList = [
         "防患于未然，数据长存无忧"
     ),
     ImageData(
-        "https://www-file.huawei.com/-/media/corp2020/event/list/ubbf-2024-list-2.jpg",
-        "第十届全球超宽带高峰论坛（UBBF 2024）",
-        "土耳其，伊斯坦布尔"
-    ),
-    ImageData(
         "https://www-file.huawei.com/-/media/corp2020/event/2024/5g-core-summit/5g-core-list.jpg",
         "2024年5G核心网峰会",
         "阿联酋 · 迪拜"

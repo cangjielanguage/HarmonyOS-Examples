@@ -13,31 +13,25 @@ import ohos_app_cangjie_entry.utils.*
 import std.collection.*
 import std.sync.Timer
 import std.time.Duration
+import ohos_app_cangjie_entry.event.*
 
 const GAP = 5;
 
 @Component
 public class WaterColumn {
 
+    @Prop var eventBus: EventBus
+
     @State var dataList: ObservedArrayList<MockData> = ObservedArrayList<MockData>([])
 
-    var timer: Option<Timer> = Option<Timer>.None
-
     func addData() {
-        if (let None <- this.timer) {
-            dataList.appendAll(mockData())
-            this.timer = Timer.after(Duration.millisecond * 500, this.clearTimer)
-        }
-    }
-
-    func clearTimer(): Option<Duration> {
-        this.timer = Option<Timer>.None
-        nativeLog("500毫秒以后解锁")
-        return Option<Duration>.None
+        dataList.appendAll(mockData())
     }
 
     protected override func aboutToAppear() {
         this.addData()
+        this.eventBus.on("scrolled", this.addData)
+        return
     }
 
     func build() {
