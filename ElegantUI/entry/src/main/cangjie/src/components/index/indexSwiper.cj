@@ -14,20 +14,19 @@ import std.collection.ArrayList
 
 @Component
 public class IndexSwiper {
-    let dataSource = MyDataSource<CJResource>(
-        ArrayList<CJResource>([
-            @r(app.media.hc_2024_cn),
-            @r(app.media.hw_cloud_flexus_pc)
-        ])
-    )
+
+    let dataList = ArrayList<CJResource>([
+        @r(app.media.hc_2024_cn),
+        @r(app.media.hw_cloud_flexus_pc)
+    ])
 
     func build() {
         Column() {
             Text("Swiper").outerTitle()
 
             Swiper() {
-                LazyForEach(
-                    this.dataSource,
+                ForEach(
+                    this.dataList,
                     itemGeneratorFunc: {
                         element: CJResource, index: Int64 =>
                             Image(element)

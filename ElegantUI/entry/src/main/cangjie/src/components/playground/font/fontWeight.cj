@@ -21,7 +21,7 @@ public class FontWeightBar {
     @State var height: Int64 = 0
 
     // 根据fontWeight初始化value
-    func aboutToAppear() {
+    protected override func aboutToAppear() {
         match (fontWeight) {
             case FontWeight.W900 => this.value = 900
             case FontWeight.W800 => this.value = 800
@@ -83,6 +83,5 @@ public class FontWeightBar {
             .animationEnd()
         }.width(100.percent)
         .alignItems(HorizontalAlign.Start)
-        .onAppear({ => aboutToAppear() })
     }
 }

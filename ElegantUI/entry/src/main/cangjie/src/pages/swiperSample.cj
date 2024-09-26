@@ -46,13 +46,12 @@ class SwiperView {
     // 边缘滑动效果
     @State var effectMode: EdgeEffect = EdgeEffect.Spring
 
-    let dataSource = MyDataSource<CJResource>(
-        ArrayList<CJResource>([
-            @r(app.media.hc_2024_cn),
-            @r(app.media.hw_cloud_flexus_pc),
-            @r(app.media.white_headed_langur_cn)
-        ])
-    )
+    let dataList = ArrayList<CJResource>([
+        @r(app.media.hc_2024_cn),
+        @r(app.media.hw_cloud_flexus_pc),
+        @r(app.media.white_headed_langur_cn)
+    ])
+
 
     func build() {
         Scroll() {
@@ -65,8 +64,8 @@ class SwiperView {
                     SectionTitle(content: "Playground")
 
                     Swiper(){
-                        LazyForEach(
-                            this.dataSource,
+                        ForEach(
+                            this.dataList,
                             itemGeneratorFunc: {
                                 element: CJResource, index: Int64 =>
                                     Image(element)

@@ -37,16 +37,14 @@ class TabsView {
     // 动画持续时间
     @State var animationDuration: Int64 = 400
 
-    let dataSource = MyDataSource<(String, String)>(
-        ArrayList<(String, String)>([
-            ("原生智能化",
-                "内嵌AgentDSL的编程框架，自然语言&编程语言有机融合；多Agent协同，简化符号表达，模式自由组合，支持各类智能应用开发。"),
-            ("天生全场景",
-                "轻量化可缩放运行时，模块化分层设计，内存再小也能装得下；全场景领域扩展，元编程和eDSL技术，支持面向领域声明式开发。"),
-            ("高性能",
-                "终端场景首款全并发 GC ，应用线程更流畅，响应更快。轻量化线程，并发性能更好，开销更少。")
-        ])
-    )
+    let dataList = ArrayList<(String, String)>([
+        ("原生智能化",
+            "内嵌AgentDSL的编程框架，自然语言&编程语言有机融合；多Agent协同，简化符号表达，模式自由组合，支持各类智能应用开发。"),
+        ("天生全场景",
+            "轻量化可缩放运行时，模块化分层设计，内存再小也能装得下；全场景领域扩展，元编程和eDSL技术，支持面向领域声明式开发。"),
+        ("高性能",
+            "终端场景首款全并发 GC ，应用线程更流畅，响应更快。轻量化线程，并发性能更好，开销更少。")
+    ])
 
     func build() {
         Scroll() {
@@ -59,8 +57,8 @@ class TabsView {
                     SectionTitle(content: "Playground")
 
                     Tabs(barPosition) {
-                        LazyForEach(
-                            this.dataSource,
+                        ForEach(
+                            this.dataList,
                             itemGeneratorFunc: {
                                 element: (String, String), index: Int64 =>
                                     TabContent() {
