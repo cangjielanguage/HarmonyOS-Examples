@@ -9,10 +9,8 @@
         "runtimeOS": "HarmonyOS",
         "buildOption": {
           "strictMode": {
-            "caseSensitiveCheck": true
-          },
-          "cangjieOptions": {
-            "abiFilters": ["x86_64"]
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
           }
         }
       }

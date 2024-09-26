@@ -21,11 +21,11 @@
   scripts = {}
 
 [target.aarch64-linux-ohos.bin-dependencies]
-  path-option = ["${AARCH64_LIBS}", "${AARCH64_MACRO_LIBS}"]
+  path-option = ["${AARCH64_LIBS}", "${AARCH64_MACRO_LIBS}", "${AARCH64_KIT_LIBS}"]
   package-option = {}
 
 [target.x86_64-linux-ohos.bin-dependencies]
-  path-option = ["${X86_64_OHOS_LIBS}", "${X86_64_OHOS_MACRO_LIBS}"]
+  path-option = ["${X86_64_OHOS_LIBS}", "${X86_64_OHOS_MACRO_LIBS}", "${X86_64_OHOS_KIT_LIBS}"]
 
 [target.x86_64-unknown-windows-gnu.bin-dependencies]
   path-option = ["${X86_64_LIBS}", "${X86_64_MACRO_LIBS}"]
@@ -33,5 +33,5 @@
 
 [profile]
   build = {incremental = true, lto = ""}
-  customized-option = {debug = "-g -Woff all", release = "--fast-math -O2 -Woff all"}
+  customized-option = {debug = "-g -Woff all", release = "--fast-math -O2 -s -Woff all"}
   test = {}
