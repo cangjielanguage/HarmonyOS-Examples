@@ -19,7 +19,7 @@ extend Button {
 
 @Entry
 @Component
-class MyView {
+class EntryView {
     func build() {
         Scroll() {
             Column(20) {

@@ -39,7 +39,7 @@ class SwiperView {
                 Text("长石灰").size(width: 100.percent, height: 500.px).backgroundColor(0x313534).fontColor(Color.WHITE)
                 Text("金鸢黄").size(width: 100.percent, height: 500.px).backgroundColor(0xF0A72E).fontColor(Color.WHITE)
                 Text("淡玫灰").size(width: 100.percent, height: 500.px).backgroundColor(0xAE7F77).fontColor(Color.WHITE)
-            }.autoPlay(true).duration(500).digital(true).width(100.percent).margin(bottom: 20, top: 200)
+            }.autoPlay(true).duration(500).width(100.percent).margin(bottom: 20, top: 200)
             .onChange({
                 index => nativeLog("Swiper onChanged." + index.toString())
             })
