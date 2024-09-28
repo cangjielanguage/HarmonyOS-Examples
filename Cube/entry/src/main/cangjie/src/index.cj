@@ -42,19 +42,10 @@ class CubeFace {
         Stack {
             // 用 Grid 构造魔方面
             Grid {
-                // 当前 UI 框架，在 ForEach 中使用 ObservedArray 无法实现联动
-                // ForEach(data, itemGeneratorFunc: { block: (Face, Int64), _: Int64 =>
-                //     GridItem { Text(block[1].toString()).block(colorMap[block[0]]) }
-                // })
-                GridItem { Text(data[0][1].toString()).block(colorMap[data[0][0]]) }
-                GridItem { Text(data[1][1].toString()).block(colorMap[data[1][0]]) }
-                GridItem { Text(data[2][1].toString()).block(colorMap[data[2][0]]) }
-                GridItem { Text(data[3][1].toString()).block(colorMap[data[3][0]]) }
-                GridItem { Text(data[4][1].toString()).block(colorMap[data[4][0]]) }
-                GridItem { Text(data[5][1].toString()).block(colorMap[data[5][0]]) }
-                GridItem { Text(data[6][1].toString()).block(colorMap[data[6][0]]) }
-                GridItem { Text(data[7][1].toString()).block(colorMap[data[7][0]]) }
-                GridItem { Text(data[8][1].toString()).block(colorMap[data[8][0]]) }
+                // 为了实现数据绑定，必须通过索引来引用 data 中的元素
+                ForEach(data, itemGeneratorFunc: { _: (Face, Int64), i: Int64 =>
+                    GridItem { Text(data[i][1].toString()).block(colorMap[data[i][0]]) }
+                })
             }
             .columnsTemplate("1fr 1fr 1fr")
             .rowsTemplate("1fr 1fr 1fr")
