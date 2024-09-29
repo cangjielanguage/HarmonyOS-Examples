@@ -16,11 +16,11 @@ public class BreakpointType<T> {
 
     public func getValue(currentBreakpoint: String): T {
         if (currentBreakpoint == BreakpointConstants.BREAKPOINT_MD) {
-            return this.md;
+            return this.md
         }else if (currentBreakpoint == BreakpointConstants.BREAKPOINT_LG) {
-            return this.lg;
+            return this.lg
         } else {
-           return this.sm;
+           return this.sm
         }
     }
 }

@@ -19,8 +19,8 @@ public class HomeContent {
     @State
     var shopList: ObservedArrayList<ShopInfoModel> = ObservedArrayList<ShopInfoModel>()
 
-    @StorageLink["bottomRectHeight"] var bottomRectHeight: Length = Length(0)
-    @StorageLink["topRectHeight"] var topRectHeight: Length = Length(0)
+    @StorageLink["bottomRectHeight"] var bottomRectHeight: Length = Length(0, unitType : LengthType.px)
+    @StorageLink["topRectHeight"] var topRectHeight: Length = Length(0, unitType : LengthType.px)
 
     let scroller = Scroller()
 
@@ -44,6 +44,7 @@ public class HomeContent {
         let queryShopList = ShopApi.getShopList(tempPage, tempPageSize)
         launch {
             shopList.appendAll(queryShopList)
+            AppLog.info("shopListSize = ${shopList.size}")
             tempPage++
             if (queryShopList.size < tempPageSize) {
                 isEnd = true

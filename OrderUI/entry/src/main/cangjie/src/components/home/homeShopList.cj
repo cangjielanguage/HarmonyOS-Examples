@@ -26,7 +26,7 @@ public class HomeShopList {
                 md: BreakpointConstants.GRID_ROW_COLUMNS[1], lg: BreakpointConstants.GRID_ROW_COLUMNS[0]),
             gutter: GutterOption(x: Length(BaseConstants.GRID_ROW_GUTTER_X), y: Length(BaseConstants.GRID_ROW_GUTTER_Y))
         ) {
-            ForEach(shopList, itemGeneratorFunc: {item: ShopInfoModel, _: Int64 =>
+            ForEach(shopList, itemGeneratorFunc: {item: ShopInfoModel, index: Int64 =>
                 GridCol() {
                     Row() {
                         Image(item.getIcon())
@@ -104,9 +104,9 @@ public class HomeShopList {
                     GridColColumnOption(sm: BreakpointConstants.GRID_COL_SPANS[4], md: BreakpointConstants.GRID_COL_SPANS[3],
                     lg: BreakpointConstants.GRID_COL_SPANS[6])
                 )
-
+            }, keyGeneratorFunc: {item: ShopInfoModel, index: Int64 =>
+                "${item.getId()} - ${index} - ${shopList.size}"
             })
-
         }
         .padding(
             right:  ResourceUtil.getBasePadding().getValue(this.currentBreakpoint),

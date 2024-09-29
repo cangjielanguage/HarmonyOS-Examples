@@ -7,6 +7,7 @@ import ohos.base.CJResource
 import std.collection.ArrayList
 
 public class ShopInfoModel {
+    private let id: Int64
     // 商家图片
     private let icon: CJResource
     // 商家标题
@@ -20,8 +21,9 @@ public class ShopInfoModel {
     // 首页需要使用的商品数据
     private var products: ArrayList<ProductInfoModel> = ArrayList<ProductInfoModel>()
 
-    public ShopInfoModel(icon: CJResource, title: String, score: String, saleNumber: Int64,
+    public ShopInfoModel(id: Int64, icon: CJResource, title: String, score: String, saleNumber: Int64,
         labels: ArrayList<String>) {
+        this.id = id
         this.icon = icon
         this.title = title
         this.score = score
@@ -29,14 +31,19 @@ public class ShopInfoModel {
         this.labels = labels
     }
 
-    public init(icon: CJResource, title: String, score: String, saleNumber: Int64,
+    public init(id: Int64, icon: CJResource, title: String, score: String, saleNumber: Int64,
         labels: ArrayList<String>, products: ArrayList<ProductInfoModel>) {
+        this.id = id
         this.icon = icon
         this.title = title
         this.score = score
         this.saleNumber = saleNumber
         this.labels = labels
         this.products = products
+    }
+
+    public func getId(): Int64 {
+        return this.id
     }
 
     public func getIcon(): CJResource {

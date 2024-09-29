@@ -20,8 +20,8 @@ import ohos_app_cangjie_entry.components.message.Message
 public class Home {
     @State
     var currentIndex: Int32 = 0
-    @StorageLink["bottomRectHeight"] var bottomRectHeight: Length = Length(0)
-    @StorageLink["topRectHeight"] var topRectHeight: Length = Length(0)
+    @StorageLink["bottomRectHeight"] var bottomRectHeight: Length = Length(0, unitType : LengthType.px)
+    @StorageLink["topRectHeight"] var topRectHeight: Length = Length(0, unitType : LengthType.px)
 
     let tabList: ArrayList<TabBar> =  ArrayList<TabBar>(
             TabBar(@r(app.media.ic_home), @r(app.media.ic_home_select), "首页", "home"),

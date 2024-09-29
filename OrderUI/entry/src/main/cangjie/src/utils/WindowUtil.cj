@@ -8,6 +8,9 @@ import ohos_app_cangjie_entry.constants.BreakpointConstants
 import ohos.state_manage.*
 import ohos.window.*
 import ohos.base.*
+import ohos.component.*
+import ohos.state_manage.*
+import ohos.state_macro_manage.*
 
 
 public class WindowUtil {
@@ -39,24 +42,24 @@ public class WindowUtil {
     public static func setAvoidRectHeight() {
          match (windowObj) {
             case Some(window) =>
-                let topHeight = window.getWindowAvoidArea(AvoidAreaType.TYPE_SYSTEM).topRect.height
-                AppStorage.setOrCreate('topRectHeight', px2vp(Length(Float64(topHeight), unitType: LengthType.px)).getOrThrow());
+                let topHeight: UInt32 = window.getWindowAvoidArea(AvoidAreaType.TYPE_SYSTEM).topRect.height
+                AppStorage.setOrCreate('topRectHeight', Length(Int64(topHeight), unitType : LengthType.px))
                 let bottomRectHeight = window.getWindowAvoidArea(AvoidAreaType.TYPE_NAVIGATION_INDICATOR).bottomRect.height
-                AppStorage.setOrCreate('bottomRectHeight', px2vp(Length(Float64(bottomRectHeight), unitType: LengthType.px)).getOrThrow());
+                AppStorage.setOrCreate('bottomRectHeight', Length(Int64(bottomRectHeight), unitType : LengthType.px))
             case None => AppLog.error("window is not set")
         }
     }
 
     public static func updateBreakpoint(windowWidth: UInt32) {
         let windowWidthVp = Float32(windowWidth) / getDefaultDisplaySync().densityPixels
-        var curBp: String = '';
+        var curBp: String = ''
         if (windowWidthVp < BreakpointConstants.BREAKPOINT_RANGES[1]) {
-            curBp = BreakpointConstants.BREAKPOINT_SM;
+            curBp = BreakpointConstants.BREAKPOINT_SM
         } else if (windowWidthVp < BreakpointConstants.BREAKPOINT_RANGES[2]) {
-            curBp = BreakpointConstants.BREAKPOINT_MD;
+            curBp = BreakpointConstants.BREAKPOINT_MD
         } else {
-            curBp = BreakpointConstants.BREAKPOINT_LG;
+            curBp = BreakpointConstants.BREAKPOINT_LG
         }
-        AppStorage.setOrCreate('currentBreakpoint', curBp);
+        AppStorage.setOrCreate('currentBreakpoint', curBp)
     }
 }
