@@ -21,13 +21,13 @@ public class ResourceUtil {
     private static let HOME_BANNER_SHOW_NUMBER: BreakpointType<Int32> = BreakpointType<Int32>(1, 2, 3)
 
     public static func getHomeBannerShowNumber(): BreakpointType<Int32> {
-        return HOME_BANNER_SHOW_NUMBER;
+        return HOME_BANNER_SHOW_NUMBER
     }
 
     private static let HOME_MENU_LIST_LANES: BreakpointType<Int32> = BreakpointType<Int32>(2, 1, 1)
 
     public static func getHomeMenuListLanes(): BreakpointType<Int32> {
-        return HOME_MENU_LIST_LANES;
+        return HOME_MENU_LIST_LANES
     }
 
     private static let HOME_MENU_LIST_SPACE: BreakpointType<Int64> = BreakpointType<Int64>(
@@ -35,7 +35,7 @@ public class ResourceUtil {
     )
 
     public static func getHomeMenuListSpace(): BreakpointType<Int64> {
-        return HOME_MENU_LIST_SPACE;
+        return HOME_MENU_LIST_SPACE
     }
 
     private static let HOME_MENU_ITEM_HEIGHT: BreakpointType<Int64> = BreakpointType<Int64>(
@@ -43,7 +43,7 @@ public class ResourceUtil {
     )
 
     public static func getHomeMenuItemHeight(): BreakpointType<Int64> {
-        return HOME_MENU_ITEM_HEIGHT;
+        return HOME_MENU_ITEM_HEIGHT
     }
 
     private static let HOME_MENU_ITEM_WIDTH: BreakpointType<Length> = BreakpointType<Length>(
@@ -51,6 +51,6 @@ public class ResourceUtil {
     )
 
     public static func getHomeMenuItemWidth(): BreakpointType<Length> {
-        return HOME_MENU_ITEM_WIDTH;
+        return HOME_MENU_ITEM_WIDTH
     }
 }
