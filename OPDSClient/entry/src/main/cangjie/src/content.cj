@@ -41,7 +41,7 @@ class Content {
     }
     func build() {
         Column(8) {
-            if (!this.error) {
+            if (!this.error && readingOrder.size == 0) {
                 Row(6) {
                     Image(@r(app.media.back)).fillColor(@r(app.color.primary)).width(20).onClick({
                         evt => Router.back()
@@ -81,22 +81,23 @@ class Content {
                             )
                         }
                     }.width(100.percent).scrollable(ScrollDirection.Vertical).flexGrow(20)
-                    Scroll {
-                        Column() {
-                            ForEach(
-                                this.readingOrder,
-                                itemGeneratorFunc: {
-                                    item: ReadingOrder, _: Int64 => ReadingOrderComponent(readingOrder: item)
-                                }
-                            )
-                        }.flexGrow(20)
-                    }.width(100.percent).scrollable(ScrollDirection.Vertical).flexGrow(20)
                 }.backgroundColor(@r(app.color.white)).padding(16).flexGrow(1).borderRadius(8)
-                //                .shadow( 暂未支持CJResource
-                //                    radius: 16,
-                //                    color: Color(@r(app.color.sub)),
-                //                    offsetY: -8
-                //                )
+            //                .shadow( 暂未支持CJResource
+            //                    radius: 16,
+            //                    color: Color(@r(app.color.sub)),
+            //                    offsetY: -8
+            //                )
+            } else if (readingOrder.size > 0) {
+                Scroll {
+                    Column() {
+                        ForEach(
+                            this.readingOrder,
+                            itemGeneratorFunc: {
+                                item: ReadingOrder, _: Int64 => ReadingOrderComponent(readingOrder: item)
+                            }
+                        )
+                    }.flexGrow(20)
+                }.width(100.percent).height(100.percent).scrollable(ScrollDirection.Vertical).expandSafeArea(types:[SafeAreaType.SYSTEM])
             }
         }.expand().backgroundColor(@r(app.color.Back))
     }
