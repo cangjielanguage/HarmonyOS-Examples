@@ -9,7 +9,7 @@ import cj_res_entry.app
 
 extend TextInput{
     func style(){
-        this.height(48)
+        this.height(48).backgroundColor(@r(app.color.input_back)).placeholderColor(@r(app.color.sub_text))
     }
     func password(){
         this.style().setType(InputType.Password)
@@ -71,7 +71,7 @@ class MyView {
                 }.primary()
             }
         }.width(100.percent).height(100.percent).padding(32).justifyContent(FlexAlign.Center).alignItems(
-            HorizontalAlign.Center)
+            HorizontalAlign.Center).backgroundColor(@r(app.color.white)).expandSafeArea(edges: [SafeAreaEdge.TOP,SafeAreaEdge.BOTTOM])
     }
 
     func enterContent() {
