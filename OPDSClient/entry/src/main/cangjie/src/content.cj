@@ -11,6 +11,7 @@ import ohos.hilog.*
 import ohos.state_macro_manage.*
 import std.collection.{HashMap, ArrayList}
 import ohos_app_cangjie_entry.component.*
+import ohos.resource_manager.*
 import encoding.base64.*
 
 @Entry
@@ -32,15 +33,17 @@ class Content {
     var error: Bool = false
     @State
     var search: Bool = false
+    @State
+    var hideMetadata: Bool = false
 
     protected override func onPageShow() {
         this.getJson()
     }
     func build() {
-        Column() {
+        Column(8) {
             if (!this.error) {
-                Row {
-                    Image(@r(app.media.back)).width(16).margin(4).onClick({
+                Row(6) {
+                    Image(@r(app.media.back)).fillColor(@r(app.color.primary)).width(20).onClick({
                         evt => Router.back()
                     })
                     ForEach(
@@ -49,46 +52,53 @@ class Content {
                             item: Link, _: Int64 => LinkComponent(link: item, search: search, metadata: metadata)
                         }
                     )
-                }.padding(8).height(60).width(100.percent)
-                MetadataComponent(metadata: metadata)
-                Flex(FlexParams(wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Start)) {
+                }.padding(8).width(100.percent)
+                if (!this.hideMetadata) {
+                    MetadataComponent(metadata: metadata)
+                }
+                Flex(FlexParams(wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Start, alignItems: ItemAlign.Center)) {
                     ForEach(
                         this.navigation,
                         itemGeneratorFunc: {
                             item: Link, _: Int64 => NavigationComponent(navigation: item)
                         }
                     )
-                }.padding(left: 8, bottom: 8).width(100.percent)
-                Column() {
+                }.padding(left: 16, right: 16).width(100.percent)
+                Column(16) {
                     ForEach(
                         this.groups,
                         itemGeneratorFunc: {
                             item: Group, _: Int64 => GroupComponent(group: item)
                         }
                     )
-                }.backgroundColor(0xFDFDFD).flexGrow(20)
-                Scroll {
-                    Flex(FlexParams(wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Start)) {
-                        ForEach(
-                            publications,
-                            itemGeneratorFunc: {
-                                item: Publication, _: Int64 => PublicationComponent(publication: item)
-                            }
-                        )
-                    }
-                }.width(100.percent).scrollable(ScrollDirection.Vertical).backgroundColor(0xFDFDFD).flexGrow(20)
-                Scroll {
-                    Column() {
-                        ForEach(
-                            this.readingOrder,
-                            itemGeneratorFunc: {
-                                item: ReadingOrder, _: Int64 => ReadingOrderComponent(readingOrder: item)
-                            }
-                        )
-                    }.flexGrow(20)
-                }.width(100.percent).scrollable(ScrollDirection.Vertical).backgroundColor(0xFDFDFD).flexGrow(20)
+                    Scroll {
+                        Flex(FlexParams(wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Start)) {
+                            ForEach(
+                                publications,
+                                itemGeneratorFunc: {
+                                    item: Publication, _: Int64 => PublicationComponent(publication: item)
+                                }
+                            )
+                        }
+                    }.width(100.percent).scrollable(ScrollDirection.Vertical).flexGrow(20)
+                    Scroll {
+                        Column() {
+                            ForEach(
+                                this.readingOrder,
+                                itemGeneratorFunc: {
+                                    item: ReadingOrder, _: Int64 => ReadingOrderComponent(readingOrder: item)
+                                }
+                            )
+                        }.flexGrow(20)
+                    }.width(100.percent).scrollable(ScrollDirection.Vertical).flexGrow(20)
+                }.backgroundColor(@r(app.color.white)).padding(16).flexGrow(1).borderRadius(8)
+                //                .shadow( 暂未支持CJResource
+                //                    radius: 16,
+                //                    color: Color(@r(app.color.sub)),
+                //                    offsetY: -8
+                //                )
             }
-        }.width(100.percent).height(100.percent).expandSafeArea(edges: [SafeAreaEdge.TOP]).backgroundColor(0xE9EFF7)
+        }.expand().backgroundColor(@r(app.color.Back))
     }
 
     func errBack() {
