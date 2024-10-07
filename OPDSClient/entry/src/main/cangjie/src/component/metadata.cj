@@ -28,7 +28,7 @@ protected class MetadataComponent {
                 Text(metadata.description).fontSize(18).fontColor(@r(app.color.primary))
             }.padding(left: 16, right: 16).transition(
                 TransitionEffect.translate(TranslateOptions(y: 20.vp)).animation(
-                AnimateParam(duration: 1000, curve: Curve.Ease)))
+                AnimateParam(duration: 600, curve: Curve.Ease)))
         }
     }
 }

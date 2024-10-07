@@ -27,9 +27,9 @@ extend TextInput {
     func trans() {
         this.transition(
             TransitionEffect.asymmetric(
-            TransitionEffect.translate(TranslateOptions(y: 10.vp)),
+            TransitionEffect.OPACITY,
             TransitionEffect.IDENTITY
-        ).animation(AnimateParam(duration: 1000, curve: Curve.Ease)))
+        ).animation(AnimateParam(duration: 500, curve: Curve.Ease)))
     }
 }
 
