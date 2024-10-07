@@ -6,8 +6,8 @@ package ohos_app_cangjie_entry.component
 
 import ohos.state_macro_manage.*
 
-extend Image{
-    func icon(){
+extend Image {
+    func icon() {
         this.fillColor(@r(app.color.primary)).width(24)
     }
 }
@@ -44,7 +44,9 @@ protected class LinkComponent {
                     }).onSubmit(
                         {
                         key => Router.push(url: "Content", params: link.href.replace("{?query}", "?query=${keyWord}"))
-                    })
+                    }).transition(
+                        TransitionEffect.OPACITY.animation(
+                        AnimateParam(duration: 1000, curve: Curve.Ease)))
                 }
                 Image(@r(app.media.search)).icon().onClick(
                     {
@@ -63,8 +65,7 @@ protected class LinkComponent {
                     })
                 }
             } else if (link.rel == "previous") {
-                Image(@r(app.media.back)).icon().onClick(
-                    {
+                Image(@r(app.media.back)).icon().onClick({
                     evt => Router.push(url: "Content", params: link.href)
                 })
             } else if (link.rel == "next") {

@@ -24,7 +24,7 @@ protected class PublicationComponent {
     func build() {
         Column {
             Image(publication.images[0].href).width(100).borderStyle(BorderStyle.Solid).borderWidth(1).borderColor(
-                @r(app.color.border)).borderRadius(8)//.dark()
+                @r(app.color.border)).borderRadius(8)//.transition(TransitionEffect.OPACITY)
             Text(publication.metadata.title).fontSize(16).margin(8).fontColor(@r(app.color.primary))
         }.margin(right: 16).onClick(
             {

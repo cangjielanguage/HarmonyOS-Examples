@@ -80,8 +80,24 @@ class Content {
                                 }
                             )
                         }
-                    }.width(100.percent).scrollable(ScrollDirection.Vertical).flexGrow(20)
-                }.backgroundColor(@r(app.color.white)).padding(16).flexGrow(1).borderRadius(8)
+                    }.width(100.percent).scrollable(ScrollDirection.Vertical).flexGrow(20).transition(
+                        TransitionEffect.translate(TranslateOptions(y: 20.vp)).animation(
+                        AnimateParam(duration: 1000, curve: Curve.Ease))).onTouch({
+                        evt => this.hideMetadata = true
+                    }).onScrollEdge(
+                        {
+                        edge => match (edge) {
+                            case Edge.Top => this.hideMetadata = false
+                            case _ => for (link in links) {
+                                if (link.rel == "next") {
+                                    Router.push(url: "Content", params: link.href)
+                                }
+                            }
+                        }
+                    })
+                }.backgroundColor(@r(app.color.white)).padding(16).flexGrow(1).borderRadius(8).transition(
+                    TransitionEffect.asymmetric(TransitionEffect.translate(TranslateOptions(y: 20.vp)),
+                    TransitionEffect.OPACITY).animation(AnimateParam(duration: 1000, curve: Curve.Ease)))
             //                .shadow( 暂未支持CJResource
             //                    radius: 16,
             //                    color: Color(@r(app.color.sub)),
@@ -97,7 +113,8 @@ class Content {
                             }
                         )
                     }.flexGrow(20)
-                }.width(100.percent).height(100.percent).scrollable(ScrollDirection.Vertical).expandSafeArea(types:[SafeAreaType.SYSTEM])
+                }.width(100.percent).height(100.percent).scrollable(ScrollDirection.Vertical).expandSafeArea(
+                    types: [SafeAreaType.SYSTEM])
             }
         }.expand().backgroundColor(@r(app.color.Back))
     }

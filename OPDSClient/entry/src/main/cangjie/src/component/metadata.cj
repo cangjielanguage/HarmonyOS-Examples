@@ -26,7 +26,9 @@ protected class MetadataComponent {
                 Text(metadata.title).fontSize(20).fontColor(@r(app.color.primary)).fontWeight(FontWeight.Medium)
                 Text(metadata.modified.toString("yyyy/MM/dd")).fontSize(16).fontColor(@r(app.color.sub_text))
                 Text(metadata.description).fontSize(18).fontColor(@r(app.color.primary))
-            }.padding(left: 16, right: 16)
+            }.padding(left: 16, right: 16).transition(
+                TransitionEffect.translate(TranslateOptions(y: 20.vp)).animation(
+                AnimateParam(duration: 1000, curve: Curve.Ease)))
         }
     }
 }

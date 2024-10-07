@@ -9,7 +9,7 @@ import cj_res_entry.app
 
 extend Column {
     func expand() {
-        this.width(100.percent).height(100.percent).expandSafeArea(types:[SafeAreaType.SYSTEM])
+        this.width(100.percent).height(100.percent).expandSafeArea(types: [SafeAreaType.SYSTEM])
     }
     func centerAlign() {
         this.justifyContent(FlexAlign.Center).alignItems(HorizontalAlign.Center)
@@ -18,10 +18,18 @@ extend Column {
 
 extend TextInput {
     func style() {
-        this.height(48).backgroundColor(@r(app.color.input_back)).placeholderColor(@r(app.color.sub_text)).fontColor(@r(app.color.primary))
+        this.height(48).backgroundColor(@r(app.color.input_back)).placeholderColor(@r(app.color.sub_text)).fontColor(
+            @r(app.color.primary)).trans()
     }
     func password() {
         this.style().setType(InputType.Password)
+    }
+    func trans() {
+        this.transition(
+            TransitionEffect.asymmetric(
+            TransitionEffect.translate(TranslateOptions(y: 10.vp)),
+            TransitionEffect.IDENTITY
+        ).animation(AnimateParam(duration: 1000, curve: Curve.Ease)))
     }
 }
 
@@ -57,7 +65,7 @@ class MyView {
                     value: String => this.url = value
                 }).onSubmit({
                     key => this.enterContent()
-                })
+                }).geometryTransition("address").transition(TransitionEffect.OPACITY)
                 if (verify) {
                     TextInput(placeholder: '用户名', text: this.user).style().onChange(
                         {
