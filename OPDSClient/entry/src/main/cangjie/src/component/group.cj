@@ -13,16 +13,16 @@ protected class GroupComponent {
     var group: Group
 
     func build() {
-        Column {
+        Column(12) {
             ForEach(
                 group.links,
                 itemGeneratorFunc: {
-                    item: Link, _: Int64 =>
-                    LinkComponent(link: item, search: false, metadata: group.metadata)
+                    item: Link, _: Int64 => LinkComponent(link: item, search: false, metadata: group.metadata)
                 }
             )
             if (group.navigation.size == 0 && group.publications.size == 0) {
-                Text("杂鱼没有任何东西捏~❤").fontSize(16).fontColor(0x475569).fontWeight(FontWeight.Lighter)
+                Text("杂鱼没有任何东西捏~❤").fontSize(16).fontColor(@r(app.color.sub_text)).fontWeight(
+                    FontWeight.Lighter)
             }
             Flex(FlexParams(wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Center, alignItems: ItemAlign.Center)) {
                 ForEach(
@@ -33,7 +33,7 @@ protected class GroupComponent {
                 )
             }.width(100.percent)
             Scroll {
-                Row {
+                Row() {
                     ForEach(
                         group.publications,
                         itemGeneratorFunc: {
@@ -42,7 +42,9 @@ protected class GroupComponent {
                     )
                 }
             }.width(100.percent).scrollable(ScrollDirection.Horizontal)
-        }.margin(5).width(100.percent)
+        }.width(100.percent).transition(
+            TransitionEffect.translate(TranslateOptions(y: 20.vp)).animation(
+            AnimateParam(duration: 1000, curve: Curve.Ease)))
     }
 }
 

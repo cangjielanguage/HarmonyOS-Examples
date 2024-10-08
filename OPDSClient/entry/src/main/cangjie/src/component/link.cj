@@ -6,6 +6,12 @@ package ohos_app_cangjie_entry.component
 
 import ohos.state_macro_manage.*
 
+extend Image {
+    func icon() {
+        this.fillColor(@r(app.color.primary)).width(24)
+    }
+}
+
 @Component
 protected class LinkComponent {
     @Link
@@ -25,7 +31,7 @@ protected class LinkComponent {
     }
 
     func build() {
-        Row() {
+        Row(18) {
             if (link.rel == "search") {
                 if (search) {
                     TextInput(placeholder: '输入关键词', text: this.keyWord).width(80.percent).height(36).onChange(
@@ -38,9 +44,11 @@ protected class LinkComponent {
                     }).onSubmit(
                         {
                         key => Router.push(url: "Content", params: link.href.replace("{?query}", "?query=${keyWord}"))
-                    })
+                    }).transition(
+                        TransitionEffect.OPACITY.animation(
+                        AnimateParam(duration: 1000, curve: Curve.Ease)))
                 }
-                Image(@r(app.media.search)).width(20).margin(8).onClick(
+                Image(@r(app.media.search)).icon().onClick(
                     {
                         evt =>
                         if (search) {
@@ -51,18 +59,17 @@ protected class LinkComponent {
                 )
             } else if (link.rel == "self") {
                 if (!search && metadata.description == "") {
-                    Text(metadata.title).fontSize(20).fontColor(0x334155).fontWeight(FontWeight.Medium).margin(8).
+                    Text(metadata.title).fontSize(22).fontColor(@r(app.color.primary)).fontWeight(FontWeight.Medium).
                         onClick({
                         evt => Router.push(url: "Content", params: link.href)
                     })
                 }
             } else if (link.rel == "previous") {
-                Image(@r(app.media.back)).width(20).margin(4).onClick(
-                    {
+                Image(@r(app.media.back)).icon().onClick({
                     evt => Router.push(url: "Content", params: link.href)
                 })
             } else if (link.rel == "next") {
-                Image(@r(app.media.back)).width(20).rotateY(180).margin(4).onClick(
+                Image(@r(app.media.back)).icon().rotateY(180).onClick(
                     {
                     evt => Router.push(url: "Content", params: link.href)
                 })

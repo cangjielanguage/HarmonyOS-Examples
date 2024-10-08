@@ -5,6 +5,45 @@ internal import ohos.component.*
 internal import ohos.state_manage.*
 internal import ohos.{router.*, prompt_action.*}
 import ohos.state_macro_manage.*
+import cj_res_entry.app
+
+extend Column {
+    func expand() {
+        this.width(100.percent).height(100.percent).expandSafeArea(types: [SafeAreaType.SYSTEM])
+    }
+    func centerAlign() {
+        this.justifyContent(FlexAlign.Center).alignItems(HorizontalAlign.Center)
+    }
+}
+
+extend TextInput {
+    func style() {
+        this.height(48).backgroundColor(@r(app.color.input_back)).placeholderColor(@r(app.color.sub_text)).fontColor(
+            @r(app.color.primary)).trans()
+    }
+    func password() {
+        this.style().setType(InputType.Password)
+    }
+    func trans() {
+        this.transition(
+            TransitionEffect.asymmetric(
+            TransitionEffect.OPACITY,
+            TransitionEffect.IDENTITY
+        ).animation(AnimateParam(duration: 500, curve: Curve.Ease)))
+    }
+}
+
+extend Button {
+    func style() {
+        this.fontSize(18).height(48)
+    }
+    func primary() {
+        this.style().fontColor(@r(app.color.white)).backgroundColor(@r(app.color.primary))
+    }
+    func sub() {
+        this.style().fontColor(@r(app.color.primary)).backgroundColor(@r(app.color.sub))
+    }
+}
 
 @Entry
 @Component
@@ -18,39 +57,37 @@ class MyView {
     @State
     var password: String = ""
     func build() {
-        Column {
-            Column {
-                Text("OPDS for Next").fontSize(38).fontColor(0x334155).margin(46) //.fontWeight(FontWeight.Bold)
-            }.flexGrow(3).justifyContent(FlexAlign.End)
-            Column {
-                TextInput(placeholder: '输入OPDS地址', text: this.url).margin(8).width(80.percent).height(48).onChange(
+        Column(56) {
+            Text("OPDS for Next").fontSize(40).fontColor(@r(app.color.primary)).fontWeight(FontWeight.Medium)
+            Column(16) {
+                TextInput(placeholder: '输入OPDS地址', text: this.url).style().onChange(
                     {
                     value: String => this.url = value
                 }).onSubmit({
                     key => this.enterContent()
-                })
+                }).geometryTransition("address").transition(TransitionEffect.OPACITY)
                 if (verify) {
-                    TextInput(placeholder: '用户名', text: this.user).margin(8).width(80.percent).height(48).onChange(
+                    TextInput(placeholder: '用户名', text: this.user).style().onChange(
                         {
                         value: String => this.user = value
                     })
-                    TextInput(placeholder: '密码', text: this.password).margin(8).width(80.percent).setType(
-                        InputType.Password).height(48).onChange({
+                    TextInput(placeholder: '密码', text: this.password).password().onChange(
+                        {
                         value: String => this.password = value
                     }).onSubmit({
                         key => this.enterContent()
                     })
                 }
-                Row {
-                    Button("验证方式").onClick {
-                        evt => verify = !verify
-                    }.margin(top: 40).fontSize(18).fontColor(0x334155).height(48).backgroundColor(0xE2E8F0)
-                    Button("访问链接").onClick {
-                        evt => this.enterContent()
-                    }.margin(top: 40, left: 32).fontSize(18).height(48).backgroundColor(0x334155)
-                }
-            }.flexGrow(5)
-        }.width(100.percent).height(100.percent)
+            }
+            Row(32) {
+                Button("验证方式").onClick {
+                    evt => verify = !verify
+                }.sub()
+                Button("访问链接").onClick {
+                    evt => this.enterContent()
+                }.primary()
+            }
+        }.padding(32).backgroundColor(@r(app.color.white)).expand().centerAlign()
     }
 
     func enterContent() {

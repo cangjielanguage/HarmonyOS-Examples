@@ -12,9 +12,8 @@ protected class ReadingOrderComponent {
     var readingOrder: ReadingOrder
 
     func build() {
-        Row() {
-            Image(readingOrder.href)
-        }
+        Image(readingOrder.href).expandSafeArea(types: [SafeAreaType.SYSTEM]).transition(
+            TransitionEffect.OPACITY.animation(AnimateParam(duration: 1000, curve: Curve.Ease)))
     }
 }
 
