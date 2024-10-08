@@ -3,9 +3,9 @@
  */
 package ohos_app_cangjie_entry.component.message
 
-internal import ohos.base.*
-internal import ohos.component.*
-internal import ohos.state_manage.*
+import ohos.base.*
+import ohos.component.*
+import ohos.state_manage.*
 import ohos.state_macro_manage.*
 import cj_res_entry.app
 import ohos_app_cangjie_entry.model.{FriendList, FriendModel}
@@ -34,10 +34,12 @@ public class MessageBody {
             //消息列表
             List(space: 15) {
                 ListItem() {
-                    otherMessagerItem(@r(app.media.ic_follow_mefollow_me), "新关注我的", "没有新通知",@r(app.color.message_new_follow_color))
+                    otherMessagerItem(@r(app.media.ic_follow_mefollow_me), "新关注我的", "没有新通知",
+                        @r(app.color.message_new_follow_color))
                 }
                 ListItem() {
-                    otherMessagerItem(@r(app.media.ic_interactive_message), "互动消息", "马喽 在评论中提到了你",@r(app.color.message_interactive_message_color))
+                    otherMessagerItem(@r(app.media.ic_interactive_message), "互动消息", "马喽 在评论中提到了你",
+                        @r(app.color.message_interactive_message_color))
                 }
                 ForEach(
                     FriendList,
@@ -89,14 +91,10 @@ public class MessageBody {
 
     //其他消息组件
     @Builder
-    func otherMessagerItem(img: CJResource, lable: String, message: String,imgBackgroundColor:CJResource) {
+    func otherMessagerItem(img: CJResource, lable: String, message: String, imgBackgroundColor: CJResource) {
         Row(8) {
             Row() {
-                Image(img)
-                .width(45)
-                .height(45)
-                .borderRadius(50)
-                .backgroundColor(imgBackgroundColor)
+                Image(img).width(45).height(45).borderRadius(50).backgroundColor(imgBackgroundColor)
             }.width(55).height(55).justifyContent(FlexAlign.Center)
             Column(5) {
                 Text(lable).fontSize(18).fontWeight(FontWeight.Bold)

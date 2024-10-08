@@ -15,7 +15,7 @@ import std.collection.ArrayList
 import std.time.DateTime
 import std.time.Duration
 import ohos_app_cangjie_entry.common.Constants
-import ohos_app_cangjie_entry.model.{CommentDataList, CommentDataModel}
+import ohos_app_cangjie_entry.model.{CommentDataList, CommentDataModel, CommentDataSource}
 import ohos_app_cangjie_entry.util.calTimeDifference
 
 @Component
@@ -55,11 +55,20 @@ public class RightComponent {
     @State
     var hotSearch: String = "黑神话马喽"
     //评论列表
-    @State
+    /** @State
     var newCommentDataList: ArrayList<CommentDataModel> = ArrayList<CommentDataModel>()
+     */
+    @State
+    var dataSourceComment: CommentDataSource = CommentDataSource(ArrayList<CommentDataModel>())
     //列表是否话划到底
     @State
     var isListEnd: Bool = false
+
+    var controller: TextInputController = TextInputController()
+
+    //评论的内容
+    @State
+    var commentContent: String = ''
 
     //统计点赞
     private func changeLikeCount(isAdd: Bool) {
@@ -116,7 +125,8 @@ public class RightComponent {
 
     //aboutToAppear()
     protected override func aboutToAppear() {
-        newCommentDataList.appendAll(CommentDataList)
+        dataSourceComment = CommentDataSource(CommentDataList)
+        this.commentCount = dataSourceComment.totalCount().toString()
     }
 
     //评论区弹窗
@@ -146,13 +156,13 @@ public class RightComponent {
                             }
                         }.width(100.percent).backgroundColor(@r(app.color.nor_white))
                         Row() {
-                            Text("${this.commentCount}条评论").fontSize(14.vp).fontWeight(FontWeight.Bold)
+                            Text(this.commentCount + "条评论").fontSize(14.vp).fontWeight(FontWeight.Bold)
                         }.width(100.percent).justifyContent(FlexAlign.Center)
                     }
                     //评论列表
                     List(space: 10) {
-                        ForEach(
-                            newCommentDataList,
+                        LazyForEach(
+                            dataSourceComment,
                             itemGeneratorFunc: {
                                 item: CommentDataModel, index: Int64 => ListItem() {
                                     commentListItemBuilder(item)
@@ -170,24 +180,42 @@ public class RightComponent {
                     }.width(100.percent).height(100.percent).margin(top: 60.vp).backgroundColor(@r(app.color.nor_white)).
                         onScroll(
                         {
-                        idx: Float64, scrollState: ScrollState => if (idx > 0.0 && newCommentDataList.size <= 20) {
-                            this.newCommentDataList.appendAll(CommentDataList)
+                        idx: Float64, scrollState: ScrollState => if (idx > 0.0 && dataSourceComment.totalCount() <= 20) {
+                            dataSourceComment.data_.appendAll(CommentDataList)
+                            dataSourceComment.notifyChange()
+                            this.commentCount = dataSourceComment.totalCount().toString()
                         }
                     }).onReachEnd({=> isListEnd = true})
                 }.width(100.percent).height(100.percent).padding(left: 5, right: 5)
                 //底部评论输入框
                 Row() {
                     Stack(Alignment.End) {
-                        TextInput(placeholder: "善语结善缘，恶言伤人心").width(100.percent)
+                        TextInput(placeholder: "善语结善缘，恶言伤人心", text: this.commentContent,
+                            controller: this.controller).width(100.percent).onChange(
+                            {
+                            value: String => this.commentContent = value
+                        }).onSubmit(
+                            {
+                                ekt =>
+                                let newComment = CommentDataModel(@r(app.media.ic_other_img), "游客", "哈哈哈哈哈哈",
+                                    "", "M78", "0", "0")
+                                newComment.setCommentContent(this.commentContent)
+                                newComment.setCreateTime(DateTime.now().toString("yyyy/MM/dd HH:mm:ss"))
+                                dataSourceComment.data_.insert(0, newComment)
+                                dataSourceComment.notifyChange()
+                                this.commentCount = dataSourceComment.totalCount().toString()
+                                this.commentContent = ""
+                            }
+                        )
                         Row(10) {
                             Image(@r(app.media.ic_picture)).width(24.vp).aspectRatio(1)
                             Image(@r(app.media.ic_Eit)).width(24.vp).aspectRatio(1)
                             Image(@r(app.media.ic_emoji)).width(24.vp).aspectRatio(1)
                         }.padding(right: 5.vp)
                     }.width(100.percent)
-                }.width(100.percent).height(70.vp).justifyContent(FlexAlign.Center).padding(top: 5, right: 10, bottom: 5,
-                    left: 10).backgroundColor(@r(app.color.nor_white)).borderWidth(EdgeWidths(top: 0.5.vp)).borderColor(
-                    @r(app.color.comment_text_color))
+                }.width(100.percent).height(70.vp).justifyContent(FlexAlign.Center).padding(top: 5, right: 10,
+                    bottom: 10, left: 10).backgroundColor(@r(app.color.nor_white)).borderWidth(EdgeWidths(top: 0.5.vp)).
+                    borderColor(@r(app.color.comment_text_color))
             }.width(100.percent).height(100.percent)
         }.width(100.percent).height(100.percent).justifyContent(FlexAlign.Start).backgroundColor(
             @r(app.color.nor_white))
@@ -199,8 +227,7 @@ public class RightComponent {
             Row(5) {
                 //头像
                 Row() {
-                    Image(commentDataModel.getAvatar()).width(30.vp).aspectRatio(1).backgroundColor(Color.WHITE).
-                        borderRadius(50.percent)
+                    Image(commentDataModel.getAvatar()).width(30.vp).aspectRatio(1).borderRadius(15)
                 }
                 //昵称和评论内容
                 Column(5) {
@@ -240,16 +267,14 @@ public class RightComponent {
     }
 
     //评论区title
-    /**
-    @Builder
+    /**    @Builder
     func commentTitle() {
         Column() {
             Row() {
                 Text("这是一个Title")
             }.width(100.percent).justifyContent(FlexAlign.Center)
         }
-    }
-     **/
+    }*/
     func build() {
         Column() {
             //头像和关注按钮
@@ -323,8 +348,7 @@ public class RightComponent {
             }.width(Constants.COLUMN_WIDTH).height(50.vp)
             //唱片
             Row() {
-                Image(@r(app.media.ic_movie_fill)).width(30.vp).height(30.vp).borderRadius(
-                    50).margin(left: 2)
+                Image(@r(app.media.ic_movie_fill)).width(30.vp).height(30.vp).borderRadius(50).margin(left: 2)
             }.width(Constants.COLUMN_WIDTH).height(60.vp)
         }.margin(bottom: 36.vp).height(Constants.COLUMN_HEIGHT).width(60.vp).justifyContent(FlexAlign.End)
     }
