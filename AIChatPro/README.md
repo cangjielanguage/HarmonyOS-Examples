@@ -4,13 +4,11 @@
 - 仅支持鸿蒙Next(API 12)。
 
 ### 使用方法
-1. 编译tokenizer.so库，参考这个项目 [链接](https://gitcode.com/Tlntin/qwen_ms_llm/overview)
-  - 对于x86平台模拟器，请将编译后的`target/x86_64-unknown-linux-ohos/release/libtokenizers_c.so`放到`entry/src/main/cangjie`目录。
-  - 对于aarch64平台模拟器或者手机真机，请将编译后的`target/aach64-unknown-linux-ohos/release/libtokenizers_c.so`放到`entry/src/main/cangjie`目录。
-2. 将对应模型的config.json和tokenizer.json放到`entry/src/main/resources/rawfile/`目录。
+1. 去Huggingface下载Qwen2系列的模型，例如`QWen2-0.5B-Instruct`，[下载地址](https://huggingface.co/Qwen/Qwen2-0.5B-Instruct)，[国内镜像下载地址](https://hf-mirror.com/Qwen/Qwen2-0.5B-Instruct)
+2. 将对应模型的`config.json`和`tokenizer.json`放到`entry/src/main/resources/rawfile/`目录。
 3. 转pytorch原版模型为mindspore-lite专用的`.ms`文件，建议使用昇腾系列的NPU开发板完成该工作。参考这个项目，[链接](https://github.com/Tlntin/qwen-mindspore-lite-llm)
    - 如果你没有昇腾开发板或者想要快速体验一下，这里我提供一个转换好的qwen2-0.5b-instruct的ms文件。 链接：https://pan.baidu.com/s/12Mk0aNLRLy2bmzHP1t5IWQ?pwd=hhrg  提取码：hhrg
-4. 将`.ms`模型文件放到`entry/src/main/resources/rawfile/`目录
+4. 将`qwen2_0.5b_chat.ms`模型文件放到`entry/src/main/resources/rawfile/`目录
 5. 使用DevEco Studio运行该项目。
 
 ### 关联项目
@@ -24,7 +22,9 @@
 - ![](./images/aichat_pro.gif)
 
 ### 待完善的功能
-- [ ] 真机调试与NPU推理（模拟器不支持NPU，所以还没测试这个）
+- [x] 模拟器运行
+- [ ] 真机调试（还有点小bug，暂时不支持真机）
+- [ ] NPU推理（模拟器不支持NPU，所以还没测试这个）
 - [ ] fp16支持（模拟器不支持FP16，所以还没测试这个）
 - [ ] int8/int4量化
 

@@ -95,7 +95,7 @@ class MyView {
     let sampling_method: SamplingMethod = SamplingMethod.Top_p;
     let use_fp16: Bool = false;
     // tokenizer/model/config等待会再做初始化
-    var tokenizer: Option<Tokenizer> = None;
+    var tokenizer: HuggingfaceTokenizer = HuggingfaceTokenizer();
     var config: Option<ModelConfig> = None;
     var model: MindSporeLite = MindSporeLite()
     var is_first: Bool = true;          // 记录是否首次推理
@@ -144,7 +144,7 @@ class MyView {
       Hilog.info(0, "load config", "=== load config.json success ===");
       // load tokenizer.json
       let tokenizer_buffer: Array<UInt8> = resource_manager.getRawFileContent("tokenizer.json");
-      this.tokenizer = Some(Tokenizer(tokenizer_buffer));
+      this.tokenizer.load_vocab(buffer: tokenizer_buffer);
       Hilog.info(0, "load config", "=== load tokenizer.json success ===");
       // load model
       let temp_config = this.config.getOrThrow();
@@ -228,7 +228,6 @@ class MyView {
 
     private func free() {
       this.model.free();
-      this.tokenizer.getOrThrow().free();
     }
 
     private func reset() {
@@ -367,11 +366,10 @@ class MyView {
             new_messages.append(Message(RoleType.Assistant, bot_msg));
           }
           new_messages.append(Message(RoleType.User, prompt));
-          let p_tokenizer = this.tokenizer.getOrThrow();
-          let text: String = p_tokenizer.apply_chat_template(
+          let text: String = this.tokenizer.apply_chat_template(
             new_messages, add_generation_prompt: true
           );
-          var input_ids: Array<UInt32> = p_tokenizer.encode(text);
+          var input_ids: Array<UInt32> = this.tokenizer.encode(text);
           if (input_ids.size > Int64(this.max_input_length)) {
             input_ids = input_ids[input_ids.size - this.max_input_length..];
           }
@@ -404,7 +402,7 @@ class MyView {
               }
               ids_list.append(input_ids[0]);
               // 理论上可以只解码新的token,但是可能会导致英文字符空格丢失，所以这里全部解码
-              text_output = p_tokenizer.decode(ids_list.toArray());
+              text_output = this.tokenizer.decode(ids_list.toArray());
               let text_out_runes: Array<Rune> = text_output.toRuneArray();
               let new_runes: Array<Rune> = text_out_runes[rune_length..];
               // if b"\xef\xbf\xbd" in new_text.encode():
