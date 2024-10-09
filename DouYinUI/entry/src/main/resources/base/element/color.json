@@ -43,6 +43,14 @@
     {
       "name": "message_interactive_message_color",
       "value": "#ff2c70"
+    },
+    {
+      "name": "my_top_img_row_color",
+      "value": "#b1b1b1"
+    },
+    {
+      "name": "my_body_top_row_down_img_color",
+      "value": "#f3f3f3"
     }
   ]
 }

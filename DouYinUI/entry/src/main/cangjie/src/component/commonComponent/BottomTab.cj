@@ -8,7 +8,7 @@ internal import ohos.component.*
 internal import ohos.state_manage.*
 import ohos.state_macro_manage.*
 import ohos_app_cangjie_entry.common.Constants
-import cj_res_entry.app
+import cj_res_entry.*
 
 //底部导航栏
 @Component
@@ -20,7 +20,7 @@ public class BottomTab {
     private func changeTextColorByIndex(index: Int64): CJResource {
         if (this.currentIndex != index) {
             return @r(app.color.dark_gray_color)
-        } else if (this.currentIndex == index && this.currentIndex != 0) {
+        } else if (this.currentIndex == index && this.currentIndex > 1) {
             return @r(app.color.light_black)
         } else {
             return @r(app.color.nor_white)
@@ -30,7 +30,7 @@ public class BottomTab {
     //根据用户点击的index更改bottomTab中间添加按钮的颜色
     private func changeAddColorByIndex(): CJResource {
         match (this.currentIndex) {
-            case 0 => @r(app.color.nor_white)
+            case 0 | 1 => @r(app.color.nor_white)
             case _ => @r(app.color.light_black)
         }
     }
@@ -38,7 +38,7 @@ public class BottomTab {
     //根据用户点击的index更改bottomTab的背景颜色
     private func changeBackGround(): Color {
         match (this.currentIndex) {
-            case 0 => Color.TRANSPARENT
+            case 0 | 1 => Color.TRANSPARENT
             case _ => Color.WHITE
         }
     }
@@ -60,6 +60,7 @@ public class BottomTab {
                 }
             )
         }.id("bottomTabList").listDirection(Axis.Horizontal).height(Constants.FULL_SIZE).width(Constants.FULL_SIZE).
-        backgroundColor(changeBackGround()).expandSafeArea(types: [SafeAreaType.SYSTEM], edges: [SafeAreaEdge.BOTTOM])
+            backgroundColor(changeBackGround()).expandSafeArea(types: [SafeAreaType.SYSTEM],
+            edges: [SafeAreaEdge.BOTTOM])
     }
 }

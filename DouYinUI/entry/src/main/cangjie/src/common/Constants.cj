@@ -77,4 +77,9 @@ public class Constants {
     **/
     public static let bottomTabList: Array<CJResource> = [@r(app.string.home), @r(app.string.friend),@r(app.media.ic_plus_square),@r(app.string.message), @r(app.string.my)]
 
+
+    /*
+    * 我的页面tabs列表
+    */
+    public static let my_tablist:Array<String> = ["作品","私密","推荐","收藏","喜欢"]
 }
