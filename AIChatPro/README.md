@@ -9,7 +9,9 @@
 3. 转pytorch原版模型为mindspore-lite专用的`.ms`文件，建议使用昇腾系列的NPU开发板完成该工作。参考这个项目，[链接](https://github.com/Tlntin/qwen-mindspore-lite-llm)
    - 如果你没有昇腾开发板或者想要快速体验一下，这里我提供一个转换好的qwen2-0.5b-instruct的ms文件。 链接：https://pan.baidu.com/s/12Mk0aNLRLy2bmzHP1t5IWQ?pwd=hhrg  提取码：hhrg
 4. 将`qwen2_0.5b_chat.ms`模型文件放到`entry/src/main/resources/rawfile/`目录
-5. 修改OpenHarmony SDK路径，默认是`"C:\Program Files\HuaWei\DevEco Studio\sdk\default\openharmony\native\sysroot\usr\lib\x86_64-linux-ohos"`和`"C:\Program Files\HuaWei\DevEco Studio\sdk\default\openharmony\native\sysroot\usr\lib\aarch64-linux-ohos"`，如果你是Windows系统，并且是默认DevEco Studio是默认安装路径，则不需要修改。如果你是MacOS系统，请修改`entry/src/main/cangjie/cjpm.toml`文件里面对应的OpenHarmony SDK路径。
+5. 修改OpenHarmony SDK路径，默认是`"C:\Program Files\HuaWei\DevEco Studio\sdk\default\openharmony\native\sysroot\usr\lib\x86_64-linux-ohos"`和`"C:\Program Files\HuaWei\DevEco Studio\sdk\default\openharmony\native\sysroot\usr\lib\aarch64-linux-ohos"`
+   - 如果你是Windows系统，并且是DevEco Studio是默认安装路径，则不需要修改。
+   - 如果你是MacOS系统，请修改`entry/src/main/cangjie/cjpm.toml`文件里面对应的OpenHarmony SDK路径。
 6. 使用DevEco Studio运行该项目。
 
 ### 关联项目
