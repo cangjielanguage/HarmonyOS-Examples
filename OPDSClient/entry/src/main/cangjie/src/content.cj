@@ -65,7 +65,7 @@ class Content {
                         }
                     )
                 }.padding(left: 16, right: 16).width(100.percent)
-                Column(16) {
+                Column(16) { //主要部分
                     ForEach(
                         this.groups,
                         itemGeneratorFunc: {
@@ -104,7 +104,7 @@ class Content {
                     })
                 }.backgroundColor(@r(app.color.white)).padding(16).flexGrow(1).borderRadius(8).transition(
                     TransitionEffect.asymmetric(TransitionEffect.translate(TranslateOptions(y: 20.vp)),
-                    TransitionEffect.OPACITY).animation(AnimateParam(duration: 600, curve: Curve.Ease)))
+                    TransitionEffect.OPACITY).animation(AnimateParam(duration: 600, curve: Curve.Ease))).expand()
             //                .shadow( 暂未支持CJResource
             //                    radius: 16,
             //                    color: Color(@r(app.color.sub)),
