@@ -35,7 +35,6 @@ class Content {
     var search: Bool = false
     @State
     var hideMetadata: Bool = false
-
     protected override func onPageShow() {
         this.getJson()
     }
@@ -72,14 +71,20 @@ class Content {
                         }
                     )
                     Scroll {
-                        Flex(FlexParams(wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Start)) {
+                        GridRow(
+                            columns: GridRowColumnOption(xs: 1, sm: 3, md: 6, lg: 9, xl: 12, xxl: 15),
+                            gutter: GutterOption(x: 5.vp, y: 10.vp),
+                            direction: GridRowDirection.GridRowRow
+                        ) {
                             ForEach(
-                                publications,
+                                this.publications,
                                 itemGeneratorFunc: {
-                                    item: Publication, _: Int64 => PublicationComponent(publication: item)
+                                    item: Publication, _: Int64 => GridCol() {
+                                        PublicationComponent(publication: item)
+                                    }
                                 }
                             )
-                        }
+                        }.width(100.percent).alignItems(ItemAlign.Center).padding(5.vp)
                     }.width(100.percent).scrollable(ScrollDirection.Vertical).flexGrow(20).transition(
                         TransitionEffect.translate(TranslateOptions(y: 20.vp)).animation(
                         AnimateParam(duration: 1000, curve: Curve.Ease))).onTouch({
@@ -105,14 +110,20 @@ class Content {
             //                )
             } else if (readingOrder.size > 0) {
                 Scroll {
-                    Column() {
+                    GridRow(
+                        columns: GridRowColumnOption(xs: 1, sm: 1, md: 2, lg: 2, xl: 2, xxl: 3),
+                        gutter: GutterOption(x: 5.vp, y: 10.vp),
+                        direction: GridRowDirection.GridRowRow
+                    ) {
                         ForEach(
                             this.readingOrder,
                             itemGeneratorFunc: {
-                                item: ReadingOrder, _: Int64 => ReadingOrderComponent(readingOrder: item)
+                                item: ReadingOrder, _: Int64 => GridCol() {
+                                    ReadingOrderComponent(readingOrder: item)
+                                }
                             }
                         )
-                    }.flexGrow(20)
+                    }.width(100.percent).alignItems(ItemAlign.Center)
                 }.width(100.percent).height(100.percent).scrollable(ScrollDirection.Vertical).expandSafeArea(
                     types: [SafeAreaType.SYSTEM])
             }
