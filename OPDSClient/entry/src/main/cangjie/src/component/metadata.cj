@@ -1,8 +1,8 @@
 /**
  * Created on 2024/8/24
+ * 元数据组件，展示书的标题和简介
  */
 package ohos_app_cangjie_entry.component
-// metadata.cj
 
 internal import encoding.json.stream.*
 internal import std.collection.ArrayList

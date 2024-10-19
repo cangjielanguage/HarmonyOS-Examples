@@ -1,5 +1,6 @@
 /**
  * Created on 2024/8/24
+ * 内容解析页，得到链接的json内容并生成页面
  */
 package ohos_app_cangjie_entry
 // content.cj
@@ -41,6 +42,7 @@ class Content {
     func build() {
         Column(8) {
             if (!this.error && readingOrder.size == 0) {
+                //顶栏部分
                 Row(6) {
                     Image(@r(app.media.back)).fillColor(@r(app.color.primary)).width(20).onClick({
                         evt => Router.back()
@@ -109,6 +111,7 @@ class Content {
             //                    offsetY: -8
             //                )
             } else if (readingOrder.size > 0) {
+                //阅读界面
                 Scroll {
                     GridRow(
                         columns: GridRowColumnOption(xs: 1, sm: 1, md: 2, lg: 2, xl: 2, xxl: 3),

@@ -1,8 +1,8 @@
 /**
  * Created on 2024/8/24
+ * 目录页的分类
  */
 package ohos_app_cangjie_entry.component
-// metadata.cj
 
 import ohos.hilog.*
 import ohos.state_macro_manage.*
