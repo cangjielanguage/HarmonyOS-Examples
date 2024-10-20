@@ -1,20 +1,10 @@
 /**
  * Created on 2024/8/26
+ * 具体书的详情组件
  */
 package ohos_app_cangjie_entry.component
 
 import ohos.state_macro_manage.*
-
-//extend Image {
-//    func dark() {
-//        Environment.envProp<ColorMode>("colorMode", ColorMode.Light)
-//        let color: ColorMode = ColorMode.Light
-//        match (color) {
-//            case ColorMode.Dark => this.opacity(0.6)
-//            case _ => this
-//        }
-//    }
-//}
 
 @Component
 protected class PublicationComponent {

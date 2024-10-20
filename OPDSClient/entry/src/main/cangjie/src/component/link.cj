@@ -1,8 +1,8 @@
 /**
  * Created on 2024/8/24
+ * 超链接按钮
  */
 package ohos_app_cangjie_entry.component
-// metadata.cj
 
 import ohos.state_macro_manage.*
 

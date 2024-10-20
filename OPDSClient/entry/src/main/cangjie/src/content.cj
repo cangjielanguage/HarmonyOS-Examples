@@ -1,5 +1,6 @@
 /**
  * Created on 2024/8/24
+ * 内容解析页，得到链接的json内容并生成页面
  */
 package ohos_app_cangjie_entry
 // content.cj
@@ -35,13 +36,13 @@ class Content {
     var search: Bool = false
     @State
     var hideMetadata: Bool = false
-
     protected override func onPageShow() {
         this.getJson()
     }
     func build() {
         Column(8) {
             if (!this.error && readingOrder.size == 0) {
+                //顶栏部分
                 Row(6) {
                     Image(@r(app.media.back)).fillColor(@r(app.color.primary)).width(20).onClick({
                         evt => Router.back()
@@ -64,7 +65,7 @@ class Content {
                         }
                     )
                 }.padding(left: 16, right: 16).width(100.percent)
-                Column(16) {
+                Column(16) { //主要部分
                     ForEach(
                         this.groups,
                         itemGeneratorFunc: {
@@ -72,14 +73,20 @@ class Content {
                         }
                     )
                     Scroll {
-                        Flex(FlexParams(wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Start)) {
+                        GridRow(
+                            columns: GridRowColumnOption(xs: 1, sm: 3, md: 6, lg: 9, xl: 12, xxl: 15),
+                            gutter: GutterOption(x: 5.vp, y: 10.vp),
+                            direction: GridRowDirection.GridRowRow
+                        ) {
                             ForEach(
-                                publications,
+                                this.publications,
                                 itemGeneratorFunc: {
-                                    item: Publication, _: Int64 => PublicationComponent(publication: item)
+                                    item: Publication, _: Int64 => GridCol() {
+                                        PublicationComponent(publication: item)
+                                    }
                                 }
                             )
-                        }
+                        }.width(100.percent).alignItems(ItemAlign.Center).padding(5.vp)
                     }.width(100.percent).scrollable(ScrollDirection.Vertical).flexGrow(20).transition(
                         TransitionEffect.translate(TranslateOptions(y: 20.vp)).animation(
                         AnimateParam(duration: 1000, curve: Curve.Ease))).onTouch({
@@ -97,22 +104,29 @@ class Content {
                     })
                 }.backgroundColor(@r(app.color.white)).padding(16).flexGrow(1).borderRadius(8).transition(
                     TransitionEffect.asymmetric(TransitionEffect.translate(TranslateOptions(y: 20.vp)),
-                    TransitionEffect.OPACITY).animation(AnimateParam(duration: 600, curve: Curve.Ease)))
+                    TransitionEffect.OPACITY).animation(AnimateParam(duration: 600, curve: Curve.Ease))).expand()
             //                .shadow( 暂未支持CJResource
             //                    radius: 16,
             //                    color: Color(@r(app.color.sub)),
             //                    offsetY: -8
             //                )
             } else if (readingOrder.size > 0) {
+                //阅读界面
                 Scroll {
-                    Column() {
+                    GridRow(
+                        columns: GridRowColumnOption(xs: 1, sm: 1, md: 2, lg: 2, xl: 2, xxl: 3),
+                        gutter: GutterOption(x: 5.vp, y: 10.vp),
+                        direction: GridRowDirection.GridRowRow
+                    ) {
                         ForEach(
                             this.readingOrder,
                             itemGeneratorFunc: {
-                                item: ReadingOrder, _: Int64 => ReadingOrderComponent(readingOrder: item)
+                                item: ReadingOrder, _: Int64 => GridCol() {
+                                    ReadingOrderComponent(readingOrder: item)
+                                }
                             }
                         )
-                    }.flexGrow(20)
+                    }.width(100.percent).alignItems(ItemAlign.Center)
                 }.width(100.percent).height(100.percent).scrollable(ScrollDirection.Vertical).expandSafeArea(
                     types: [SafeAreaType.SYSTEM])
             }
