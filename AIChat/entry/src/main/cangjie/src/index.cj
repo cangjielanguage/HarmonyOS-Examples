@@ -73,6 +73,7 @@ class MyView {
     var env_info: EnvInfo = EnvInfo();
     var max_tokens: Int64 = 2048;
     var temperature: Float64 = 0.7;
+    var chat_timeout: Int64 = 120;
     var top_p: Float64 = 1.0
     var stream: Bool = false;
     // temp var
@@ -91,7 +92,7 @@ class MyView {
       var base_url: String = "";
       var system_prompt: String = "";
 
-        var my_preference = Preferences.getPreferences(getContext(), "save")
+      var my_preference = Preferences.getPreferences(getContext(), "save")
       // model
       if (my_preference.has("model")) {
 				match(my_preference.get("model", ValueType.string(""))) {
@@ -117,6 +118,13 @@ class MyView {
       if (my_preference.has("system_prompt")) {
 				match(my_preference.get("system_prompt", ValueType.string(""))) {
           case ValueType.string(temp_str) => this.system_prompt = temp_str;
+          case _ => ()
+				}
+      }
+      // chat timeout
+      if (my_preference.has("chat_timeout")) {
+				match(my_preference.get("chat_timeout", ValueType.integer(120))) {
+          case ValueType.integer(temp_int) => this.chat_timeout = temp_int;
           case _ => ()
 				}
       }
@@ -187,11 +195,12 @@ class MyView {
             // Hilog.error(0, "response", "url: ${env_info.base_url}");
             let response: Option<String> = chat(
                 temp_prompt,
-                env_info,
+                this.env_info,
                 this.history,
                 this.max_tokens,
                 this.temperature,
                 this.top_p,
+                timeout: this.chat_timeout
             );
             // Hilog.error(0, "response", "response: ${response}");
             match (response) {
@@ -235,7 +244,8 @@ class MyView {
             this.max_tokens,
             this.temperature,
             this.top_p,
-            stream: true
+            stream: true,
+            timeout: this.chat_timeout
           )
           var temp_text2 = "";
           try {

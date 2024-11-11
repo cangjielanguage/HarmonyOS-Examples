@@ -45,6 +45,10 @@
       "value": "System Prompt"
     },
     {
+      "name": "chat_timeout",
+      "value": "chat timeout time(second)"
+    },
+    {
       "name": "setting",
       "value": "Setting"
     },
