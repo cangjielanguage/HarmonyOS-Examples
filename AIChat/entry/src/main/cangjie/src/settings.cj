@@ -12,6 +12,7 @@ import ohos_app_cangjie_entry.components.*
 import ohos.base.*
 import ohos.state_manage.*
 import ohos.preferences.*
+import std.collection.ArrayList
 
 public func getContext(): CPointer<Unit> {
     return getStageContext(gloabl_context.getOrThrow())
@@ -52,6 +53,8 @@ class Settings {
     var base_url: String = "";
     @State
     var system_prompt: String = "You are a helpful assistant.";
+    @State
+    var chat_timeout: Int64 = 120;
     @State
     var max_tokens: Int64 = 2000; // qwen-max only suport 2000 output
     
@@ -121,6 +124,13 @@ class Settings {
           case _ => ()
 				}
       }
+      // chat timeout
+      if (my_preference.has("chat_timeout")) {
+				match(my_preference.get("chat_timeout", ValueType.integer(120))) {
+          case ValueType.integer(temp_int) => this.chat_timeout = temp_int;
+          case _ => ()
+				}
+      }
     }
 
     func back(e: ClickEvent) {
@@ -128,17 +138,34 @@ class Settings {
     }
 
     func save(e: ClickEvent) {
-        var my_preference = Preferences.getPreferences(getContext(), "save")
-        my_preference.put("model", ValueType.string(this.model));
-        my_preference.put("api_key", ValueType.string(this.api_key));
-        my_preference.put("base_url", ValueType.string(this.base_url));
-        my_preference.put("system_prompt", ValueType.string(this.system_prompt));
-        my_preference.put("max_tokens", ValueType.integer(this.max_tokens));
-        my_preference.put("temperature", ValueType.double(this.temperature));
-        my_preference.put("top_p", ValueType.double(this.top_p));
-        my_preference.put("stream", ValueType.bool(this.stream));
-        my_preference.flush();
-        PromptAction.showToast(message: "Configure save ok! \n 配置保存成功！");
+        // 加一个新逻辑，保存前校验一下接口能否正常返回，输入信息 "你好"，看看结果
+        let env_info = EnvInfo(model, api_key, base_url, system_prompt);
+        // 观察5秒内有没有回复
+        let response: Option<String> = chat(
+          "你好",
+          env_info,
+          ArrayList<(String, String)>(),  // history
+          this.max_tokens,
+          this.temperature,
+          this.top_p,
+          timeout: 5
+        );
+        if (response.getOrDefault({=>""}).size > 0) {
+          var my_preference = Preferences.getPreferences(getContext(), "save")
+          my_preference.put("model", ValueType.string(this.model));
+          my_preference.put("api_key", ValueType.string(this.api_key));
+          my_preference.put("base_url", ValueType.string(this.base_url));
+          my_preference.put("system_prompt", ValueType.string(this.system_prompt));
+          my_preference.put("max_tokens", ValueType.integer(this.max_tokens));
+          my_preference.put("temperature", ValueType.double(this.temperature));
+          my_preference.put("top_p", ValueType.double(this.top_p));
+          my_preference.put("stream", ValueType.bool(this.stream));
+          my_preference.put("chat_timeout", ValueType.integer(this.chat_timeout));
+          my_preference.flush();
+          PromptAction.showToast(message: "Configure save ok! \n 配置保存成功！");
+        } else {
+          PromptAction.showToast(message: "Configure save failed, please check! \n 配置保存失败，请检查你的配置！");
+        }
     }
 
 
@@ -167,6 +194,11 @@ class Settings {
                             inputType: InputType.Normal,
                             multi: true,
                             value: this.system_prompt)
+                    // chat timeout
+                    // FormInput(label: @r(app.string.chat_timeout),
+                    //         inputType: InputType.Number,
+                    //         multi: false,
+                    //         value: this.chat_timeout)
                 }
             Divider().strokeWidth(1).color(0x161315)
             .width(50.percent)
@@ -174,6 +206,13 @@ class Settings {
             // other model configure
             Column() {
                 Title(@r(app.string.model_generator_configure))
+                // chat timeout
+                IntSliderInput(label: @r(app.string.chat_timeout),
+                        value: this.chat_timeout,
+                        min: 10,
+                        max: 1200,
+                        step: 10,
+                        showSteps: true)
                 // max_tokens
                 IntSliderInput(label: @r(app.string.max_tokens),
                         value: this.max_tokens,

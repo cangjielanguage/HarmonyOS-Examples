@@ -45,6 +45,10 @@
       "value": "系统提示词"
     },
     {
+      "name": "chat_timeout",
+      "value": "对话超时时间（秒）"
+    },
+    {
       "name": "setting",
       "value": "设置"
     },

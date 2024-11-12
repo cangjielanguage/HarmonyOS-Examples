@@ -420,6 +420,8 @@ public func get_domain(
     temp_url = temp_url["https://".size..];
   } else if (temp_url.startsWith("http://")) {
     temp_url = temp_url["http://".size..];
+  } else {
+    throw Exception("url error! url must start with 'http' or 'https'");
   }
   let domain: String = temp_url.split("?")[0].split("/")[0];
   return domain;
@@ -432,7 +434,8 @@ public func build_http_client(
   max_tokens: Int64,
   temperature: Float64,
   top_p: Float64,
-  stream!: Bool
+  stream!: Bool,
+  timeout!: Int64 = 5  // seconds
 ){
   // prepare input data
   var array_stream = ByteArrayStream();
@@ -460,7 +463,7 @@ public func build_http_client(
     .url(env_info.base_url)
     .method("POST")
     .body(post_data)
-    .readTimeout(Duration.second * 120)
+    .readTimeout(Duration.second * timeout)
     .addHeaders(headers)
     .build();
   let client = if (env_info.base_url.startsWith("https")) {
@@ -482,7 +485,8 @@ public func chat(
   history: ArrayList<(String, String)>,
   max_tokens: Int64,
   temperature: Float64,
-  top_p: Float64
+  top_p: Float64,
+  timeout!: Int64 = 120
 ): Option<String> {
   let (request, client) = build_http_client(
     prompt,
@@ -491,7 +495,8 @@ public func chat(
     max_tokens,
     temperature,
     top_p,
-    stream: false
+    stream: false,
+    timeout: timeout
   );
   var result_message: Option<String> = None;
   var res_text = "";
@@ -501,7 +506,7 @@ public func chat(
       request
     );
     // read result (support max revice 100k data)
-    let buffer = Array<Byte>(102400, item: 0);
+    let buffer = Array<Byte>(102400, {_ => 0});
     let length = response.body.read(buffer);
     res_text = String.fromUtf8(buffer[..length]);
     // println("res_text: ${res_text}");
