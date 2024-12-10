@@ -66,7 +66,7 @@ import ohos.preferences.*
 
 @Entry
 @Component
-class MyView {
+class ChatView {
     // user input
     @State
     var prompt: String = "";
@@ -237,7 +237,7 @@ class MyView {
             this.temp_user_content = this.prompt;
             this.prompt = "";
           }
-			    let (request, client) = build_http_client(
+            let (request, client) = build_http_client(
             temp_prompt,
             this.env_info,
             this.history,

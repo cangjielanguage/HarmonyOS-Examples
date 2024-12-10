@@ -29,6 +29,14 @@
       "value": "聊天"
     },
     {
+      "name": "new_chat",
+      "value": "新的聊天"
+    },
+    {
+      "name": "message_count",
+      "value": "条对话"
+    },
+    {
       "name": "model",
       "value": "模型"
     },

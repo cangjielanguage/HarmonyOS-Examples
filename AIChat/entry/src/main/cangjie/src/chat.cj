@@ -412,6 +412,26 @@ public struct ChatResponse <: JsonDeserializable<ChatResponse> {
   }
 }
 
+public struct Dialog {
+    // 会话id
+    public let id: Int64;
+    // 会话主题
+    public let topic: String;
+    // 会话时间
+    public let datetime: String;
+    // 数据条数
+    public let message_count: Int64;
+    // 是否激活
+    public let is_activate: Bool
+    public init(id: Int64, topic: String, datetime: String, message_count: Int64, is_activate: Bool) {
+        this.id = id;
+        this.topic = topic;
+        this.datetime = datetime;
+        this.message_count = message_count;
+        this.is_activate = is_activate;
+    }
+}
+
 public func get_domain(
   url: String
 ): String {

@@ -29,6 +29,14 @@
       "value": "Chat"
     },
     {
+      "name": "new_chat",
+      "value": "New chat"
+    },
+    {
+      "name": "message_count",
+      "value": " messages"
+    },
+    {
       "name": "model",
       "value": "Model"
     },
