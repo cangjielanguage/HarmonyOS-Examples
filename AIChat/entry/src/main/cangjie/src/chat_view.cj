@@ -80,7 +80,7 @@ class ChatView {
     var system_prompt: String = "";
     @State
     var temp_user_content: String = "";
-		@State
+    @State
     var temp_assistant_content: String = "";
     @State
     var blank_height: Length = 0.percent;
@@ -337,9 +337,9 @@ class ChatView {
         // title
         Column() {
           Row {
-             // setting button
+             // back button
              Button {
-               Image(@r(app.media.ic_public_settings))
+               Image(@r(app.media.ic_public_back))
                  .width(32)
                  .height(32)
                  .margin(left: 4, right: 4)
@@ -350,7 +350,7 @@ class ChatView {
                .backgroundColor(Color(242, 241, 247))
                .padding(right: 10)
                .margin(right: 10)
-               .onClick({=> Router.push(url: "Settings")})
+               .onClick({=> Router.back(url: "MainView")})
              // text
              Text("AI Chat").fontSize(24).width(76.percent).textAlign(TextAlign.Center).align(Alignment.Center)
              // clear button
