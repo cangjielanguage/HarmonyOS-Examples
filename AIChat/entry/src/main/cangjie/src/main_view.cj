@@ -123,9 +123,6 @@ class MainView {
                             Hilog.info(0, "=== Delete Button===", "selected_index = ${this.selected_index}")
                             launch {
                                 let old_index = this.selected_index
-                                // Todo: 删除选中,删除后，貌似UI会将最后面的清掉
-                                // 临时解决办法：将数值依次从下一个传递到当前数值，然后删除掉最后一个，就可以实现这个功能
-                                // 需要判断当前选中是不是最后一个数据，如果是最后一个数据
                                 if (this.dialogs.size > 0) {
                                     if (this.dialogs.size > 1)  {
                                         // 判断选中是不是最后一个数据
@@ -135,6 +132,8 @@ class MainView {
                                             this.selected_index -= 1
                                             this.dialogs[this.selected_index].is_selected = true
                                         } else {
+                                            // Todo: 删除选中,删除后，貌似UI会将最后面的清掉
+                                            // 临时解决办法：将数值依次从下一个传递到当前数值，然后删除掉最后一个，就可以实现这个功能
                                             // 将将要被删除的数据行的后续行均往前移一格
                                             for (i in this.selected_index..(this.dialogs.size - 1)) {
                                                 this.dialogs[i].id = this.dialogs[i + 1].id
@@ -144,6 +143,8 @@ class MainView {
                                             }
                                             // 删除最后一条多余数据
                                             this.dialogs.remove(this.dialogs.size - 1)
+                                            // 下面这个方法不行，对于复合数据类型，数据和UI会错位
+                                            // this.dialogs.remove(this.selected_index);
                                         }
                                     } else {
                                         // 只有一条数据，直接删就行
