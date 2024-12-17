@@ -18,21 +18,96 @@ import std.collection.HashMap
 import encoding.json.JsonValue
 import encoding.json.JsonInt
 import encoding.json.JsonString
+import ohos.relational_store.*
+import std.collection.Map
 
 @Entry
 @Component
 class MainView {
     @State
     var dialogs: ObservedArrayList<Dialog> = ObservedArrayList<Dialog>([
-        Dialog(id: 3, topic: "test3", datetime: "2024-12-15 22:00:00", message_count: 2, is_selected: true),
-        Dialog(id: 2, topic: "test2", datetime: "2024-12-13 22:00:00", message_count: 2, is_selected: false),
-        Dialog(id: 1, topic: "test1", datetime: "2024-12-12 22:00:00", message_count: 2, is_selected: false)
+       // Dialog(id: 3, topic: "test3", datetime: "2024-12-15 22:00:00", message_count: 2, is_selected: true),
+       // Dialog(id: 2, topic: "test2", datetime: "2024-12-13 22:00:00", message_count: 2, is_selected: false),
+       // Dialog(id: 1, topic: "test1", datetime: "2024-12-12 22:00:00", message_count: 2, is_selected: false)
     ])
     @State
     var selected_index: Int64 = 0
     func get_now_time(): String {
         return DateTime.now().toString(DateTimeFormat.of("yyyy-MM-dd HH:mm:ss"))
     }
+    var rdb_store_option: Option<RdbStore> = None
+
+    protected func onPageShow() {
+        // 如果没有dialogs，尝试初始化数据
+        if (this.dialogs.size == 0) {
+            try {
+                // 连接关系数据库
+                this.rdb_store_option = Some(getRdbStore(getContext(), StoreConfig("ai_chat.db", SecurityLevel.S1)));
+                let rdb_store = this.rdb_store_option.getOrThrow();
+                // 临时加入，删表
+                // rdb_store.executeSql("DROP TABLE Dialog");
+                // rdb_store.commit();
+                // 创建Dialog表
+                let dialog_create_sql: String = '''
+                    CREATE TABLE IF NOT EXISTS Dialog (
+                        id INTEGER PRIMARY KEY,
+                        topic TEXT NOT NULL,
+                        datetime TEXT NOT NULL,
+                        message_count INTEGER NOT NULL,
+                        is_selected INTEGER NOT NULL
+                    );
+                '''
+                // 创建Chat的表(fk_dialog_id是一个外键，连接Dialog表的主键）
+                let chat_create_sql: String = '''
+                    CREATE TABLE IF NOT EXISTS Chat (
+                        id INTEGER PRIMARY KEY,
+                        fk_dialog_id INTEGER NOT NULL,
+                        role TEXT NOT NULL,
+                        message TEXT NOT NULL,
+                        datetime TEXT NOT NULL
+                    );
+                '''
+                launch {
+                    rdb_store.executeSql(dialog_create_sql)
+                    rdb_store.executeSql(chat_create_sql)
+                    rdb_store.commit()
+                }
+                Hilog.info(0, "===DB init==", "db init success.")
+                // 查询Dialog数据
+                let dialog_select_sql: String = '''
+                    SELECT id, topic, datetime, message_count, is_selected FROM Dialog ORDER BY id DESC;
+                '''
+                let bind_data: Array<ValueType> = Array<ValueType>([])
+                // 执行数据查询
+                launch {
+                    let result_set = rdb_store.querySql(dialog_select_sql, bindArgs: bind_data);
+                    // 将查询结果给this.dialogs,方便数据展示
+                    while (result_set.goToNextRow()) {
+                        let temp_id = result_set.getLong(result_set.getColumnIndex("id"));
+                        let temp_topic = result_set.getString(result_set.getColumnIndex("topic"));
+                        let temp_datetime = result_set.getString(result_set.getColumnIndex("datetime"));
+                        let temp_message_count = result_set.getLong(result_set.getColumnIndex("message_count"));
+                        let temp_is_selected = result_set.getLong(result_set.getColumnIndex("is_selected"));
+                        launch {
+                            this.dialogs.append(
+                                Dialog(
+                                    id: temp_id,
+                                    topic: temp_topic,
+                                    datetime: temp_datetime,
+                                    message_count: temp_message_count,
+                                    is_selected: temp_is_selected > 0
+                                )
+                            )
+                        }
+                    }
+                }
+                Hilog.info(0, "===DB init==", "dialogs init success.")
+            } catch (e: Exception) {
+               Hilog.error(0, "===DB init==", "db init failed, error: ${e.toString()}")
+            }
+        }
+    }
+
     func build() {
         Column {
             // text
@@ -167,38 +242,80 @@ class MainView {
                     .onClick({
                         =>
                             // 最上面的数据对应最大的id
-                            let max_id: Int64 = this.dialogs[0].id
                             let dialogs_size = this.dialogs.size
                             launch {
-                                // 取消旧数据选中
-                                this.dialogs[this.selected_index].is_selected = false
-                                // 添加新数据并选中
-                                // 新加的数据，默认放到最前面
-                                // 需要将所有数据往后面移动一位，否则数据不会刷新
-                                // 第一步：先添加一个新的空数据
-                                this.dialogs.append(
-                                    Dialog(
-                                        id: -1,
-                                        topic: "",
-                                        datetime: this.get_now_time(),
-                                        message_count: 0,
-                                        is_selected: false,
+                                if (dialogs_size > 0) {
+                                    let max_id: Int64 = this.dialogs[0].id
+                                    // 取消旧数据选中
+                                    this.dialogs[this.selected_index].is_selected = false
+                                    let old_id: Int64 = this.dialogs[this.selected_index].id
+                                    // 同时需要更新数据库中的这个id对应行，是否选中的数值值
+                                    let update_dialog_sql: String = '''
+                                    UPDATE Dialog SET is_selected = 0 WHERE id = ${old_id}
+                                    '''
+                                    try {
+                                        this.rdb_store_option.getOrThrow().executeSql(update_dialog_sql)
+                                        this.rdb_store_option.getOrThrow().commit()
+                                        Hilog.info(0, "==UPDATE DB==", "update dialog success!, changed id: ${old_id}")
+                                    } catch (e: Exception) {
+                                        Hilog.error(0, "==UPDATE DB==", "update dialog failed, error: ${e.toString()}")
+                                    }
+                                    // 添加新数据并选中
+                                    // 新加的数据，默认放到最前面
+                                    // 需要将所有数据往后面移动一位，否则数据不会刷新
+                                    // 第一步：先添加一个新的空数据
+                                    this.dialogs.append(
+                                        Dialog(
+                                            id: -1,
+                                            topic: "",
+                                            datetime: this.get_now_time(),
+                                            message_count: 0,
+                                            is_selected: false,
+                                        )
                                     )
-                                )
-                                // 第二步：将数据往后面移动
-                                for (i in dialogs_size..0:-1) {
-                                    this.dialogs[i].id = this.dialogs[i - 1].id
-                                    this.dialogs[i].topic = this.dialogs[i - 1].topic
-                                    this.dialogs[i].datetime = this.dialogs[i - 1].datetime
-                                    this.dialogs[i].message_count = this.dialogs[i - 1].message_count
+                                    // 第二步：将数据往后面移动
+                                    for (i in dialogs_size..0:-1) {
+                                        this.dialogs[i].id = this.dialogs[i - 1].id
+                                        this.dialogs[i].topic = this.dialogs[i - 1].topic
+                                        this.dialogs[i].datetime = this.dialogs[i - 1].datetime
+                                        this.dialogs[i].message_count = this.dialogs[i - 1].message_count
+                                    }
+                                    // 第三步：将最上面一个数值设置为新的
+                                    this.dialogs[0].id = max_id + 1
+                                    this.dialogs[0].topic = "New Chat"
+                                    this.dialogs[0].datetime = this.get_now_time()
+                                    this.dialogs[0].message_count = 0
+                                    this.dialogs[0].is_selected = true;
+                                    this.selected_index = 0
+                                } else {
+                                    // 如果是空数据，直接添加就行了, 初始id设置为1
+                                    this.dialogs.append(
+                                        Dialog(
+                                            id: 1,
+                                            topic: "New Chat",
+                                            datetime: this.get_now_time(),
+                                            message_count: 0,
+                                            is_selected: true,
+                                        )
+                                    )
+                                    this.selected_index = 0
                                 }
-                                // 第三步，将最上面一个数值设置为新的
-                                this.dialogs[0].id = max_id + 1
-                                this.dialogs[0].topic = "New Chat"
-                                this.dialogs[0].datetime = this.get_now_time()
-                                this.dialogs[0].message_count = 0
-                                this.dialogs[0].is_selected = true;
-                                this.selected_index = 0
+
+                                // 第四步：将新数据入sqlite数据库
+                                let new_data = HashMap<String, ValueType>([
+                                    ("id", ValueType.integer(this.dialogs[0].id)),
+                                    ("topic", ValueType.string(this.dialogs[0].topic)),
+                                    ("datetime", ValueType.string(this.dialogs[0].datetime)),
+                                    ("message_count", ValueType.integer(this.dialogs[0].message_count)),
+                                    ("is_selected", ValueType.integer(if (this.dialogs[0].is_selected) {1} else {0}))
+                                ])
+                                try {
+                                    let result: Int64 = this.rdb_store_option.getOrThrow().insert("Dialog", new_data)
+                                    this.rdb_store_option.getOrThrow().commit();
+                                    Hilog.info(0, "==DB insert==", "insert new dialog ok, dialog id: ${result}");
+                                } catch (e: Exception) {
+                                    Hilog.error(0, "==DB insert==", "insert new dialog failed, error: ${e.toString()}")
+                                }
                                 // 准备页面跳转
                                 let params = JsonObject(HashMap<String, JsonValue>([
                                     ("dialog_id", JsonInt(this.dialogs[0].id)),
