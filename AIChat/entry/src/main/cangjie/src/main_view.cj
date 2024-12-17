@@ -80,14 +80,18 @@ class MainView {
                 let bind_data: Array<ValueType> = Array<ValueType>([])
                 // 执行数据查询
                 launch {
-                    let result_set = rdb_store.querySql(dialog_select_sql, bindArgs: bind_data);
+                    let result_set = rdb_store.querySql(dialog_select_sql, bindArgs: bind_data)
                     // 将查询结果给this.dialogs,方便数据展示
+                    var i: Int64 = 0;
                     while (result_set.goToNextRow()) {
-                        let temp_id = result_set.getLong(result_set.getColumnIndex("id"));
-                        let temp_topic = result_set.getString(result_set.getColumnIndex("topic"));
-                        let temp_datetime = result_set.getString(result_set.getColumnIndex("datetime"));
-                        let temp_message_count = result_set.getLong(result_set.getColumnIndex("message_count"));
-                        let temp_is_selected = result_set.getLong(result_set.getColumnIndex("is_selected"));
+                        let temp_id = result_set.getLong(result_set.getColumnIndex("id"))
+                        let temp_topic = result_set.getString(result_set.getColumnIndex("topic"))
+                        let temp_datetime = result_set.getString(result_set.getColumnIndex("datetime"))
+                        let temp_message_count = result_set.getLong(result_set.getColumnIndex("message_count"))
+                        let temp_is_selected = result_set.getLong(result_set.getColumnIndex("is_selected"))
+                        if (temp_is_selected > 0) {
+                            this.selected_index = i
+                        }
                         launch {
                             this.dialogs.append(
                                 Dialog(
@@ -99,12 +103,25 @@ class MainView {
                                 )
                             )
                         }
+                        i += 1
                     }
                 }
                 Hilog.info(0, "===DB init==", "dialogs init success.")
             } catch (e: Exception) {
                Hilog.error(0, "===DB init==", "db init failed, error: ${e.toString()}")
             }
+        }
+    }
+
+    func update_db_dialog_seleted(target_id!: Int64, target_value!: Int64) {
+        // 更新数据库对应id的选中状态
+        let update_dialog_sql: String = "UPDATE Dialog SET is_selected = ${target_value} WHERE id = ${target_id}"
+        try {
+            this.rdb_store_option.getOrThrow().executeSql(update_dialog_sql)
+            this.rdb_store_option.getOrThrow().commit()
+            Hilog.info(0, "==UPDATE DB==", "update dialog success!, changed id: ${target_id}, change selected value: ${target_value}")
+        } catch (e: Exception) {
+            Hilog.error(0, "==UPDATE DB==", "update dialog failed, error: ${e.toString()}")
         }
     }
 
@@ -149,9 +166,13 @@ class MainView {
                                         launch {
                                             // 取消旧数据选中
                                             this.dialogs[this.selected_index].is_selected = false
+                                            let old_id: Int64 = this.dialogs[this.selected_index].id;
+                                            this.update_db_dialog_seleted(target_id: old_id, target_value: 0);
                                             // 选中新表格
                                             this.selected_index = index
                                             this.dialogs[index].is_selected = true
+                                            let new_id: Int64 = this.dialogs[index].id;
+                                            this.update_db_dialog_seleted(target_id: new_id, target_value: 1);
                                             // 准备页面跳转
                                             let params = JsonObject(HashMap<String, JsonValue>([
                                                 ("dialog_id", JsonInt(this.dialogs[index].id)),
@@ -199,6 +220,16 @@ class MainView {
                             launch {
                                 let old_index = this.selected_index
                                 if (this.dialogs.size > 0) {
+                                    // 操作数据库，删除该数据
+                                    let old_id = this.dialogs[this.selected_index].id;
+                                    let dialog_delete_sql: String = "DELETE FROM Dialog WHERE id = ${old_id}"
+                                    try {
+                                        this.rdb_store_option.getOrThrow().executeSql(dialog_delete_sql);
+                                        this.rdb_store_option.getOrThrow().commit();
+                                        Hilog.info(0, "==DB delete data==", "delete data success, changed id = ${old_id}")
+                                    } catch (e: Exception){
+                                        Hilog.error(0, "==DB delete data==", "delete data failed, error = ${e.toString()}")
+                                    }
                                     if (this.dialogs.size > 1)  {
                                         // 判断选中是不是最后一个数据
                                         if (this.dialogs.size - 1 == this.selected_index) {
@@ -221,6 +252,10 @@ class MainView {
                                             // 下面这个方法不行，对于复合数据类型，数据和UI会错位
                                             // this.dialogs.remove(this.selected_index);
                                         }
+                                        // 将目标数据对应的数据库中的行，更新其is_selecetd数值为选中
+                                        let new_id: Int64 = this.dialogs[this.selected_index].id
+                                        // 同时需要更新数据库中的这个id对应行，是否选中的数值值
+                                        this.update_db_dialog_seleted(target_id: new_id, target_value: 1);
                                     } else {
                                         // 只有一条数据，直接删就行
                                         let temp: Dialog = this.dialogs.remove(old_index)
@@ -250,16 +285,7 @@ class MainView {
                                     this.dialogs[this.selected_index].is_selected = false
                                     let old_id: Int64 = this.dialogs[this.selected_index].id
                                     // 同时需要更新数据库中的这个id对应行，是否选中的数值值
-                                    let update_dialog_sql: String = '''
-                                    UPDATE Dialog SET is_selected = 0 WHERE id = ${old_id}
-                                    '''
-                                    try {
-                                        this.rdb_store_option.getOrThrow().executeSql(update_dialog_sql)
-                                        this.rdb_store_option.getOrThrow().commit()
-                                        Hilog.info(0, "==UPDATE DB==", "update dialog success!, changed id: ${old_id}")
-                                    } catch (e: Exception) {
-                                        Hilog.error(0, "==UPDATE DB==", "update dialog failed, error: ${e.toString()}")
-                                    }
+                                    this.update_db_dialog_seleted(target_id: old_id, target_value: 0);
                                     // 添加新数据并选中
                                     // 新加的数据，默认放到最前面
                                     // 需要将所有数据往后面移动一位，否则数据不会刷新
