@@ -63,407 +63,439 @@ import std.io.ByteArrayStream
 import std.time.Duration
 import std.sync.sleep
 import ohos.preferences.*
+import encoding.json.JsonObject
+import encoding.json.JsonValue
+import encoding.json.JsonInt
 
 @Entry
 @Component
 class ChatView {
     // user input
     @State
-    var prompt: String = "";
-    var env_info: EnvInfo = EnvInfo();
-    var max_tokens: Int64 = 2048;
-    var temperature: Float64 = 0.7;
-    var chat_timeout: Int64 = 120;
+    var prompt: String = ""
+    var env_info: EnvInfo = EnvInfo()
+    var max_tokens: Int64 = 2048
+    var temperature: Float64 = 0.7
+    var chat_timeout: Int64 = 120
     var top_p: Float64 = 1.0
-    var stream: Bool = false;
+    var stream: Bool = false
     // temp var
-    var system_prompt: String = "";
+    var system_prompt: String = ""
     @State
-    var temp_user_content: String = "";
+    var temp_user_content: String = ""
     @State
-    var temp_assistant_content: String = "";
+    var temp_assistant_content: String = ""
     @State
-    var blank_height: Length = 0.percent;
+    var blank_height: Length = 0.percent
+    @State
+    var dilog_id = 0
+    @State
+    var dilog_topic = ""
+
 
     protected func onPageShow() {
-      // model generator config
-      var model: String = "";
-      var api_key: String = "";
-      var base_url: String = "";
-      var system_prompt: String = "";
-
-      var my_preference = Preferences.getPreferences(getContext(), "save")
-      // model
-      if (my_preference.has("model")) {
-				match(my_preference.get("model", ValueType.string(""))) {
-          case ValueType.string(temp_str) => model = temp_str;
-          case _ => ()
-				}
-      }
-      // api_key
-      if (my_preference.has("api_key")) {
-				match(my_preference.get("api_key", ValueType.string(""))) {
-          case ValueType.string(temp_str) => api_key = temp_str;
-          case _ => ()
-				}
-      }
-      // base_url
-      if (my_preference.has("base_url")) {
-				match(my_preference.get("base_url", ValueType.string(""))) {
-          case ValueType.string(temp_str) => base_url = temp_str;
-          case _ => ()
-				}
-      }
-      // system_prompt
-      if (my_preference.has("system_prompt")) {
-				match(my_preference.get("system_prompt", ValueType.string(""))) {
-          case ValueType.string(temp_str) => this.system_prompt = temp_str;
-          case _ => ()
-				}
-      }
-      // chat timeout
-      if (my_preference.has("chat_timeout")) {
-				match(my_preference.get("chat_timeout", ValueType.integer(120))) {
-          case ValueType.integer(temp_int) => this.chat_timeout = temp_int;
-          case _ => ()
-				}
-      }
-      this.env_info = EnvInfo(model, api_key, base_url, system_prompt);
-      // max_tokens
-      if (my_preference.has("max_tokens")) {
-				match(my_preference.get("max_tokens", ValueType.integer(0))) {
-          case ValueType.integer(temp_int) => this.max_tokens = temp_int;
-          case _ => ()
-				}
-      }
-      // temperature
-      if (my_preference.has("temperature")) {
-				match(my_preference.get("temperature", ValueType.double(0.0))) {
-          case ValueType.double(temp_float) => this.temperature = temp_float;
-          case _ => ()
-				}
-      }
-      // top_p
-      if (my_preference.has("top_p")) {
-				match(my_preference.get("top_p", ValueType.double(0.0))) {
-          case ValueType.double(temp_float) => this.top_p = temp_float;
-          case _ => ()
-				}
-      }
-      // stream
-      if (my_preference.has("stream")) {
-				match(my_preference.get("stream", ValueType.bool(false))) {
-          case ValueType.bool(temp_bool) => this.stream = temp_bool;
-          case _ => ()
-				}
-      }
+        // model generator config
+        var model: String = ""
+        var api_key: String = ""
+        var base_url: String = ""
+        var system_prompt: String = ""
+        let params: JsonObject = Router.getParamsObject()
+        let dialog_id_option: Option<JsonValue> = params.get("dialog_id")
+        let dialog_topic_option = params.get("dialog_topic")
+        match (dialog_id_option) {
+            case Some(temp_value) =>
+                try {
+                    let temp_int = temp_value.asInt()
+                    this.dilog_id = temp_int.getValue()
+                } catch (_) {
+                    Hilog.error(0, "==JSON ERROR==", "can't tranfer json value to int")
+                }
+            case _ => ()
+        }
+        match (dialog_topic_option) {
+           case Some(temp_value) =>
+                try {
+                    let temp_str = temp_value.asString()
+                    this.dilog_topic = temp_str.getValue()
+                } catch (_) {
+                    Hilog.error(0, "==JSON ERROR==", "can't tranfer json value to string")
+                }
+            case _ => ()
+        }
+        Hilog.info(0, "==DIALOG INFO==", "dialog_id: ${this.dilog_id}, dialog_topic: ${this.dilog_topic}")
+        var my_preference = Preferences.getPreferences(getContext(), "save")
+        // model
+        if (my_preference.has("model")) {
+            match(my_preference.get("model", ValueType.string(""))) {
+                case ValueType.string(temp_str) => model = temp_str
+                case _ => ()
+            }
+        }
+        // api_key
+        if (my_preference.has("api_key")) {
+            match(my_preference.get("api_key", ValueType.string(""))) {
+            case ValueType.string(temp_str) => api_key = temp_str
+            case _ => ()
+            }
+        }
+        // base_url
+        if (my_preference.has("base_url")) {
+            match(my_preference.get("base_url", ValueType.string(""))) {
+                case ValueType.string(temp_str) => base_url = temp_str
+                case _ => ()
+            }
+        }
+        // system_prompt
+        if (my_preference.has("system_prompt")) {
+            match(my_preference.get("system_prompt", ValueType.string(""))) {
+                case ValueType.string(temp_str) => this.system_prompt = temp_str
+                case _ => ()
+            }
+        }
+        // chat timeout
+        if (my_preference.has("chat_timeout")) {
+            match(my_preference.get("chat_timeout", ValueType.integer(120))) {
+                case ValueType.integer(temp_int) => this.chat_timeout = temp_int
+                case _ => ()
+	  		}
+        }
+        this.env_info = EnvInfo(model, api_key, base_url, system_prompt)
+        // max_tokens
+        if (my_preference.has("max_tokens")) {
+            match(my_preference.get("max_tokens", ValueType.integer(0))) {
+                case ValueType.integer(temp_int) => this.max_tokens = temp_int
+                case _ => ()
+            }
+        }
+        // temperature
+        if (my_preference.has("temperature")) {
+            match(my_preference.get("temperature", ValueType.double(0.0))) {
+                case ValueType.double(temp_float) => this.temperature = temp_float
+                case _ => ()
+            }
+        }
+        // top_p
+        if (my_preference.has("top_p")) {
+            match(my_preference.get("top_p", ValueType.double(0.0))) {
+                case ValueType.double(temp_float) => this.top_p = temp_float
+                case _ => ()
+            }
+        }
+        // stream
+        if (my_preference.has("stream")) {
+            match(my_preference.get("stream", ValueType.bool(false))) {
+                case ValueType.bool(temp_bool) => this.stream = temp_bool
+                case _ => ()
+            }
+        }
     }
 
     // total message
     @State
     var messages: ObservedArrayList<Message> = ObservedArrayList<Message>([
         Message(RoleType.System, this.system_prompt)
-    ]);
+    ])
     // hisotry
-    var history: ArrayList<(String, String)> = ArrayList<(String, String)>([]);
+    var history: ArrayList<(String, String)> = ArrayList<(String, String)>([])
 
-    let user_avatar: CJResource = @r(app.media.user_avatar);
-    let bot_avatar: CJResource = @r(app.media.bot_avatar);
+    let user_avatar: CJResource = @r(app.media.user_avatar)
+    let bot_avatar: CJResource = @r(app.media.bot_avatar)
 
-	  @Builder
+    @Builder
     func generate_chatLine(msg: Message, index: Int64) {
-      if (index == 0) {
-         // todo system prompt process
-      } else if (index % 2 == 1) {
-        ChatLine(src: user_avatar, content: msg.content, is_self: true)
-      } else {
-        ChatLine(src: bot_avatar, content: msg.content, is_self: false)
-      }
+        if (index == 0) {
+           // todo system prompt process
+        } else if (index % 2 == 1) {
+          ChatLine(src: user_avatar, content: msg.content, is_self: true)
+        } else {
+          ChatLine(src: bot_avatar, content: msg.content, is_self: false)
+        }
     }
 
     public func chat_callback() {
-      spawn {
-        if (this.prompt.size > 0)  {
-          try {
-            // add user message
-            let temp_prompt: String = this.prompt;
-            launch {
-              this.temp_user_content = this.prompt;
-              this.prompt = "";
-            }
-            // Hilog.error(0, "response", "prompt: ${temp_prompt}");
-            // Hilog.error(0, "response", "url: ${env_info.base_url}");
-            let response: Option<String> = chat(
-                temp_prompt,
-                this.env_info,
-                this.history,
-                this.max_tokens,
-                this.temperature,
-                this.top_p,
-                timeout: this.chat_timeout
-            );
-            // Hilog.error(0, "response", "response: ${response}");
-            match (response) {
-              case Some(res: String) =>
-                // Hilog.error(0, "res", "res: ${res}");
-                // update message and history
-                launch {
-                  this.messages.append(Message(RoleType.User, "${this.temp_user_content}"));
-                  this.messages.append(Message(RoleType.Assistant, res));
-                  this.history.append(("${this.temp_user_content}", res));
-                  this.temp_user_content = "";
+        spawn {
+            if (this.prompt.size > 0)  {
+                try {
+                    // add user message
+                    let temp_prompt: String = this.prompt
+                    launch {
+                        this.temp_user_content = this.prompt
+                        this.prompt = ""
+                    }
+                    // Hilog.error(0, "response", "prompt: ${temp_prompt}")
+                    // Hilog.error(0, "response", "url: ${env_info.base_url}")
+                    let response: Option<String> = chat(
+                        temp_prompt,
+                        this.env_info,
+                        this.history,
+                        this.max_tokens,
+                        this.temperature,
+                        this.top_p,
+                        timeout: this.chat_timeout
+                    )
+                    // Hilog.error(0, "response", "response: ${response}")
+                    match (response) {
+                        case Some(res: String) =>
+                            // Hilog.error(0, "res", "res: ${res}")
+                            // update message and history
+                            launch {
+                                this.messages.append(Message(RoleType.User, "${this.temp_user_content}"))
+                                this.messages.append(Message(RoleType.Assistant, res))
+                                this.history.append(("${this.temp_user_content}", res))
+                                this.temp_user_content = ""
+                            }
+                        case None =>
+                            Hilog.error(0, "AIChat", "can't get Response")
+                            PromptAction.showToast(message: "Error! call api failed, can't get Response \n 错误！调用接口失败，未收到任何返回。")
+                    }
+                } catch (e: Exception) {
+                      Hilog.error(0, "AIChat", "Network error")
+                      PromptAction.showToast(message: "Error! Network error \n 错误！网络异常。")
                 }
-              case None =>
-                  Hilog.error(0, "AIChat", "can't get Response");
-                  PromptAction.showToast(message: "Error! call api failed, can't get Response \n 错误！调用接口失败，未收到任何返回。");
+                launch {
+                  this.temp_user_content = ""
+                }
             }
-          } catch (e: Exception) {
-              Hilog.error(0, "AIChat", "Network error");
-              PromptAction.showToast(message: "Error! Network error \n 错误！网络异常。");
-          }
-          launch {
-            this.temp_user_content = "";
-          }
         }
-      }
     }
 
     public func stream_chat_callback() {
-      spawn {
-        if (this.prompt.size > 0)  {
-          // add user message
-          let temp_prompt = this.prompt;
-          launch {
-            this.temp_user_content = this.prompt;
-            this.prompt = "";
-          }
-            let (request, client) = build_http_client(
-            temp_prompt,
-            this.env_info,
-            this.history,
-            this.max_tokens,
-            this.temperature,
-            this.top_p,
-            stream: true,
-            timeout: this.chat_timeout
-          )
-          var temp_text2 = "";
-          try {
-            // call api
-            let response = client.send(
-              request
-            );
-            // read result
-            let buffer = Array<Byte>(10240, item: 0);
-            var finish_reason: Option<String> = None;
-            var length = 0;
-            var total_length = 0;
-            while(finish_reason.isNone() && temp_text2 != "[DONE]") {
-              length = response.body.read(buffer);
-              total_length += length;
-              let raw_text = String.fromUtf8(buffer[..length]);
-              // Hilog.info(0, "raw_text", "=== length: ${length} / ${total_length}; raw text: ${raw_text} ===")
-              for (temp_text in raw_text.split("\n")) {
-                temp_text2 =  if (temp_text.startsWith("data: ")) {
-                  temp_text["data: ".size..];
-                } else {
-                  temp_text
-                };
-                // Hilog.info(0, "temp_text", "=== temp text: ${temp_text} ===")
-                if (temp_text2.size == 0) {
-                  continue;
+        spawn {
+            if (this.prompt.size > 0)  {
+                // add user message
+                let temp_prompt = this.prompt
+                launch {
+                    this.temp_user_content = this.prompt
+                    this.prompt = ""
                 }
-                if (temp_text2 == "[DONE]") {
-                  break;
-                }
-                // Hilog.error(0, "stream", "temp_text: ${temp_text2}");
-                var input_stream = ByteArrayStream();
-                input_stream.write(temp_text2.toArray());
-                // convert text to ChatResponse object
-                let json_reader = JsonReader(input_stream);
-                let res_object = ChatResponse.fromJson(json_reader);
-                let choices: ArrayList<Choice> = res_object.choices;
-                if (choices.size > 0) {
-                  finish_reason = choices[0].finish_reason;
-                  // Hilog.error(0, "stream", "finish reason: ${finish_reason}")
-                  if (finish_reason.isNone()) {
-                    let delta = choices[0].delta.getOrThrow();
-                    // message to add delta content
-                    launch{
-                      this.temp_assistant_content += delta.content;
+                let (request, client) = build_http_client(
+                    temp_prompt,
+                    this.env_info,
+                    this.history,
+                    this.max_tokens,
+                    this.temperature,
+                    this.top_p,
+                    stream: true,
+                    timeout: this.chat_timeout
+                )
+                var temp_text2 = ""
+                try {
+                    // call api
+                    let response = client.send(request)
+                    // read result
+                    let buffer = Array<Byte>(10240, item: 0)
+                    var finish_reason: Option<String> = None
+                    var length = 0
+                    var total_length = 0
+                    while(finish_reason.isNone() && temp_text2 != "[DONE]") {
+                        length = response.body.read(buffer)
+                        total_length += length
+                        let raw_text = String.fromUtf8(buffer[..length])
+                        // Hilog.info(0, "raw_text", "=== length: ${length} / ${total_length} raw text: ${raw_text} ===")
+                        for (temp_text in raw_text.split("\n")) {
+                            temp_text2 =  if (temp_text.startsWith("data: ")) {
+                                temp_text["data: ".size..]
+                            } else {
+                                temp_text
+                            }
+                            // Hilog.info(0, "temp_text", "=== temp text: ${temp_text} ===")
+                            if (temp_text2.size == 0) {
+                                continue
+                            }
+                            if (temp_text2 == "[DONE]") {
+                                break
+                            }
+                            // Hilog.error(0, "stream", "temp_text: ${temp_text2}")
+                            var input_stream = ByteArrayStream()
+                            input_stream.write(temp_text2.toArray())
+                            // convert text to ChatResponse object
+                            let json_reader = JsonReader(input_stream)
+                            let res_object = ChatResponse.fromJson(json_reader)
+                            let choices: ArrayList<Choice> = res_object.choices
+                            if (choices.size > 0) {
+                                finish_reason = choices[0].finish_reason
+                                // Hilog.error(0, "stream", "finish reason: ${finish_reason}")
+                                if (finish_reason.isNone()) {
+                                    let delta = choices[0].delta.getOrThrow()
+                                    // message to add delta content
+                                    launch{
+                                        this.temp_assistant_content += delta.content
+                                    }
+                                }
+                            }
+                        }
                     }
-                  }
+                    // update messages and history
+                    launch {
+                        this.messages.append(Message(RoleType.User, "${this.temp_user_content}"))
+                        this.messages.append(Message(RoleType.Assistant, "${this.temp_assistant_content}"))
+                        this.history.append(("${this.temp_user_content}", "${this.temp_assistant_content}"))
+                        this.temp_user_content = ""
+                        this.temp_assistant_content = ""
+                    }
+                } catch (e: Exception) {
+                    Hilog.error(0, "error", "ERROR: ${e.message}, reviced text: ${temp_text2}")
+                    // 中途中断，不做警告
+                    if (this.temp_assistant_content.size == 0) {
+                        launch {
+                            PromptAction.showToast(message: "Error! ${e.message}")
+                        }
+                    }
+                    if (this.temp_assistant_content.size > 0) {
+                        // update messages and history
+                        launch {
+                            this.messages.append(Message(RoleType.User, "${this.temp_user_content}"))
+                            this.messages.append(Message(RoleType.Assistant, "${this.temp_assistant_content}"))
+                            this.history.append(("${this.temp_user_content}", "${this.temp_assistant_content}"))
+                            this.temp_user_content = ""
+                            this.temp_assistant_content = ""
+                        }
+                    }
                 }
-              }
+                client.close()
+                launch {
+                    this.temp_user_content = ""
+                    this.temp_assistant_content = ""
+                }
             }
-            // update messages and history
-            launch {
-              this.messages.append(Message(RoleType.User, "${this.temp_user_content}"));
-              this.messages.append(Message(RoleType.Assistant, "${this.temp_assistant_content}"));
-              this.history.append(("${this.temp_user_content}", "${this.temp_assistant_content}"));
-              this.temp_user_content = "";
-              this.temp_assistant_content = "";
-            }
-          } catch (e: Exception) {
-            Hilog.error(0, "error", "ERROR: ${e.message}, reviced text: ${temp_text2}")
-            // 中途中断，不做警告
-            if (this.temp_assistant_content.size == 0) {
-              launch {
-                PromptAction.showToast(message: "Error! ${e.message}");
-              }
-            }
-            if (this.temp_assistant_content.size > 0) {
-              // update messages and history
-              launch {
-                this.messages.append(Message(RoleType.User, "${this.temp_user_content}"));
-                this.messages.append(Message(RoleType.Assistant, "${this.temp_assistant_content}"));
-                this.history.append(("${this.temp_user_content}", "${this.temp_assistant_content}"));
-                this.temp_user_content = "";
-                this.temp_assistant_content = "";
-              }
-            }
-          }
-          client.close();
-          launch {
-            this.temp_user_content = "";
-            this.temp_assistant_content = "";
-          }
         }
-      }
     }
 
     func build() {
-      Column {
-        // title
-        Column() {
-          Row {
-             // back button
-             Button {
-               Image(@r(app.media.ic_public_back))
-                 .width(32)
-                 .height(32)
-                 .margin(left: 4, right: 4)
-                 .align(Alignment.Center)
-             }
-               .shape(ShapeType.CircleType)
-               .width(12.percent)
-               .backgroundColor(Color(242, 241, 247))
-               .padding(right: 10)
-               .margin(right: 10)
-               .onClick({=> Router.back(url: "MainView")})
-             // text
-             Text("AI Chat").fontSize(24).width(76.percent).textAlign(TextAlign.Center).align(Alignment.Center)
-             // clear button
-             Button {
-               Image(@r(app.media.ic_public_clean))
-                 .width(32)
-                 .height(32)
-                 .margin(left: 4, right: 4)
-                 .align(Alignment.Center)
-             }
-               .shape(ShapeType.CircleType)
-               .width(12.percent)
-               .backgroundColor(Color(242, 241, 247))
-               .padding(right: 10)
-               .margin(right: 10)
-               .onClick({=>
-                  spawn {
-                    this.history.clear();
-                    this.messages.clear();
-                    this.messages.append(Message(RoleType.System, this.system_prompt));
-                  }
-               })
-          }.width(100.percent).padding(10)
-        }.expandSafeArea(
-            types: [SafeAreaType.SYSTEM, SafeAreaType.KEYBOARD],
-            edges: [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]
-        )
-        // chat
-        Column(5) {
-          List() {
-            ForEach(
-              this.messages,
-              {
-                msg: Message, index: Int64 =>
-                  ListItem() {
-                    this.generate_chatLine(msg, index)
-                  }
-              }
-            )
-          }
-          .nestedScroll(NestedScrollOptions(NestedScrollMode.SELF_ONLY, NestedScrollMode.SELF_ONLY))
-          if(temp_user_content.size > 0) {
-               ChatLine(src: user_avatar, content: temp_user_content, is_self: true)
-            }
-            if (temp_assistant_content.size > 0) {
-               ChatLine(src: bot_avatar, content: temp_assistant_content, is_self: false)
-            }
-        }
-        .align(Alignment.TopStart)
-        .layoutWeight(1)
-        .backgroundColor(Color(238, 237, 242))
-        // input
-			  Column(10) {
-			  	Row() {
-			  		TextArea(text: this.prompt)
-			  		  .fontColor(0x000000)
-			  		  .backgroundColor(0xffffff)
-			  		  .layoutWeight(1)
-			  		  .borderRadius(6.fp)
-			  		  .margin(right: 10)
-                    .constraintSize(minHeight: 40.vp)
-              .onChange({change_str: String => this.prompt = change_str;})
-              .onClick({event: ClickEvent =>
-                 match (event.source) {
-                   case SourceType.TouchScreen => this.blank_height = 38.percent;
-                   case _ => ()
-                 }
-               })
-               .onEditChange({is_edit: Bool => if (!is_edit) {this.blank_height = 0.percent;}})
-
-			  		Button(@r(app.string.send))
-              .shape(ShapeType.Normal)
-			  		  .height(40)
-			  		  .width(60)
-			  		  .fontSize(12)
-			  		  .fontColor(0xffffff)
-			  		  .borderRadius(6.fp)
-			  		  .backgroundColor(Color(67, 151, 247))
-              .onClick({
-                  =>
-                if (env_info.model.size == 0) {
-                   PromptAction.showToast(message: "Attention! The model to be called is not configured \n 警告！未配置要调用的模型");
-                } else if (env_info.base_url.size == 0) {
-                   PromptAction.showToast(message: "Attention! The API KEY is not configured \n 警告！未配置模型调用链接");
-                } else if (env_info.api_key.size == 0) {
-                   PromptAction.showToast(message: "Attention! The base url is not configured \n 警告！未配置密钥");
-                } else if (this.system_prompt.size == 0) {
-                   PromptAction.showToast(message: "Attention! The system prompt is not configured \n 警告！未配置系统提示词");
-                } else {
-								  if (this.stream) {
-								  	this.stream_chat_callback()
-								  } else {
-                     this.chat_callback();
-								  }
-                }
-              }) // button
-			  	  }.padding(left: 2, right: 2) // row
-			   } // column(10)
-            .padding(left: 10, right: 10, top: 5)
-            .expandSafeArea(
-                types: [SafeAreaType.SYSTEM],
+        Column {
+            // title
+            Column() {
+                Row {
+                   // back button
+                    Button {
+                        Image(@r(app.media.ic_public_back))
+                        .width(32)
+                        .height(32)
+                        .margin(left: 4, right: 4)
+                        .align(Alignment.Center)
+                    }
+                    .shape(ShapeType.CircleType)
+                    .width(12.percent)
+                    .backgroundColor(Color(242, 241, 247))
+                    .padding(right: 10)
+                    .margin(right: 10)
+                    .onClick({=> Router.back(url: "MainView")})
+                    // text
+                    Text(this.dilog_topic)
+                    .fontSize(24)
+                    .width(76.percent)
+                    .textAlign(TextAlign.Center)
+                    .align(Alignment.Center)
+                    // clear button
+                    Button {
+                        Image(@r(app.media.ic_public_clean))
+                        .width(32)
+                        .height(32)
+                        .margin(left: 4, right: 4)
+                        .align(Alignment.Center)
+                    }
+                    .shape(ShapeType.CircleType)
+                    .width(12.percent)
+                    .backgroundColor(Color(242, 241, 247))
+                    .padding(right: 10)
+                    .margin(right: 10)
+                    .onClick({=>
+                         spawn {
+                             this.history.clear()
+                             this.messages.clear()
+                             this.messages.append(Message(RoleType.System, this.system_prompt))
+                         }
+                     })
+                }.width(100.percent).padding(10) // Row
+            }.expandSafeArea(
+                types: [SafeAreaType.SYSTEM, SafeAreaType.KEYBOARD],
                 edges: [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]
             )
-         Column {
+            // chat
+            Column(5) {
+                List() {
+                    ForEach(
+                        this.messages,
+                        {
+                            msg: Message, index: Int64 =>
+                            ListItem() {
+                                this.generate_chatLine(msg, index)
+                            }
+                        }
+                    )
+                }
+                .nestedScroll(NestedScrollOptions(NestedScrollMode.SELF_ONLY, NestedScrollMode.SELF_ONLY))
+                if(temp_user_content.size > 0) {
+                     ChatLine(src: user_avatar, content: temp_user_content, is_self: true)
+                }
+                if (temp_assistant_content.size > 0) {
+                    ChatLine(src: bot_avatar, content: temp_assistant_content, is_self: false)
+                }
+            }
+            .align(Alignment.TopStart)
+            .layoutWeight(1)
+            .backgroundColor(Color(238, 237, 242))
+            // input
+	  	  	Column(10) {
+	  	  		Row() {
+                    TextArea(text: this.prompt)
+                    .fontColor(0x000000)
+                    .backgroundColor(0xffffff)
+                    .layoutWeight(1)
+                    .borderRadius(6.fp)
+                    .margin(right: 10)
+                    .constraintSize(minHeight: 40.vp)
+                    .onChange({change_str: String => this.prompt = change_str})
+                    .onClick({event: ClickEvent =>
+                         match (event.source) {
+                             case SourceType.TouchScreen => this.blank_height = 38.percent
+                             case _ => ()
+                         }
+                     })
+                     .onEditChange({is_edit: Bool => if (!is_edit) {this.blank_height = 0.percent}})
+                    Button(@r(app.string.send))
+                    .shape(ShapeType.Normal)
+	  	  			.height(40)
+	  	  			.width(60)
+	  	  			.fontSize(12)
+	  	  			.fontColor(0xffffff)
+	  	  			.borderRadius(6.fp)
+	  	  			.backgroundColor(Color(67, 151, 247))
+                    .onClick({
+                        =>
+                        if (env_info.model.size == 0) {
+                           PromptAction.showToast(message: "Attention! The model to be called is not configured \n 警告！未配置要调用的模型")
+                        } else if (env_info.base_url.size == 0) {
+                           PromptAction.showToast(message: "Attention! The API KEY is not configured \n 警告！未配置模型调用链接")
+                        } else if (env_info.api_key.size == 0) {
+                           PromptAction.showToast(message: "Attention! The base url is not configured \n 警告！未配置密钥")
+                        } else if (this.system_prompt.size == 0) {
+                           PromptAction.showToast(message: "Attention! The system prompt is not configured \n 警告！未配置系统提示词")
+                        } else {
+                           if (this.stream) {
+                               this.stream_chat_callback()
+                           } else {
+                               this.chat_callback()
+                           }
+                       }
+                    }) // button
+                 }.padding(left: 2, right: 2) // row
+	  	  	 } // column(10)
+              .padding(left: 10, right: 10, top: 5)
+              .expandSafeArea(
+                  types: [SafeAreaType.SYSTEM],
+                  edges: [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]
+              )
+             Column {
 
-         }.height(this.blank_height)
-       } // Column
-        .width(100.percent)
-        .height(100.percent)
-        .backgroundColor(Color(242, 241, 247))
-        .expandSafeArea(
-            types: [SafeAreaType.SYSTEM, SafeAreaType.KEYBOARD],
-            edges: [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]
-        )
+             }.height(this.blank_height)
+         } // Column
+         .width(100.percent)
+         .height(100.percent)
+         .backgroundColor(Color(242, 241, 247))
+         .expandSafeArea(
+             types: [SafeAreaType.SYSTEM, SafeAreaType.KEYBOARD],
+             edges: [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]
+         )
     } // build
 }

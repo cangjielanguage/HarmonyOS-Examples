@@ -12,21 +12,21 @@ import std.format.*
 @Component
 public class IntSliderInput {
     // 标签名
-    @Prop var label: CJResource;
+    @Prop var label: CJResource
     // 当前的值
-    @Link var value: Int64;
+    @Link var value: Int64
     // 最小值
-    @Prop var min: Int64;
+    @Prop var min: Int64
     // 最大值
-    @Prop var max: Int64;
+    @Prop var max: Int64
     // 步长
-    @Prop var step: Int64;
+    @Prop var step: Int64
     // 是否显示步长
-    @Prop var showSteps: Bool;
+    @Prop var showSteps: Bool
 
     // 滑动变化后
     func onChange(value: Float64, mode: SliderChangeMode) {
-        this.value = Int64(value);
+        this.value = Int64(value)
     }
 
     func build() {
@@ -59,21 +59,21 @@ public class IntSliderInput {
 @Component
 public class FloatSliderInput {
     // 标签名
-    @Prop var label: CJResource;
+    @Prop var label: CJResource
     // 当前的值
-    @Link var value: Float64;
+    @Link var value: Float64
     // 最小值
-    @Prop var min: Float64;
+    @Prop var min: Float64
     // 最大值
-    @Prop var max: Float64;
+    @Prop var max: Float64
     // 步长
-    @Prop var step: Float64;
+    @Prop var step: Float64
     // 是否显示步长
-    @Prop var showSteps: Bool;
+    @Prop var showSteps: Bool
 
     // 滑动变化后
     func onChange(value: Float64, mode: SliderChangeMode) {
-        this.value = value;
+        this.value = value
     }
 
     func build() {
