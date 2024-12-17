@@ -59,11 +59,11 @@ class MainView {
                 '''
                 // 创建Chat的表(fk_dialog_id是一个外键，连接Dialog表的主键）
                 let chat_create_sql: String = '''
-                    CREATE TABLE IF NOT EXISTS Chat (
+                    CREATE TABLE IF NOT EXISTS Message (
                         id INTEGER PRIMARY KEY,
                         fk_dialog_id INTEGER NOT NULL,
                         role TEXT NOT NULL,
-                        message TEXT NOT NULL,
+                        content TEXT NOT NULL,
                         datetime TEXT NOT NULL
                     );
                 '''
@@ -110,6 +110,13 @@ class MainView {
             } catch (e: Exception) {
                Hilog.error(0, "===DB init==", "db init failed, error: ${e.toString()}")
             }
+        } else {
+            let dialog_id = this.dialogs[this.selected_index].id
+            let message_count = this.get_message_count(dialog_id)
+            if (message_count > 0) {
+                this.update_message_count(dialog_id, message_count)
+                this.dialogs[this.selected_index].message_count = message_count
+            }
         }
     }
 
@@ -122,6 +129,41 @@ class MainView {
             Hilog.info(0, "==UPDATE DB==", "update dialog success!, changed id: ${target_id}, change selected value: ${target_value}")
         } catch (e: Exception) {
             Hilog.error(0, "==UPDATE DB==", "update dialog failed, error: ${e.toString()}")
+        }
+    }
+
+    func get_message_count(dialog_id: Int64): Int64 {
+        // 获取数据库Message表里面的最大id
+        let select_sql = "SELECT count(*) as message_count FROM Message WHERE fk_dialog_id = ${dialog_id}"
+        let bind_data: Array<ValueType> = Array<ValueType>([])
+        try {
+            let result_set = this.rdb_store_option.getOrThrow().querySql(select_sql, bindArgs: bind_data);
+            if (result_set.goToNextRow()) {
+                let message_count = result_set.getLong(result_set.getColumnIndex("message_count"))
+                Hilog.info(0, "==DB Query==", "message count in Message for dialog id ${dialog_id} count: ${message_count}")
+                if (message_count >= 1) {
+                    return message_count - 1
+                } else {
+                    return 0
+                }
+            } else {
+                return 0;
+            }
+        } catch (e: Exception){
+            Hilog.error(0, "==DB Query==", "can't get message count in Message, error: ${e.toString()}");
+            return 0;
+        }
+    }
+
+    func update_message_count(dialog_id: Int64, message_count: Int64) {
+        // 更新数据库Dialog表里面的message_count字段
+        let update_dialog_sql: String = "UPDATE Dialog SET message_count = ${message_count} WHERE id = ${dialog_id}"
+        try {
+            this.rdb_store_option.getOrThrow().executeSql(update_dialog_sql)
+            this.rdb_store_option.getOrThrow().commit()
+            Hilog.info(0, "==UPDATE DB==", "update dialog success!, changed id: ${dialog_id}, change message_count: ${message_count}")
+        } catch (e: Exception) {
+            Hilog.error(0, "==UPDATE DB==", "update dialog message failed, error: ${e.toString()}")
         }
     }
 
@@ -166,17 +208,21 @@ class MainView {
                                         launch {
                                             // 取消旧数据选中
                                             this.dialogs[this.selected_index].is_selected = false
-                                            let old_id: Int64 = this.dialogs[this.selected_index].id;
-                                            this.update_db_dialog_seleted(target_id: old_id, target_value: 0);
+                                            let old_id: Int64 = this.dialogs[this.selected_index].id
+                                            this.update_db_dialog_seleted(target_id: old_id, target_value: 0)
                                             // 选中新表格
                                             this.selected_index = index
                                             this.dialogs[index].is_selected = true
-                                            let new_id: Int64 = this.dialogs[index].id;
-                                            this.update_db_dialog_seleted(target_id: new_id, target_value: 1);
+                                            let new_id: Int64 = this.dialogs[index].id
+                                            this.update_db_dialog_seleted(target_id: new_id, target_value: 1)
+                                            let message_count: Int64 = this.get_message_count(new_id)
+                                            this.update_message_count(new_id, message_count)
+                                            this.dialogs[index].message_count = message_count
                                             // 准备页面跳转
                                             let params = JsonObject(HashMap<String, JsonValue>([
                                                 ("dialog_id", JsonInt(this.dialogs[index].id)),
-                                                ("dialog_topic", JsonString(this.dialogs[index].topic))
+                                                ("dialog_topic", JsonString(this.dialogs[index].topic)),
+                                                ("message_count", JsonInt(message_count))
                                             ]))
                                             Router.push(url: "ChatView", params: params)
                                         }
@@ -345,7 +391,8 @@ class MainView {
                                 // 准备页面跳转
                                 let params = JsonObject(HashMap<String, JsonValue>([
                                     ("dialog_id", JsonInt(this.dialogs[0].id)),
-                                    ("dialog_topic", JsonString(this.dialogs[0].topic))
+                                    ("dialog_topic", JsonString(this.dialogs[0].topic)),
+                                    ("message_count", JsonInt(0))
                                 ]))
                                 Router.push(url: "ChatView", params: params)
                             }

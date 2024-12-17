@@ -66,6 +66,15 @@ import ohos.preferences.*
 import encoding.json.JsonObject
 import encoding.json.JsonValue
 import encoding.json.JsonInt
+import encoding.json.JsonString
+import std.time.DateTime
+import std.time.DateTimeFormat
+import ohos.relational_store.getRdbStore
+import ohos.relational_store.RdbStore
+import ohos.relational_store.StoreConfig
+import ohos.relational_store.SecurityLevel
+import ohos.relational_store.ValueType as RelationValueType
+import std.collection.Map
 
 @Entry
 @Component
@@ -87,11 +96,81 @@ class ChatView {
     var temp_assistant_content: String = ""
     @State
     var blank_height: Length = 0.percent
+    // total message
     @State
-    var dilog_id = 0
+    var messages: ObservedArrayList<Message> = ObservedArrayList<Message>([
+        Message(RoleType.System, this.system_prompt)
+    ])
+    // hisotry
+    var history: ArrayList<(String, String)> = ArrayList<(String, String)>([])
+    let user_avatar: CJResource = @r(app.media.user_avatar)
+    let bot_avatar: CJResource = @r(app.media.bot_avatar)
+
+    @State
+    var dialog_id = 0
     @State
     var dilog_topic = ""
+    @State
+    var message_count = 0  // 消息数据量，包含system_prompt
+    @State
+    var max_id: Int64 = 0
+    var rdb_store_option: Option<RdbStore> = None
 
+
+    func get_now_time(): String {
+        return DateTime.now().toString(DateTimeFormat.of("yyyy-MM-dd HH:mm:ss"))
+    }
+
+    func query_max_id(): Int64 {
+        // 获取数据库Message表里面的最大id
+        let select_sql = '''
+        SELECT max(id) as max_id FROM Message
+        '''
+        let bind_data: Array<RelationValueType> = Array<RelationValueType>([])
+        try {
+            let result_set = this.rdb_store_option.getOrThrow().querySql(select_sql, bindArgs: bind_data);
+            if (result_set.goToNextRow()) {
+               return result_set.getLong(result_set.getColumnIndex("max_id"))
+            } else {
+                return 0;
+            }
+        } catch (e: Exception){
+            Hilog.error(0, "==DB Query==", "can't get max id in Message, error: ${e.toString()}");
+            return 0;
+        }
+    }
+
+    func insert_db_new_message(role: RoleType, content: String) {
+        // 往数据库里面插入新数据
+        try {
+            let new_data = HashMap<String, RelationValueType>([
+                ("id", RelationValueType.integer(this.max_id + 1)),
+                ("fk_dialog_id", RelationValueType.integer(this.dialog_id)),
+                ("role", RelationValueType.string(role_type_to_str(role).getOrThrow())),
+                ("content", RelationValueType.string(content)),
+                ("datetime", RelationValueType.string(this.get_now_time()))
+            ])
+            let result: Int64 = this.rdb_store_option.getOrThrow().insert("Message", new_data)
+            this.rdb_store_option.getOrThrow().commit();
+            // 顺便更新一下max_id和message_count
+            this.max_id += 1
+            this.message_count += 1
+            Hilog.info(0, "==DB insert==", "insert new dialog ok, dialog id: ${result}, roleType: ${role_type_to_str(role)}, content: ${content}");
+        } catch (e: Exception) {
+            Hilog.error(0, "==DB insert==", "insert data to Message Table failed, error: ${e.toString()}")
+        }
+    }
+
+    func clear_db_message() {
+        try {
+            let delete_sql = "DELETE FROM Message WHERE fk_dialog_id = ${this.dialog_id}"
+            this.rdb_store_option.getOrThrow().executeSql(delete_sql)
+            this.rdb_store_option.getOrThrow().commit();
+            Hilog.info(0, "==DB delete==", "clear message, dialog id: ${this.dialog_id}");
+        } catch (e: Exception) {
+            Hilog.error(0, "==DB delete==", "clear message failed, error: ${e.toString()}")
+        }
+    }
 
     protected func onPageShow() {
         // model generator config
@@ -102,11 +181,12 @@ class ChatView {
         let params: JsonObject = Router.getParamsObject()
         let dialog_id_option: Option<JsonValue> = params.get("dialog_id")
         let dialog_topic_option = params.get("dialog_topic")
+        let message_count_option = params.get("message_count")
         match (dialog_id_option) {
             case Some(temp_value) =>
                 try {
                     let temp_int = temp_value.asInt()
-                    this.dilog_id = temp_int.getValue()
+                    this.dialog_id = temp_int.getValue()
                 } catch (_) {
                     Hilog.error(0, "==JSON ERROR==", "can't tranfer json value to int")
                 }
@@ -122,7 +202,21 @@ class ChatView {
                 }
             case _ => ()
         }
-        Hilog.info(0, "==DIALOG INFO==", "dialog_id: ${this.dilog_id}, dialog_topic: ${this.dilog_topic}")
+        match (message_count_option) {
+           case Some(temp_value) =>
+                try {
+                    let temp_str = temp_value.asInt()
+                    let temp_message_count: Int64 = temp_str.getValue()
+                    if (temp_message_count > 0) {
+                        // 需要加上system_prompt这一条数据
+                        this.message_count = temp_message_count + 1
+                    }
+                } catch (_) {
+                    Hilog.error(0, "==JSON ERROR==", "can't tranfer json value to string")
+                }
+            case _ => ()
+        }
+        Hilog.info(0, "==DIALOG INFO==", "dialog_id: ${this.dialog_id}, dialog_topic: ${this.dilog_topic}")
         var my_preference = Preferences.getPreferences(getContext(), "save")
         // model
         if (my_preference.has("model")) {
@@ -188,18 +282,52 @@ class ChatView {
                 case _ => ()
             }
         }
+        // 连接关系数据库
+        if (this.rdb_store_option.isNone()) {
+            this.rdb_store_option = Some(getRdbStore(getContext(), StoreConfig("ai_chat.db", SecurityLevel.S1)));
+        }
+        // 更新最大id
+        this.max_id = this.query_max_id();
+        Hilog.info(0, "==On Page Show==", "max id is ${this.max_id}")
+        // 从数据库查询历史数据填充messages和history
+        if (this.history.size == 0 && this.messages.size <= 1) {
+            try {
+                let message_select_sql: String = "SELECT id, role, content, datetime FROM Message WHERE fk_dialog_id = ${this.dialog_id}"
+                launch {
+                    let bind_data: Array<RelationValueType> = Array<RelationValueType>([])
+                    let result_set = this.rdb_store_option.getOrThrow().querySql(message_select_sql, bindArgs: bind_data)
+                    // 将查询结果给this.messages,方便数据展示
+                    while (result_set.goToNextRow()) {
+                        let temp_role_str = result_set.getString(result_set.getColumnIndex("role"))
+                        if (temp_role_str == "system") {
+                            continue
+                        }
+                        let temp_role: RoleType = str_to_role_type(Some(temp_role_str));
+                        let temp_content = result_set.getString(result_set.getColumnIndex("content"))
+                        // Todo 后面再将对话时间加上UI上面，目前暂时用不到
+                        let temp_datetime = result_set.getString(result_set.getColumnIndex("datetime"))
+                        launch {
+                            this.messages.append(Message(temp_role, temp_content))
+                        }
+                    }
+                    // 顺便也更新一下history
+                    for (i in 1..this.messages.size:2) {
+                        launch {
+                            this.history.append((this.messages[i].content, this.messages[i + 1].content))
+                        }
+                    }
+                }
+            } catch (e: Exception) {
+                Hilog.error(0, "==DB query==", "failed select data from Message Table, error: ${e.toString()}")
+            }
+        }
+        // 如果是新对话，插入一条system_prompt
+        if (this.message_count == 0) {
+            this.insert_db_new_message(RoleType.System, this.system_prompt)
+        }
     }
 
-    // total message
-    @State
-    var messages: ObservedArrayList<Message> = ObservedArrayList<Message>([
-        Message(RoleType.System, this.system_prompt)
-    ])
-    // hisotry
-    var history: ArrayList<(String, String)> = ArrayList<(String, String)>([])
 
-    let user_avatar: CJResource = @r(app.media.user_avatar)
-    let bot_avatar: CJResource = @r(app.media.bot_avatar)
 
     @Builder
     func generate_chatLine(msg: Message, index: Int64) {
@@ -213,6 +341,7 @@ class ChatView {
     }
 
     public func chat_callback() {
+        // 非流式对话的回调函数
         spawn {
             if (this.prompt.size > 0)  {
                 try {
@@ -242,6 +371,9 @@ class ChatView {
                                 this.messages.append(Message(RoleType.User, "${this.temp_user_content}"))
                                 this.messages.append(Message(RoleType.Assistant, res))
                                 this.history.append(("${this.temp_user_content}", res))
+                                // 顺便更新数据库
+                                this.insert_db_new_message(RoleType.User, this.temp_user_content)
+                                this.insert_db_new_message(RoleType.Assistant, res)
                                 this.temp_user_content = ""
                             }
                         case None =>
@@ -260,6 +392,7 @@ class ChatView {
     }
 
     public func stream_chat_callback() {
+        // 流式对话的回调函数
         spawn {
             if (this.prompt.size > 0)  {
                 // add user message
@@ -330,6 +463,9 @@ class ChatView {
                         this.messages.append(Message(RoleType.User, "${this.temp_user_content}"))
                         this.messages.append(Message(RoleType.Assistant, "${this.temp_assistant_content}"))
                         this.history.append(("${this.temp_user_content}", "${this.temp_assistant_content}"))
+                        // 顺便更新数据库
+                        this.insert_db_new_message(RoleType.User, this.temp_user_content)
+                        this.insert_db_new_message(RoleType.Assistant, this.temp_assistant_content)
                         this.temp_user_content = ""
                         this.temp_assistant_content = ""
                     }
@@ -347,6 +483,9 @@ class ChatView {
                             this.messages.append(Message(RoleType.User, "${this.temp_user_content}"))
                             this.messages.append(Message(RoleType.Assistant, "${this.temp_assistant_content}"))
                             this.history.append(("${this.temp_user_content}", "${this.temp_assistant_content}"))
+                            // 顺便更新数据库
+                            this.insert_db_new_message(RoleType.User, this.temp_user_content)
+                            this.insert_db_new_message(RoleType.Assistant, this.temp_assistant_content)
                             this.temp_user_content = ""
                             this.temp_assistant_content = ""
                         }
@@ -400,10 +539,14 @@ class ChatView {
                     .padding(right: 10)
                     .margin(right: 10)
                     .onClick({=>
-                         spawn {
+                         launch {
                              this.history.clear()
                              this.messages.clear()
                              this.messages.append(Message(RoleType.System, this.system_prompt))
+                             // 顺便清空数据库
+                             this.clear_db_message();
+                             // 同步插入一条新数据
+                             this.insert_db_new_message(RoleType.System, this.system_prompt)
                          }
                      })
                 }.width(100.percent).padding(10) // Row
