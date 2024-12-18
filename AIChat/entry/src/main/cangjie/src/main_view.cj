@@ -32,6 +32,17 @@ class MainView {
     ])
     @State
     var selected_index: Int64 = 0
+    // === 下面三个参数用于接受从chat_view.cj路由返回的结果 ==
+    // 返回的dialog_id
+    @State
+    var selected_dialog_id: Int64 = -1
+    // 返回的dialog_topic
+    @State
+    var selected_dialog_topic: String = ""
+    // 返回的message_count
+    @State
+    var selected_message_count: Int64 = 0
+
     func get_now_time(): String {
         return DateTime.now().toString(DateTimeFormat.of("yyyy-MM-dd HH:mm:ss"))
     }
@@ -112,10 +123,58 @@ class MainView {
             }
         } else {
             let dialog_id = this.dialogs[this.selected_index].id
-            let message_count = this.get_message_count(dialog_id)
-            if (message_count > 0) {
-                this.update_message_count(dialog_id, message_count)
-                this.dialogs[this.selected_index].message_count = message_count
+            // if (message_count > 0) {
+            //     this.dialogs[this.selected_index].message_count = message_count
+            // }
+        }
+        // === 尝试从Router读取数据 ===
+        let params: JsonObject = Router.getParamsObject()
+        let dialog_id_option: Option<JsonValue> = params.get("dialog_id")
+        let dialog_topic_option = params.get("dialog_topic")
+        let message_count_option = params.get("message_count")
+        match (dialog_id_option) {
+            case Some(temp_value) =>
+                try {
+                    let temp_int = temp_value.asInt()
+                    this.selected_dialog_id = temp_int.getValue()
+                } catch (_) {
+                    Hilog.error(0, "==JSON ERROR==", "can't tranfer json value to int")
+                }
+            case _ => ()
+        }
+        match (dialog_topic_option) {
+           case Some(temp_value) =>
+                try {
+                    let temp_str = temp_value.asString()
+                    this.selected_dialog_topic = temp_str.getValue()
+                } catch (_) {
+                    Hilog.error(0, "==JSON ERROR==", "can't tranfer json value to string")
+                }
+            case _ => ()
+        }
+        match (message_count_option) {
+           case Some(temp_value) =>
+                try {
+                    let temp_str = temp_value.asInt()
+                    let temp_message_count: Int64 = temp_str.getValue()
+                    this.selected_message_count = temp_message_count
+                } catch (_) {
+                    Hilog.error(0, "==JSON ERROR==", "can't tranfer json value to string")
+                }
+            case _ => ()
+        }
+        // 当存在旧数据，以及存在Router传参时
+        if (this.dialogs.size > 0 && this.selected_dialog_id >= 0) {
+            Hilog.info(0, "==DIALOG INFO==", "dialog_id: ${this.selected_dialog_id}, dialog_topic: ${this.selected_dialog_topic}, message_count: ${this.selected_message_count}")
+            // 判断当前选中行的id是不是传参进的目标id，如果是，则进行数据更新
+            if (this.dialogs[this.selected_index].id == this.selected_dialog_id) {
+                if (this.dialogs[this.selected_index].message_count != this.selected_message_count) {
+                    this.dialogs[this.selected_index].message_count = this.selected_message_count
+                }
+
+                if (this.dialogs[this.selected_index].topic != this.selected_dialog_topic) {
+                    this.dialogs[this.selected_index].topic = this.selected_dialog_topic
+                }
             }
         }
     }
@@ -132,40 +191,30 @@ class MainView {
         }
     }
 
-    func get_message_count(dialog_id: Int64): Int64 {
-        // 获取数据库Message表里面的最大id
-        let select_sql = "SELECT count(*) as message_count FROM Message WHERE fk_dialog_id = ${dialog_id}"
-        let bind_data: Array<ValueType> = Array<ValueType>([])
+    func db_clear_message(fk_dialog_id: Int64) {
+        // 在Message表，清空指定的dialog_id的历史对话信息
         try {
-            let result_set = this.rdb_store_option.getOrThrow().querySql(select_sql, bindArgs: bind_data);
-            if (result_set.goToNextRow()) {
-                let message_count = result_set.getLong(result_set.getColumnIndex("message_count"))
-                Hilog.info(0, "==DB Query==", "message count in Message for dialog id ${dialog_id} count: ${message_count}")
-                if (message_count >= 1) {
-                    return message_count - 1
-                } else {
-                    return 0
-                }
-            } else {
-                return 0;
-            }
-        } catch (e: Exception){
-            Hilog.error(0, "==DB Query==", "can't get message count in Message, error: ${e.toString()}");
-            return 0;
+            let delete_sql = "DELETE FROM Message WHERE fk_dialog_id = ${fk_dialog_id}"
+            this.rdb_store_option.getOrThrow().executeSql(delete_sql)
+            this.rdb_store_option.getOrThrow().commit();
+            Hilog.info(0, "==DB delete==", "clear Message where fk_dialog_id = ${fk_dialog_id}");
+        } catch (e: Exception) {
+            Hilog.error(0, "==DB delete==", "clear Message where fk_dialog_id = ${fk_dialog_id} failed, error: ${e.toString()}")
         }
     }
 
-    func update_message_count(dialog_id: Int64, message_count: Int64) {
-        // 更新数据库Dialog表里面的message_count字段
-        let update_dialog_sql: String = "UPDATE Dialog SET message_count = ${message_count} WHERE id = ${dialog_id}"
+    func db_delete_dialog(dialog_id: Int64) {
+        // 在dialog表，删除对应id行数据
+        let dialog_delete_sql: String = "DELETE FROM Dialog WHERE id = ${dialog_id}"
         try {
-            this.rdb_store_option.getOrThrow().executeSql(update_dialog_sql)
-            this.rdb_store_option.getOrThrow().commit()
-            Hilog.info(0, "==UPDATE DB==", "update dialog success!, changed id: ${dialog_id}, change message_count: ${message_count}")
-        } catch (e: Exception) {
-            Hilog.error(0, "==UPDATE DB==", "update dialog message failed, error: ${e.toString()}")
+            this.rdb_store_option.getOrThrow().executeSql(dialog_delete_sql);
+            this.rdb_store_option.getOrThrow().commit();
+            Hilog.info(0, "==DB delete data==", "delete Dialog data success, changed id = ${dialog_id}")
+        } catch (e: Exception){
+            Hilog.error(0, "==DB delete data==", "delete Dialog data failed, error = ${e.toString()}")
         }
     }
+
 
     func build() {
         Column {
@@ -215,14 +264,11 @@ class MainView {
                                             this.dialogs[index].is_selected = true
                                             let new_id: Int64 = this.dialogs[index].id
                                             this.update_db_dialog_seleted(target_id: new_id, target_value: 1)
-                                            let message_count: Int64 = this.get_message_count(new_id)
-                                            this.update_message_count(new_id, message_count)
-                                            this.dialogs[index].message_count = message_count
                                             // 准备页面跳转
                                             let params = JsonObject(HashMap<String, JsonValue>([
                                                 ("dialog_id", JsonInt(this.dialogs[index].id)),
                                                 ("dialog_topic", JsonString(this.dialogs[index].topic)),
-                                                ("message_count", JsonInt(message_count))
+                                                ("message_count", JsonInt(this.dialogs[index].message_count))
                                             ]))
                                             Router.push(url: "ChatView", params: params)
                                         }
@@ -268,14 +314,10 @@ class MainView {
                                 if (this.dialogs.size > 0) {
                                     // 操作数据库，删除该数据
                                     let old_id = this.dialogs[this.selected_index].id;
-                                    let dialog_delete_sql: String = "DELETE FROM Dialog WHERE id = ${old_id}"
-                                    try {
-                                        this.rdb_store_option.getOrThrow().executeSql(dialog_delete_sql);
-                                        this.rdb_store_option.getOrThrow().commit();
-                                        Hilog.info(0, "==DB delete data==", "delete data success, changed id = ${old_id}")
-                                    } catch (e: Exception){
-                                        Hilog.error(0, "==DB delete data==", "delete data failed, error = ${e.toString()}")
-                                    }
+                                    // 先清空关联表的数据
+                                    this.db_clear_message(old_id);
+                                    // 再删除对应行
+                                    this.db_delete_dialog(old_id);
                                     if (this.dialogs.size > 1)  {
                                         // 判断选中是不是最后一个数据
                                         if (this.dialogs.size - 1 == this.selected_index) {

@@ -109,7 +109,7 @@ class ChatView {
     @State
     var dialog_id = 0
     @State
-    var dilog_topic = ""
+    var dialog_topic = ""
     @State
     var message_count = 0  // 消息数据量，包含system_prompt
     @State
@@ -172,6 +172,41 @@ class ChatView {
         }
     }
 
+    func get_message_count(fk_dialog_id: Int64): Int64 {
+        // 获取数据库Message表里面的指定fk_dialog_id所拥有的消息数量
+        let select_sql = "SELECT count(*) as message_count FROM Message WHERE fk_dialog_id = ${dialog_id}"
+        let bind_data: Array<RelationValueType> = Array<RelationValueType>([])
+        try {
+            let result_set = this.rdb_store_option.getOrThrow().querySql(select_sql, bindArgs: bind_data);
+            if (result_set.goToNextRow()) {
+                let message_count = result_set.getLong(result_set.getColumnIndex("message_count"))
+                Hilog.info(0, "==DB Query==", "message count in Message for dialog id ${dialog_id} count: ${message_count}")
+                if (message_count >= 1) {
+                    return message_count - 1
+                } else {
+                    return 0
+                }
+            } else {
+                return 0;
+            }
+        } catch (e: Exception){
+            Hilog.error(0, "==DB Query==", "can't get message count in Message, error: ${e.toString()}");
+            return 0;
+        }
+    }
+
+    func update_message_count(dialog_id: Int64, message_count: Int64) {
+        // 更新数据库Dialog表里面的message_count字段
+        let update_dialog_sql: String = "UPDATE Dialog SET message_count = ${message_count} WHERE id = ${dialog_id}"
+        try {
+            this.rdb_store_option.getOrThrow().executeSql(update_dialog_sql)
+            this.rdb_store_option.getOrThrow().commit()
+            Hilog.info(0, "==UPDATE DB==", "update dialog success!, changed id: ${dialog_id}, change message_count: ${message_count}")
+        } catch (e: Exception) {
+            Hilog.error(0, "==UPDATE DB==", "update dialog message failed, error: ${e.toString()}")
+        }
+    }
+
     protected func onPageShow() {
         // model generator config
         var model: String = ""
@@ -196,7 +231,7 @@ class ChatView {
            case Some(temp_value) =>
                 try {
                     let temp_str = temp_value.asString()
-                    this.dilog_topic = temp_str.getValue()
+                    this.dialog_topic = temp_str.getValue()
                 } catch (_) {
                     Hilog.error(0, "==JSON ERROR==", "can't tranfer json value to string")
                 }
@@ -216,7 +251,7 @@ class ChatView {
                 }
             case _ => ()
         }
-        Hilog.info(0, "==DIALOG INFO==", "dialog_id: ${this.dialog_id}, dialog_topic: ${this.dilog_topic}")
+        Hilog.info(0, "==DIALOG INFO==", "dialog_id: ${this.dialog_id}, dialog_topic: ${this.dialog_topic}")
         var my_preference = Preferences.getPreferences(getContext(), "save")
         // model
         if (my_preference.has("model")) {
@@ -288,7 +323,7 @@ class ChatView {
         }
         // 更新最大id
         this.max_id = this.query_max_id();
-        Hilog.info(0, "==On Page Show==", "max id is ${this.max_id}")
+        Hilog.info(0, "==On Page Show==", "max id is ${this.max_id}, message_count: ${this.message_count}")
         // 从数据库查询历史数据填充messages和history
         if (this.history.size == 0 && this.messages.size <= 1) {
             try {
@@ -374,6 +409,7 @@ class ChatView {
                                 // 顺便更新数据库
                                 this.insert_db_new_message(RoleType.User, this.temp_user_content)
                                 this.insert_db_new_message(RoleType.Assistant, res)
+                                this.update_message_count(this.dialog_id, this.messages.size - 1)
                                 this.temp_user_content = ""
                             }
                         case None =>
@@ -466,6 +502,7 @@ class ChatView {
                         // 顺便更新数据库
                         this.insert_db_new_message(RoleType.User, this.temp_user_content)
                         this.insert_db_new_message(RoleType.Assistant, this.temp_assistant_content)
+                        this.update_message_count(this.dialog_id, this.messages.size - 1)
                         this.temp_user_content = ""
                         this.temp_assistant_content = ""
                     }
@@ -486,6 +523,7 @@ class ChatView {
                             // 顺便更新数据库
                             this.insert_db_new_message(RoleType.User, this.temp_user_content)
                             this.insert_db_new_message(RoleType.Assistant, this.temp_assistant_content)
+                            this.update_message_count(this.dialog_id, this.messages.size - 1)
                             this.temp_user_content = ""
                             this.temp_assistant_content = ""
                         }
@@ -518,9 +556,19 @@ class ChatView {
                     .backgroundColor(Color(242, 241, 247))
                     .padding(right: 10)
                     .margin(right: 10)
-                    .onClick({=> Router.back(url: "MainView")})
+                    .onClick({
+                        =>
+                        let params = JsonObject(HashMap<String, JsonValue>([
+                            ("dialog_id", JsonInt(this.dialog_id)),
+                            ("dialog_topic", JsonString(this.dialog_topic)),
+                            ("message_count", JsonInt(this.message_count - 1)) // messsage count不包含system_prompt
+                        ]))
+                        Hilog.info(0, "==Click back==", "message_count: ${this.message_count}")
+                        // 将参数返回给主页面
+                        Router.back(url: "MainView", params: params)
+                    })
                     // text
-                    Text(this.dilog_topic)
+                    Text(this.dialog_topic)
                     .fontSize(24)
                     .width(76.percent)
                     .textAlign(TextAlign.Center)
@@ -547,6 +595,9 @@ class ChatView {
                              this.clear_db_message();
                              // 同步插入一条新数据
                              this.insert_db_new_message(RoleType.System, this.system_prompt)
+                             // 更新数据库统计
+                             this.update_message_count(this.dialog_id, 0)
+                             this.message_count = 1
                          }
                      })
                 }.width(100.percent).padding(10) // Row
