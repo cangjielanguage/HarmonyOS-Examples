@@ -36,27 +36,27 @@ public class ChatLine {
     @Prop var is_self: Bool
 
     func build() {
-     Row() {
-       Flex(
-        FlexParams(
-          direction: if (!is_self) {FlexDirection.Row} else {FlexDirection.RowReverse},
-          justifyContent: FlexAlign.Start,
-          alignItems: ItemAlign.Start,
-          alignContent:  if (!is_self) {FlexAlign.Start} else {FlexAlign.End}
-       )) {
-         Avatar(src: src, size: 40)
-         Row() {
-           Text(content)
-         }
-         .padding(10)
-         .backgroundColor(if (is_self) {0x89d961} else {0xffffff})
-         .borderRadius(10)
-         .constraintSize(maxWidth: 80.percent)
-         .margin(right: 10, left: 10)
-       }
-     }.justifyContent(if (is_self) {FlexAlign.End} else {FlexAlign.Start})
-     .width(100.percent)
-     .padding(left: 10, right: 10)
-     .margin(top: 10, bottom: 10)
+        Row() {
+            Flex(
+                FlexParams(
+                    direction: if (!is_self) {FlexDirection.Row} else {FlexDirection.RowReverse},
+                    justifyContent: FlexAlign.Start,
+                    alignItems: ItemAlign.Start,
+                    alignContent:  if (!is_self) {FlexAlign.Start} else {FlexAlign.End}
+            )) {
+                Avatar(src: src, size: 40)
+                Row() {
+                    Text(content)
+                }
+                .padding(10)
+                .backgroundColor(if (is_self) {0x89d961} else {0xffffff})
+                .borderRadius(10)
+                .constraintSize(maxWidth: 80.percent)
+                .margin(right: 10, left: 10)
+            }
+        }.justifyContent(if (is_self) {FlexAlign.End} else {FlexAlign.Start})
+        .width(100.percent)
+        .padding(left: 10, right: 10)
+        .margin(top: 10, bottom: 10)
     }
 }

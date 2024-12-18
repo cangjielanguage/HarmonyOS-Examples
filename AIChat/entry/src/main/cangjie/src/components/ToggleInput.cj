@@ -13,8 +13,8 @@ const OUTER_HEIGHT = 30
 const OUTER_WIDTH = 60
 const OUTER_PADDING = 2
 const INNER_WIDTH = (OUTER_WIDTH - OUTER_PADDING * 2) / 2
-const INNER_HEIGHT = (OUTER_HEIGHT - OUTER_PADDING * 2);
-const MOVE = INNER_WIDTH;
+const INNER_HEIGHT = (OUTER_HEIGHT - OUTER_PADDING * 2)
+const MOVE = INNER_WIDTH
 const INITIAL_BACKGROUND_COLOR: UInt32 = 0xeeeeee
 const ACTIVE_BACKGROUND_COLOR: UInt32 = 0x161315
 const INNER_BLOCK_BACKGROUND_COLOR: UInt32 = 0xffffff
@@ -33,7 +33,7 @@ public class ToggleInput {
 
     // 处理开关变化
     func onClick(e: ClickEvent) {
-        this.value = !this.value;
+        this.value = !this.value
         if (this.value) {
             this.offSetX = MOVE
             this.outerBackgroundColor = ACTIVE_BACKGROUND_COLOR

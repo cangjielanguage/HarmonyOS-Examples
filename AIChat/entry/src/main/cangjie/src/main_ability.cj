@@ -7,7 +7,7 @@ internal import ohos.ability.LaunchReason
 internal import cj_res_entry.app
 internal import ohos.ability.getStageContext
 
-public var gloabl_context: Option<AbilityContext> = None;
+public var gloabl_context: Option<AbilityContext> = None
 
 class MainAbility <: Ability {
     public init() {
@@ -24,8 +24,8 @@ class MainAbility <: Ability {
     }
 
     public override func onWindowStageCreate(windowStage: WindowStage): Unit {
-        AppLog.info("MainAbility onWindowStageCreate.");
-        windowStage.loadContent("MyView");
-        gloabl_context = Some(this.context);
+        AppLog.info("MainAbility onWindowStageCreate.")
+        windowStage.loadContent("MainView")
+        gloabl_context = Some(this.context)
     }
 }

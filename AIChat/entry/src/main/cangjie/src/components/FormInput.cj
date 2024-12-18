@@ -11,16 +11,16 @@ import ohos.state_macro_manage.*
 @Component
 public class FormInput {
     // 标签名
-    @Prop var label: CJResource;
+    @Prop var label: CJResource
     // 输入类型
-    @Prop var inputType: InputType;
+    @Prop var inputType: InputType
     // 是否多行,如果是则直接显示一个TextArea
-    @Prop var multi: Bool;
+    @Prop var multi: Bool
     // 输入的内容,采用Link双向绑定
-    @Link var value: String;
+    @Link var value: String
     // 输入内容变化的响应函数
     func onChange(newValue: String) : Unit {
-        this.value = newValue;
+        this.value = newValue
     }
 
     func build() {
