@@ -56,7 +56,7 @@ class MainView {
     protected func onPageShow() {
         // 先获取用户偏好语言
         this.language = getAppPreferredLanguage()
-        Hilog.info(0, "==Language==", "language is ${this.language}")
+        Hilog.info(0, "==Language==", "main view language is ${this.language}")
         // 如果没有dialogs，尝试初始化数据
         if (this.dialogs.size == 0) {
             try {

@@ -206,13 +206,28 @@ class ChatView {
         try {
             this.rdb_store_option.getOrThrow().executeSql(update_dialog_sql)
             this.rdb_store_option.getOrThrow().commit()
-            Hilog.info(0, "==UPDATE DB==", "update dialog success!, changed id: ${dialog_id}, change message_count: ${message_count}")
+            Hilog.info(0, "==UPDATE DB==", "update dialog success!, changed id: ${dialog_id}, changed message_count: ${message_count}")
+        } catch (e: Exception) {
+            Hilog.error(0, "==UPDATE DB==", "update dialog message failed, error: ${e.toString()}")
+        }
+    }
+
+    func update_dialog_topic() {
+        // 更新数据库Dialog表里面的dialog字段
+        let update_dialog_sql: String = "UPDATE Dialog SET topic = ${this.dialog_topic} WHERE id = ${this.dialog_id}"
+        try {
+            this.rdb_store_option.getOrThrow().executeSql(update_dialog_sql)
+            this.rdb_store_option.getOrThrow().commit()
+            Hilog.info(0, "==UPDATE DB==", "update dialoa success!, changed id: ${dialog_id}, changed dialog: ${this.dialog_topic}")
         } catch (e: Exception) {
             Hilog.error(0, "==UPDATE DB==", "update dialog message failed, error: ${e.toString()}")
         }
     }
 
     protected func onPageShow() {
+        // 先获取用户偏好语言
+        this.language = getAppPreferredLanguage()
+        Hilog.info(0, "==Language==", "chat view language is ${this.language}")
         // model generator config
         var model: String = ""
         var api_key: String = ""
@@ -398,13 +413,15 @@ class ChatView {
                     this.top_p,
                     timeout: this.chat_timeout
                 )
-                // Hilog.error(0, "response", "response: ${response}")
+                // Hilog.info(0, "===AIChat===", "summarize prompt is ${summarize_prompt}")
                 match (response) {
                     case Some(res: String) =>
                         // update topic
                         launch {
                             if (res.size > 0) {
                                 this.dialog_topic = res
+                                // 顺手更新一下数据库的信息
+                                this.update_dialog_topic()
                             }
                         }
                         Hilog.info(0, "===AIChat===", "change dialog topic to ${res}")
