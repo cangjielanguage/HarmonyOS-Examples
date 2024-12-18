@@ -20,6 +20,7 @@ import encoding.json.JsonInt
 import encoding.json.JsonString
 import ohos.relational_store.*
 import std.collection.Map
+import ohos.i18n.getAppPreferredLanguage
 
 @Entry
 @Component
@@ -43,12 +44,19 @@ class MainView {
     @State
     var selected_message_count: Int64 = 0
 
+    // 用户偏好语言
+    @State
+    var language = ""
+
     func get_now_time(): String {
         return DateTime.now().toString(DateTimeFormat.of("yyyy-MM-dd HH:mm:ss"))
     }
     var rdb_store_option: Option<RdbStore> = None
 
     protected func onPageShow() {
+        // 先获取用户偏好语言
+        this.language = getAppPreferredLanguage()
+        Hilog.info(0, "==Language==", "language is ${this.language}")
         // 如果没有dialogs，尝试初始化数据
         if (this.dialogs.size == 0) {
             try {
@@ -235,7 +243,7 @@ class MainView {
                                     .width(100.percent)
                                     .padding(top: 10)
                                     Row {
-                                        Text("${dialog.message_count}条数据")
+                                        Text(if (this.language == "zh-Hans") {"${dialog.message_count}条数据"} else {"${dialog.message_count} messages"})
                                         .fontSize(14)
                                         .fontColor(Color(200, 200, 200))
                                         .width(50.percent)
@@ -396,7 +404,7 @@ class MainView {
                                     }
                                     // 第三步：将最上面一个数值设置为新的
                                     this.dialogs[0].id = max_id + 1
-                                    this.dialogs[0].topic = "New Chat"
+                                    this.dialogs[0].topic = if (this.language == "zh-Hans") {"新的聊天"} else {"New Chat"}
                                     this.dialogs[0].datetime = this.get_now_time()
                                     this.dialogs[0].message_count = 0
                                     this.dialogs[0].is_selected = true;
@@ -406,7 +414,7 @@ class MainView {
                                     this.dialogs.append(
                                         Dialog(
                                             id: 1,
-                                            topic: "New Chat",
+                                            topic: if (this.language == "zh-Hans") {"新的聊天"} else {"New Chat"},
                                             datetime: this.get_now_time(),
                                             message_count: 0,
                                             is_selected: true,

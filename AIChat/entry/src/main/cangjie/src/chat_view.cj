@@ -75,6 +75,7 @@ import ohos.relational_store.StoreConfig
 import ohos.relational_store.SecurityLevel
 import ohos.relational_store.ValueType as RelationValueType
 import std.collection.Map
+import ohos.i18n.getAppPreferredLanguage
 
 @Entry
 @Component
@@ -114,7 +115,11 @@ class ChatView {
     var message_count = 0  // 消息数据量，包含system_prompt
     @State
     var max_id: Int64 = 0
+    // 关系数据库连接信息
     var rdb_store_option: Option<RdbStore> = None
+    // 用户偏好语言
+    @State
+    var language = ""
 
 
     func get_now_time(): String {
@@ -375,7 +380,46 @@ class ChatView {
         }
     }
 
-    public func chat_callback() {
+    public func sumarize_topic() {
+        // 对会话主题做总结，基于前2条/4条对话数据
+        if (this.history.size >= 1 && this.history.size<=2)  {
+            try {
+                let summarize_prompt = if (this.language == "zh-Hans" || this.language == "zh-Hant") {
+                   "使用四到五个字直接返回这句话的简要主题，不要解释、不要标点、不要语气词、不要多余文本，不要加粗，如果没有主题，请直接返回“闲聊”"
+                } else {
+                    "Please generate a four to five word title summarizing our conversation without any lead-in, punctuation, quotation marks, periods, symbols, bold text, or additional text. Remove enclosing quotation marks."
+                }
+                let response: Option<String> = chat(
+                    summarize_prompt,
+                    this.env_info,
+                    this.history,
+                    this.max_tokens,
+                    this.temperature,
+                    this.top_p,
+                    timeout: this.chat_timeout
+                )
+                // Hilog.error(0, "response", "response: ${response}")
+                match (response) {
+                    case Some(res: String) =>
+                        // update topic
+                        launch {
+                            if (res.size > 0) {
+                                this.dialog_topic = res
+                            }
+                        }
+                        Hilog.info(0, "===AIChat===", "change dialog topic to ${res}")
+                    case None =>
+                        Hilog.error(0, "AIChat", "can't get Response")
+                        PromptAction.showToast(message: "Error! call api failed, can't get Response \n 错误！调用接口失败，未收到任何返回。")
+                }
+            } catch (e: Exception) {
+                  Hilog.error(0, "AIChat", "Network error")
+                  PromptAction.showToast(message: "Error! Network error \n 错误！网络异常。")
+            }
+        }
+    }
+
+    public func chat_callback()                             {
         // 非流式对话的回调函数
         spawn {
             if (this.prompt.size > 0)  {
@@ -411,6 +455,8 @@ class ChatView {
                                 this.insert_db_new_message(RoleType.Assistant, res)
                                 this.update_message_count(this.dialog_id, this.messages.size - 1)
                                 this.temp_user_content = ""
+                                // 顺便更新标题
+                                this.sumarize_topic()
                             }
                         case None =>
                             Hilog.error(0, "AIChat", "can't get Response")
@@ -505,6 +551,8 @@ class ChatView {
                         this.update_message_count(this.dialog_id, this.messages.size - 1)
                         this.temp_user_content = ""
                         this.temp_assistant_content = ""
+                        // 顺便更新标题
+                        this.sumarize_topic()
                     }
                 } catch (e: Exception) {
                     Hilog.error(0, "error", "ERROR: ${e.message}, reviced text: ${temp_text2}")
@@ -526,6 +574,8 @@ class ChatView {
                             this.update_message_count(this.dialog_id, this.messages.size - 1)
                             this.temp_user_content = ""
                             this.temp_assistant_content = ""
+                            // 顺便更新标题
+                            this.sumarize_topic()
                         }
                     }
                 }
