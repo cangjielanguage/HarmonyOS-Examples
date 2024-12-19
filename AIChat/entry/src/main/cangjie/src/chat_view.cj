@@ -214,13 +214,15 @@ class ChatView {
 
     func update_dialog_topic() {
         // 更新数据库Dialog表里面的dialog字段
-        let update_dialog_sql: String = "UPDATE Dialog SET topic = ${this.dialog_topic} WHERE id = ${this.dialog_id}"
+        let update_dialog_sql: String = '''
+            UPDATE Dialog SET topic = "${this.dialog_topic}" WHERE id = ${this.dialog_id}
+        '''
         try {
             this.rdb_store_option.getOrThrow().executeSql(update_dialog_sql)
             this.rdb_store_option.getOrThrow().commit()
             Hilog.info(0, "==UPDATE DB==", "update dialoa success!, changed id: ${dialog_id}, changed dialog: ${this.dialog_topic}")
         } catch (e: Exception) {
-            Hilog.error(0, "==UPDATE DB==", "update dialog message failed, error: ${e.toString()}")
+            Hilog.error(0, "==UPDATE DB==", "update dialog message failed, sql: ${update_dialog_sql}, error: ${e.toString()}")
         }
     }
 
