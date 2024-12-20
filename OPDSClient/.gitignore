@@ -2,6 +2,7 @@
 /oh_modules
 /local.properties
 /.idea
+/.bitfun
 **/build
 /.hvigor
 .cxx
@@ -14,3 +15,4 @@
 **/*.cj.macrocall
 **/ability_mainability_entry.cj
 **/module_**_entry.cj
+*.log
