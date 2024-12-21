@@ -32,21 +32,78 @@
 }
 ```
 
+### 编译说明
+- 默认配置是给模拟器的，如果要编译到手机，需要手机打开开发者模式（点击版本号5次左右，然后提示是否打开开发者模式，首次打开会提示需要重启手机）
+- 打开开发者模式后，需要打开USB调试（设置-系统-开发者选项-USB调试）
+- 然后还需要注释`entry/build-profile.json5`里面的`"abiFilters": ["x86_64"]`，否则手机打开app会闪退。
+  - 注释前
+  ```json5
+  {
+      "apiType": "stageMode",
+      "buildOption": {
+        "cangjieOptions": {
+          "path": "./src/main/cangjie/cjpm.toml",
+          "abiFilters": ["x86_64"]
+        }
+      },
+      "buildOptionSet": [
+      ],
+      "targets": [
+        {
+          "name": "default"
+        }
+      ]
+    }
+  ```
+  - 注释后
+  ```json5
+  {
+      "apiType": "stageMode",
+      "buildOption": {
+        "cangjieOptions": {
+          "path": "./src/main/cangjie/cjpm.toml",
+          // "abiFilters": ["x86_64"]
+        }
+      },
+      "buildOptionSet": [
+      ],
+      "targets": [
+        {
+          "name": "default"
+        }
+      ]
+    }  
+  ```
+
+### 代码文件说明
+- 所有仓颉代码均储存在`entry/src/main/cangjie`目录
+- `src/components`一些基础UI组件，参考自[QQ UI项目](https://gitcode.com/Cangjie/HarmonyOS-Examples/tree/main/QQUI)
+- `src/utils`（待补充）
+- `src/view/chat_line.cj`用来控制人和机器人对话行的UI生成，机器人对话在左边，人对话在右边。
+- `src/ability_stage.cj`仓颉插件自动生成的，大概是生命周期管理的东东，可以忽略，一般不需要做修改。
+- `src/chat.cj`使用仓颉进行AI聊天的后端组件，基本从纯后端的[AI Chat](https://gitcode.com/Cangjie/Cangjie-Examples/tree/0.53.13/AIChat)项目搬运而来。
+- `src/chat_view.cj`聊天界面UI开发，包含流和非流
+- `src/env_info.cj`环境配置相关
+- `src/main_ability`仓颉插件自动生成的，主生命周期函数，决定哪个Entry为主入口，有时候需要小改一下。
+- `src/main_view.cj`主界面UI开发，包含历史聊天会话的管理，删除，新增。
+- `src/settings.cj`设置界面UI开发
+
 ### 成果展示
 
-- 主页
+- 应用图标（由[aiappicongenerator.com](https://aiappicongenerator.com/)生成）
 
+![图标](./entry/src/main/resources/base/media/foreground.png)
+
+- 主页
 ![主页](./images/main.png)
 
 - 聊天页
 ![聊天](./images/chat.png)
 
 - 设置页
-
 ![设置页](./images/settings.png)
 
 - 对话演示
-
 ![对话演示](./images/aichat.gif)
 
 
@@ -54,4 +111,7 @@
 - 增加一个主页面，用于管理多次对话，支持点击会话框跳转聊天页面，支持会话时间和会话条数统计。
 - 支持主页面和对话页面数据持久化储存
 - 聊天界面支持会话总结功能，总结后自动添加到顶部标题页。
+- 更换新的应用图标，由[aiappicongenerator.com](https://aiappicongenerator.com/)生成
+- 设置界面，保存配置时，进行一次校验。
+- 更新应用版本号为1.1.0
 - 注：代码在Dev Studio 5.0.5.306和Cangjie Support Plugin 5.0.5.300 完成编译。
