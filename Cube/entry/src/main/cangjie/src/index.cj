@@ -60,7 +60,7 @@ class CubeFace {
 
 @Entry
 @Component
-class MyView {
+class EntryView {
     @State var data: ObservedArray<ObservedMatrix> =
         ObservedArray(Array(6, { _ => ObservedArray(Array(9, item: (F, 0))) }))
     let cube: Cube = Cube()
