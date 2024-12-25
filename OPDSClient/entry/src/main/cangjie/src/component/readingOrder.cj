@@ -1,5 +1,6 @@
 /**
  * Created on 2024/8/26
+ * 具体书页
  */
 package ohos_app_cangjie_entry.component
 // metadata.cj
@@ -12,9 +13,8 @@ protected class ReadingOrderComponent {
     var readingOrder: ReadingOrder
 
     func build() {
-        Row() {
-            Image(readingOrder.href)
-        }
+        Image(readingOrder.href).expandSafeArea(types: [SafeAreaType.SYSTEM]).transition(
+            TransitionEffect.OPACITY.animation(AnimateParam(duration: 1000, curve: Curve.Ease)))
     }
 }
 

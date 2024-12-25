@@ -12,6 +12,6 @@
 
 ## 截图
 
-|![image-20240826232548770](https://image.copur.xyz/i/2024/08/26/66cca02d56e4b.png) | ![40e4c687ad2b7fc5b8826219611a5b13](https://image.copur.xyz/i/2024/08/26/66cca02b05149.png) |![955131ae27dde37563feae818740a855](https://image.copur.xyz/i/2024/08/26/66cca02859c52.png) |
-| ------------------------ | ------------------------ | ------------------------ |
-|![image-20240826233029310](https://image.copur.xyz/i/2024/08/27/66cd80932f954.png) | ![ec917f5504c367f43b285686da2710bf](https://image.copur.xyz/i/2024/08/26/66cca0243df70.png) | ![90ffad645d94e15f92073884092e22a2](https://image.copur.xyz/i/2024/08/26/66cca05ab2832.png) |
+| ![image-20241007155435567](https://image.copur.xyz/i/2024/10/07/670394187f834.png) | ![image-20241007155637326](https://image.copur.xyz/i/2024/10/07/670394311710d.png) | ![image-20241007155657147](https://image.copur.xyz/i/2024/10/07/67039444f0afe.png) |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | -------------------------------------- |
+| ![image-20241007155732576](https://image.copur.xyz/i/2024/10/07/6703946878457.png) | ![image-20241007155811524](https://image.copur.xyz/i/2024/10/07/6703948f491f7.png) | ![e43caa8f-e3d6-4cb2-938a-cab974ddfc24.png](https://image.copur.xyz/i/2024/10/19/67138904ea737.png) |

@@ -12,39 +12,57 @@ import ohos.resource_manager.*
 import ohos_app_cangjie_entry.constants.*
 import cj_res_entry.app
 import ohos_app_cangjie_entry.models.{HomeMenuModel}
+import ohos_app_cangjie_entry.utils.{ResourceUtil, BreakpointType}
 
 @Component
 public class HomeMenu {
+    @StorageLink["currentBreakpoint"] var currentBreakpoint: String = ""
     func build() {
         Row() {
-            List() {
+            List(space: ResourceUtil.getHomeMenuListSpace().getValue(this.currentBreakpoint)) {
                 ForEach(HomeConstants.HOME_MENU_LIST, itemGeneratorFunc: {homeMenuModel: HomeMenuModel, index: Int64 =>
                     ListItem() {
-                        Column() {
+                        Column(BaseConstants.ROW_COLUMN_SPACE_THIN) {
                             Image(homeMenuModel.getIcon())
-                                .width(100.percent)
+                                .width(80.percent)
                                 .aspectRatio(1)
                                 .objectFit(ImageFit.ScaleDown)
 
                             Text(homeMenuModel.getTitle())
                                 .fontSize(@r(app.float.font_size_small))
                         }
-                        .width(20.percent)
-                        .height(HomeConstants.HOME_MENU_HEIGHT / 2)
-                        .padding(top: HomeConstants.HOME_MENU_PADDING, right: HomeConstants.HOME_MENU_PADDING,
-                                bottom: HomeConstants.HOME_MENU_PADDING, left: HomeConstants.HOME_MENU_PADDING)
+                        .width(100.percent)
+                        .height(100.percent)
+                        .justifyContent(FlexAlign.Center)
+                        .padding(@r(app.float.home_menu_item_padding))
                     }
+                    .width(ResourceUtil.getHomeMenuItemWidth().getValue(this.currentBreakpoint))
+                    .height(ResourceUtil.getHomeMenuItemHeight().getValue(this.currentBreakpoint))
+
                 })
             }
+            .lanes(ResourceUtil.getHomeMenuListLanes().getValue(this.currentBreakpoint))
             .listDirection(Axis.Horizontal) // 排列方向
             .scrollBar(BarState.Off)
             .width(100.percent)
-            .height(100.percent)
-            .lanes(2)
+            .height(
+                BreakpointType<Length>(Length(HomeConstants.HOME_MENU_HEIGHT_SM),
+                    Length(HomeConstants.HOME_MENU_HEIGHT_MD),
+                    Length(HomeConstants.HOME_MENU_HEIGHT_LG)).getValue(this.currentBreakpoint)
+            )
         }
         .width(100.percent)
-        .height(HomeConstants.HOME_MENU_HEIGHT)
-        .padding(top: BaseConstants.BASE_PADDING, right: BaseConstants.BASE_PADDING, bottom: 0, left: BaseConstants.BASE_PADDING)
-//        .backgroundColor(@r(app.color.background_primary))
+        .height(
+            BreakpointType<Length>(Length(HomeConstants.HOME_MENU_HEIGHT_SM),
+                Length(HomeConstants.HOME_MENU_HEIGHT_MD),
+                Length(HomeConstants.HOME_MENU_HEIGHT_LG)).getValue(this.currentBreakpoint)
+        )
+        .margin(
+            top: Length(HomeConstants.HOME_MENU_TOP_MARGIN)
+        )
+        .padding(
+            right:  ResourceUtil.getBasePadding().getValue(this.currentBreakpoint),
+            left:  ResourceUtil.getBasePadding().getValue(this.currentBreakpoint)
+        )
     }
 }

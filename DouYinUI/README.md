@@ -4,16 +4,17 @@
 
 ## 效果预览
 
-<img src="C:\Users\23500\Downloads\2024-08-26 20-10-29.gif" alt="2024-08-26 20-10-29" style="zoom:80%;" />
-
-
+![preview](./screenshots/preview.gif)
 
 ### 首页
-
 #### 推荐
-
-<img src="C:\Users\23500\AppData\Roaming\Typora\typora-user-images\image-20240826200558897.png" alt="image-20240826200558897" style="zoom:80%;" />
+![recommended](./screenshots/home.png)
 
 #### 评论区
+![comments](./screenshots/comment.png)
 
-<img src="C:\Users\23500\AppData\Roaming\Typora\typora-user-images\image-20240826200749261.png" alt="image-20240826200749261" style="zoom:80%;" />
+### 消息
+![message.png](./screenshots/message.png)
+
+### 我的
+![my.png](./screenshots/my.png)

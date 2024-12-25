@@ -1,5 +1,6 @@
 /**
  * Created on 2024/8/26
+ * 具体书的详情组件
  */
 package ohos_app_cangjie_entry.component
 
@@ -13,19 +14,16 @@ protected class PublicationComponent {
     func build() {
         Column {
             Image(publication.images[0].href).width(100).borderStyle(BorderStyle.Solid).borderWidth(1).borderColor(
-                0xC4CFD4).borderRadius(8)
-            Text(publication.metadata.title).fontSize(16).margin(8).fontColor(0x334155)
-        }.margin(8).onClick({
-                    evt =>
-                        Hilog.info(0, "test", "onclick: ${publication.metadata.title}")
-                        Hilog.info(0, "test", "onclick: ${publication.links.size}")
-                        for (item in publication.links){
-                            if (item.rel == "self") {
-                                Hilog.info(0, "test", "url: ${item.href}")
-                                Router.push(url: "Content", params: item.href)
-                            }
-                        }
-                })
+                @r(app.color.border)).borderRadius(8)//.transition(TransitionEffect.OPACITY)
+            Text(publication.metadata.title).fontSize(16).margin(8).fontColor(@r(app.color.primary))
+        }.margin(right: 16).onClick(
+            {
+            evt => for (item in publication.links) {
+                if (item.rel == "self") {
+                    Router.push(url: "Content", params: item.href)
+                }
+            }
+        })
     }
 }
 
@@ -54,7 +52,7 @@ protected class Publication {
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case "metadata" =>res.metadata = Metadata.fromJson(r)
+                            case "metadata" => res.metadata = Metadata.fromJson(r)
                             case "images" => res.images = Link.fromJsonArray(r)
                             case "links" => res.links = Link.fromJsonArray(r)
                             case _ => r.skip()

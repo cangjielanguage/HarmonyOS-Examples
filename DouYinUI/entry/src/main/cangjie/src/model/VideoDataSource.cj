@@ -7,7 +7,7 @@ import ohos.component.*
 import std.collection.*
 
 
-//数据懒加载数据源
+//视频数据懒加载数据源
 public class VideoDataSource <: IDataSource<VideoDataModel> {
     public VideoDataSource(let data_: ArrayList<VideoDataModel>) {}
     public var listenerOp: Option<DataChangeListener> = None
@@ -21,6 +21,11 @@ public class VideoDataSource <: IDataSource<VideoDataModel> {
 
     public func onUnregisterDataChangeListener(listener: DataChangeListener): Unit {
         listenerOp = None
+    }
+
+    public func notifyChange(): Unit {
+        let listener: DataChangeListener = listenerOp.getOrThrow()
+        listener.onDataReloaded()
     }
 
     public func totalCount(): Int64 {

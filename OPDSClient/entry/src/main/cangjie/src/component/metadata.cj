@@ -1,16 +1,16 @@
 /**
  * Created on 2024/8/24
+ * 元数据组件，展示书的标题和简介
  */
 package ohos_app_cangjie_entry.component
-// metadata.cj
 
 internal import encoding.json.stream.*
 internal import std.collection.ArrayList
-internal import ohos.{component.*, router.*,state_manage.*,base.*}
+internal import ohos.{component.*, router.*, state_manage.*, base.*}
 internal import ohos.hilog.*
 internal import cj_res_entry.app
 import ohos.state_macro_manage.*
-import  std.time.DateTime
+import std.time.DateTime
 
 @Component
 protected class MetadataComponent {
@@ -22,12 +22,13 @@ protected class MetadataComponent {
     }
     func build() {
         if (metadata.description != "") {
-            Column() {
-                //                Text(metadata.title).fontSize(20).fontWeight(FontWeight.Bold).flexGrow(1).margin(4)
-                Text(metadata.title).fontSize(20).fontColor(0x334155).fontWeight(FontWeight.Medium).margin(8)
-                Text(metadata.modified.toString("yyyy/MM/dd")).fontSize(16).fontColor(0x334155)
-                Text(metadata.description).fontSize(18).fontColor(0x334155)
-            }.backgroundColor(0xFDFDFD)
+            Column(10) {
+                Text(metadata.title).fontSize(20).fontColor(@r(app.color.primary)).fontWeight(FontWeight.Medium)
+                Text(metadata.modified.toString("yyyy/MM/dd")).fontSize(16).fontColor(@r(app.color.sub_text))
+                Text(metadata.description).fontSize(18).fontColor(@r(app.color.primary))
+            }.padding(left: 16, right: 16).transition(
+                TransitionEffect.translate(TranslateOptions(y: 20.vp)).animation(
+                AnimateParam(duration: 600, curve: Curve.Ease)))
         }
     }
 }

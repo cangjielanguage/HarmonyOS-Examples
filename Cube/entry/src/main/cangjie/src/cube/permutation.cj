@@ -1,4 +1,4 @@
-package cangjie_hmos_example.cube
+package ohos_app_cangjie_entry.cube
 
 // Permutation 可以表示一个置换序列
 // 如 [(L, 2.c), (U, -0.r)] 表示 L 面第三列和 U 面第一行之间的轮换，且前者在换到后者时需要倒置

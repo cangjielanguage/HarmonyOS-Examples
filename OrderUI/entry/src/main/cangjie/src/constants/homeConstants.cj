@@ -1,25 +1,45 @@
 /**
  * Created on 2024/8/11
  */
+
 package ohos_app_cangjie_entry.constants
 import std.collection.{ArrayList, HashMap}
-import ohos.base.CJResource
+import ohos.base.*
 import ohos.state_macro_manage.r
 import cj_res_entry.app
 import ohos_app_cangjie_entry.models.{HomeMenuModel, ShopInfoModel, ProductInfoModel}
 public class HomeConstants {
     public static let HOME_HEADER_HEIGNT: Int64  = 34
 
+    public static let HOME_HEADER_TOP_PADDING: Int64 = 10
+
 
     public static let HOME_SEARCH_GUESS: ArrayList<String> = ArrayList<String>("麻辣烫", "火锅", "胡辣汤", "包子", "红烧鱼", "冒菜")
 
+    public static let HOME_BANNER_TOP_MARGIN = 10
     public static let HOME_BANNER_HEIGHT: Int64 = 200
-    public static let HOME_BANNER_PADDING: Int64 = 20
     public static let HOME_BANNER_LIST: ArrayList<CJResource> = ArrayList<CJResource>(@r(app.media.ic_banner_1),
         @r(app.media.ic_banner_2), @r(app.media.ic_banner_3), @r(app.media.ic_banner_4), @r(app.media.ic_banner_5))
 
+    public static let HOME_MENU_TOP_MARGIN = 10
     public static let HOME_MENU_PADDING = 4
-    public static let HOME_MENU_HEIGHT = 200
+    public static let HOME_MENU_HEIGHT_SM = 200
+    public static let HOME_MENU_HEIGHT_MD = 100
+    public static let HOME_MENU_HEIGHT_LG = 100
+
+    public static let HOME_MENU_LIST_SPACE_SM: Int64 = 0
+    public static let HOME_MENU_LIST_SPACE_MD: Int64 = 36
+    public static let HOME_MENU_LIST_SPACE_LG: Int64 = 72
+
+    public static let HOME_MENU_ITEM_HEIGHT_SM: Int64 = 94
+    public static let HOME_MENU_ITEM_HEIGHT_MD: Int64 = 100
+    public static let HOME_MENU_ITEM_HEIGHT_LG: Int64 = 100
+
+    public static let HOME_MENU_ITEM_WIDTH_SM: Length = Length(20, unitType: LengthType.percent)
+    public static let HOME_MENU_ITEM_WIDTH_MD: Length = Length(94)
+    public static let HOME_MENU_ITEM_WIDTH_LG: Length = Length(94)
+
+
     public static let HOME_MENU_LIST: ArrayList<HomeMenuModel> = ArrayList<HomeMenuModel>(
         HomeMenuModel(@r(app.media.menu_1), "精选早餐"),
         HomeMenuModel(@r(app.media.menu_6), "优惠券礼包"),
@@ -33,38 +53,38 @@ public class HomeConstants {
         HomeMenuModel(@r(app.media.menu_10), "领取优惠券")
     )
 
-    public static let HOME_SHOP_RECOMMEND_HEIGHT = 140
+    public static let HOME_SHOP_RECOMMEND_HEIGHT = 120
     // 附近商家
     public static let NEARBY_SHOP_LIST: ArrayList<ShopInfoModel> = ArrayList<ShopInfoModel>(
-        ShopInfoModel(@r(app.media.shop_logo_1), "河北饭店", "5.0", 300, ArrayList<String>("优选商家")),
-        ShopInfoModel(@r(app.media.shop_logo_2), "山西饭店", "4.9", 400, ArrayList<String>("精品商家")),
-        ShopInfoModel(@r(app.media.shop_logo_3), "辽宁饭店", "4.8", 500, ArrayList<String>("秒杀商家")),
-        ShopInfoModel(@r(app.media.shop_logo_4), "吉林饭店", "5.0", 300, ArrayList<String>("优选商家")),
-        ShopInfoModel(@r(app.media.shop_logo_5), "黑龙江饭店", "4.9", 400, ArrayList<String>("精品商家")),
-        ShopInfoModel(@r(app.media.shop_logo_6), "江苏饭店", "4.8", 500, ArrayList<String>("秒杀商家"))
+        ShopInfoModel(1, @r(app.media.shop_logo_1), "河北饭店", "5.0", 300, ArrayList<String>("优选商家")),
+        ShopInfoModel(2, @r(app.media.shop_logo_2), "山西饭店", "4.9", 400, ArrayList<String>("精品商家")),
+        ShopInfoModel(3, @r(app.media.shop_logo_3), "辽宁饭店", "4.8", 500, ArrayList<String>("秒杀商家")),
+        ShopInfoModel(4, @r(app.media.shop_logo_4), "吉林饭店", "5.0", 300, ArrayList<String>("优选商家")),
+        ShopInfoModel(5, @r(app.media.shop_logo_5), "黑龙江饭店", "4.9", 400, ArrayList<String>("精品商家")),
+        ShopInfoModel(6, @r(app.media.shop_logo_6), "江苏饭店", "4.8", 500, ArrayList<String>("秒杀商家"))
     )
     // 优惠商家
     public static let DISCOUNT_SHOP_LIST: ArrayList<ShopInfoModel> = ArrayList<ShopInfoModel>(
-        ShopInfoModel(@r(app.media.shop_logo_7), "浙江饭店", "5.0", 300, ArrayList<String>("优选商家")),
-        ShopInfoModel(@r(app.media.shop_logo_8), "安徽饭店", "4.9", 400, ArrayList<String>("精品商家")),
-        ShopInfoModel(@r(app.media.shop_logo_9), "福建饭店", "4.8", 500, ArrayList<String>("秒杀商家")),
-        ShopInfoModel(@r(app.media.shop_logo_10), "江西饭店", "5.0", 300, ArrayList<String>("优选商家"))
+        ShopInfoModel(7, @r(app.media.shop_logo_7), "浙江饭店", "5.0", 300, ArrayList<String>("优选商家")),
+        ShopInfoModel(8, @r(app.media.shop_logo_8), "安徽饭店", "4.9", 400, ArrayList<String>("精品商家")),
+        ShopInfoModel(9, @r(app.media.shop_logo_9), "福建饭店", "4.8", 500, ArrayList<String>("秒杀商家")),
+        ShopInfoModel(10, @r(app.media.shop_logo_10), "江西饭店", "5.0", 300, ArrayList<String>("优选商家"))
     )
     // 优惠商家
     public static let SECKILL_SHOP_LIST: ArrayList<ShopInfoModel> = ArrayList<ShopInfoModel>(
-        ShopInfoModel(@r(app.media.shop_logo_11), "山东饭店", "5.0", 300, ArrayList<String>("优选商家")),
-        ShopInfoModel(@r(app.media.shop_logo_12), "河南饭店", "4.9", 400, ArrayList<String>("精品商家")),
-        ShopInfoModel(@r(app.media.shop_logo_13), "湖北饭店", "4.8", 500, ArrayList<String>("秒杀商家")),
-        ShopInfoModel(@r(app.media.shop_logo_14), "湖南饭店", "5.0", 300, ArrayList<String>("优选商家"))
+        ShopInfoModel(11, @r(app.media.shop_logo_11), "山东饭店", "5.0", 300, ArrayList<String>("优选商家")),
+        ShopInfoModel(12, @r(app.media.shop_logo_12), "河南饭店", "4.9", 400, ArrayList<String>("精品商家")),
+        ShopInfoModel(13, @r(app.media.shop_logo_13), "湖北饭店", "4.8", 500, ArrayList<String>("秒杀商家")),
+        ShopInfoModel(14, @r(app.media.shop_logo_14), "湖南饭店", "5.0", 300, ArrayList<String>("优选商家"))
     )
     // 新品商家
     public static let NEW_SHOP_LIST: ArrayList<ShopInfoModel> = ArrayList<ShopInfoModel>(
-        ShopInfoModel(@r(app.media.shop_logo_15), "广东饭店", "5.0", 300, ArrayList<String>("优选商家")),
-        ShopInfoModel(@r(app.media.shop_logo_16), "海南饭店", "4.9", 400, ArrayList<String>("精品商家")),
-        ShopInfoModel(@r(app.media.shop_logo_17), "四川饭店", "4.8", 500, ArrayList<String>("秒杀商家")),
-        ShopInfoModel(@r(app.media.shop_logo_18), "贵州饭店", "5.0", 300, ArrayList<String>("优选商家")),
-        ShopInfoModel(@r(app.media.shop_logo_19), "云南饭店", "4.9", 400, ArrayList<String>("精品商家")),
-        ShopInfoModel(@r(app.media.shop_logo_20), "陕西饭店", "4.8", 500, ArrayList<String>("秒杀商家"))
+        ShopInfoModel(15, @r(app.media.shop_logo_15), "广东饭店", "5.0", 300, ArrayList<String>("优选商家")),
+        ShopInfoModel(16, @r(app.media.shop_logo_16), "海南饭店", "4.9", 400, ArrayList<String>("精品商家")),
+        ShopInfoModel(17, @r(app.media.shop_logo_17), "四川饭店", "4.8", 500, ArrayList<String>("秒杀商家")),
+        ShopInfoModel(18, @r(app.media.shop_logo_18), "贵州饭店", "5.0", 300, ArrayList<String>("优选商家")),
+        ShopInfoModel(19, @r(app.media.shop_logo_19), "云南饭店", "4.9", 400, ArrayList<String>("精品商家")),
+        ShopInfoModel(20, @r(app.media.shop_logo_20), "陕西饭店", "4.8", 500, ArrayList<String>("秒杀商家"))
     )
 //    嗨吃汉堡 food_hamburg_
 //    米面套餐 food_rice_
@@ -131,29 +151,29 @@ public class HomeConstants {
 
     // 商家信息，HashMap
     public static let SHOP_INFO_MAP: HashMap<Int64, ShopInfoModel> = HashMap<Int64, ShopInfoModel>([
-        (1, ShopInfoModel(@r(app.media.shop_logo_1), "河北饭店", "5.0", 300, ArrayList<String>("优选商家"), HomeConstants.FOOD_CAKE_LIST)),
-        (2, ShopInfoModel(@r(app.media.shop_logo_2), "山西饭店", "4.9", 400, ArrayList<String>("精品商家","优选商家"), HomeConstants.FOOD_HAMBURG_LIST)),
-        (3, ShopInfoModel(@r(app.media.shop_logo_3), "辽宁饭店", "4.8", 500, ArrayList<String>("秒杀商家"), HomeConstants.FOOD_RICE_LIST)),
-        (4, ShopInfoModel(@r(app.media.shop_logo_4), "吉林饭店", "5.0", 300, ArrayList<String>("优选商家"), HomeConstants.FOOD_DISH_LIST)),
-        (5, ShopInfoModel(@r(app.media.shop_logo_5), "黑龙江饭店", "4.9", 400, ArrayList<String>("精品商家","优选商家"), HomeConstants.FOOD_PACKAGE_LIST)),
-        (6, ShopInfoModel(@r(app.media.shop_logo_6), "江苏饭店", "4.8", 500, ArrayList<String>("秒杀商家"), HomeConstants.FOOD_CONGEE_LIST)),
-        (7, ShopInfoModel(@r(app.media.shop_logo_7), "浙江饭店", "5.0", 300, ArrayList<String>("优选商家"), HomeConstants.FOOD_FRUIT_LIST)),
-        (8, ShopInfoModel(@r(app.media.shop_logo_8), "安徽饭店", "4.9", 400, ArrayList<String>("精品商家"), HomeConstants.FOOD_CAKE_LIST)),
-        (9, ShopInfoModel(@r(app.media.shop_logo_9), "福建饭店", "4.8", 500, ArrayList<String>("秒杀商家"), HomeConstants.FOOD_HAMBURG_LIST)),
-        (10, ShopInfoModel(@r(app.media.shop_logo_10), "江西饭店", "5.0", 300, ArrayList<String>("优选商家"), HomeConstants.FOOD_RICE_LIST)),
-        (11, ShopInfoModel(@r(app.media.shop_logo_11), "山东饭店", "5.0", 300, ArrayList<String>("优选商家"), HomeConstants.FOOD_DISH_LIST)),
-        (12, ShopInfoModel(@r(app.media.shop_logo_12), "河南饭店", "4.9", 400, ArrayList<String>("精品商家"), HomeConstants.FOOD_PACKAGE_LIST)),
-        (13, ShopInfoModel(@r(app.media.shop_logo_13), "湖北饭店", "4.8", 500, ArrayList<String>("秒杀商家"), HomeConstants.FOOD_CONGEE_LIST)),
-        (14, ShopInfoModel(@r(app.media.shop_logo_14), "湖南饭店", "5.0", 300, ArrayList<String>("优选商家"), HomeConstants.FOOD_FRUIT_LIST)),
-        (15, ShopInfoModel(@r(app.media.shop_logo_15), "广东饭店", "5.0", 300, ArrayList<String>("优选商家"), HomeConstants.FOOD_CAKE_LIST)),
-        (16, ShopInfoModel(@r(app.media.shop_logo_16), "海南饭店", "4.9", 400, ArrayList<String>("精品商家","优选商家"), HomeConstants.FOOD_HAMBURG_LIST)),
-        (17, ShopInfoModel(@r(app.media.shop_logo_17), "四川饭店", "4.8", 500, ArrayList<String>("秒杀商家"), HomeConstants.FOOD_RICE_LIST)),
-        (18, ShopInfoModel(@r(app.media.shop_logo_18), "贵州饭店", "5.0", 300, ArrayList<String>("优选商家"), HomeConstants.FOOD_DISH_LIST)),
-        (19, ShopInfoModel(@r(app.media.shop_logo_19), "云南饭店", "4.9", 400, ArrayList<String>("精品商家"), HomeConstants.FOOD_PACKAGE_LIST)),
-        (20, ShopInfoModel(@r(app.media.shop_logo_20), "陕西饭店", "4.8", 500, ArrayList<String>("秒杀商家"), HomeConstants.FOOD_CONGEE_LIST)),
-        (21, ShopInfoModel(@r(app.media.shop_logo_21), "甘肃饭店", "5.0", 500, ArrayList<String>("秒杀商家"), HomeConstants.FOOD_FRUIT_LIST)),
-        (22, ShopInfoModel(@r(app.media.shop_logo_22), "青海饭店", "4.9", 500, ArrayList<String>("秒杀商家"), HomeConstants.FOOD_CAKE_LIST)),
-        (23, ShopInfoModel(@r(app.media.shop_logo_23), "台湾饭店", "4.8", 500, ArrayList<String>("秒杀商家"), HomeConstants.FOOD_HAMBURG_LIST))
+        (1, ShopInfoModel(1,@r(app.media.shop_logo_1), "河北饭店", "5.0", 300, ArrayList<String>("优选商家"), HomeConstants.FOOD_CAKE_LIST)),
+        (2, ShopInfoModel(2,@r(app.media.shop_logo_2), "山西饭店", "4.9", 400, ArrayList<String>("精品商家","优选商家"), HomeConstants.FOOD_HAMBURG_LIST)),
+        (3, ShopInfoModel(3, @r(app.media.shop_logo_3), "辽宁饭店", "4.8", 500, ArrayList<String>("秒杀商家"), HomeConstants.FOOD_RICE_LIST)),
+        (4, ShopInfoModel(4, @r(app.media.shop_logo_4), "吉林饭店", "5.0", 300, ArrayList<String>("优选商家"), HomeConstants.FOOD_DISH_LIST)),
+        (5, ShopInfoModel(5, @r(app.media.shop_logo_5), "黑龙江饭店", "4.9", 400, ArrayList<String>("精品商家","优选商家"), HomeConstants.FOOD_PACKAGE_LIST)),
+        (6, ShopInfoModel(6, @r(app.media.shop_logo_6), "江苏饭店", "4.8", 500, ArrayList<String>("秒杀商家"), HomeConstants.FOOD_CONGEE_LIST)),
+        (7, ShopInfoModel(7, @r(app.media.shop_logo_7), "浙江饭店", "5.0", 300, ArrayList<String>("优选商家"), HomeConstants.FOOD_FRUIT_LIST)),
+        (8, ShopInfoModel(8, @r(app.media.shop_logo_8), "安徽饭店", "4.9", 400, ArrayList<String>("精品商家"), HomeConstants.FOOD_CAKE_LIST)),
+        (9, ShopInfoModel(9, @r(app.media.shop_logo_9), "福建饭店", "4.8", 500, ArrayList<String>("秒杀商家"), HomeConstants.FOOD_HAMBURG_LIST)),
+        (10, ShopInfoModel(10, @r(app.media.shop_logo_10), "江西饭店", "5.0", 300, ArrayList<String>("优选商家"), HomeConstants.FOOD_RICE_LIST)),
+        (11, ShopInfoModel(11, @r(app.media.shop_logo_11), "山东饭店", "5.0", 300, ArrayList<String>("优选商家"), HomeConstants.FOOD_DISH_LIST)),
+        (12, ShopInfoModel(12, @r(app.media.shop_logo_12), "河南饭店", "4.9", 400, ArrayList<String>("精品商家"), HomeConstants.FOOD_PACKAGE_LIST)),
+        (13, ShopInfoModel(13, @r(app.media.shop_logo_13), "湖北饭店", "4.8", 500, ArrayList<String>("秒杀商家"), HomeConstants.FOOD_CONGEE_LIST)),
+        (14, ShopInfoModel(14, @r(app.media.shop_logo_14), "湖南饭店", "5.0", 300, ArrayList<String>("优选商家"), HomeConstants.FOOD_FRUIT_LIST)),
+        (15, ShopInfoModel(15, @r(app.media.shop_logo_15), "广东饭店", "5.0", 300, ArrayList<String>("优选商家"), HomeConstants.FOOD_CAKE_LIST)),
+        (16, ShopInfoModel(16, @r(app.media.shop_logo_16), "海南饭店", "4.9", 400, ArrayList<String>("精品商家","优选商家"), HomeConstants.FOOD_HAMBURG_LIST)),
+        (17, ShopInfoModel(17, @r(app.media.shop_logo_17), "四川饭店", "4.8", 500, ArrayList<String>("秒杀商家"), HomeConstants.FOOD_RICE_LIST)),
+        (18, ShopInfoModel(18, @r(app.media.shop_logo_18), "贵州饭店", "5.0", 300, ArrayList<String>("优选商家"), HomeConstants.FOOD_DISH_LIST)),
+        (19, ShopInfoModel(19, @r(app.media.shop_logo_19), "云南饭店", "4.9", 400, ArrayList<String>("精品商家"), HomeConstants.FOOD_PACKAGE_LIST)),
+        (20, ShopInfoModel(20, @r(app.media.shop_logo_20), "陕西饭店", "4.8", 500, ArrayList<String>("秒杀商家"), HomeConstants.FOOD_CONGEE_LIST)),
+        (21, ShopInfoModel(21, @r(app.media.shop_logo_21), "甘肃饭店", "5.0", 500, ArrayList<String>("秒杀商家"), HomeConstants.FOOD_FRUIT_LIST)),
+        (22, ShopInfoModel(22, @r(app.media.shop_logo_22), "青海饭店", "4.9", 500, ArrayList<String>("秒杀商家"), HomeConstants.FOOD_CAKE_LIST)),
+        (23, ShopInfoModel(23, @r(app.media.shop_logo_23), "台湾饭店", "4.8", 500, ArrayList<String>("秒杀商家"), HomeConstants.FOOD_HAMBURG_LIST))
     ])
 
 

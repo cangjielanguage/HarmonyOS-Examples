@@ -10,24 +10,29 @@ import ohos.state_macro_manage.*
 import ohos.resource_manager.*
 import ohos_app_cangjie_entry.constants.*
 import cj_res_entry.app
+import ohos_app_cangjie_entry.utils.ResourceUtil
 
 @Component
 public class HomeBanner {
+
+    @StorageLink["currentBreakpoint"] var currentBreakpoint: String = ""
+    
     func build() {
         Row() {
             Swiper() {
-                ForEach(HomeConstants.HOME_BANNER_LIST, itemGeneratorFunc: {item: CJResource, _: Int64 =>
+                ForEach(HomeConstants.HOME_BANNER_LIST, itemGeneratorFunc: {item: CJResource, index: Int64 =>
                     Image(item)
                         .height(100.percent)
                         .width(100.percent)
                 })
             }
+            .displayCount(ResourceUtil.getHomeBannerShowNumber().getValue(this.currentBreakpoint))
+            .itemSpace(Length(BaseConstants.SWIPER_SPACE_NORMAL))
             .cachedCount(2)
             .autoPlay(true)
             .interval(4000)
             .loop(true)
             .duration(1000)
-            .itemSpace(0)
             .curve(Curve.Linear)
             .vertical(false)
             .indicator(true)
@@ -35,8 +40,12 @@ public class HomeBanner {
         }
         .width(100.percent)
         .height(HomeConstants.HOME_BANNER_HEIGHT)
-        .padding(top: BaseConstants.BASE_PADDING, right: HomeConstants.HOME_BANNER_PADDING,
-            bottom: 0, left: HomeConstants.HOME_BANNER_PADDING)
-//        .backgroundColor(@r(app.color.background_primary))
+        .margin(
+            top: Length(HomeConstants.HOME_BANNER_TOP_MARGIN)
+        )
+        .padding(
+            right:  ResourceUtil.getBasePadding().getValue(this.currentBreakpoint),
+            left:  ResourceUtil.getBasePadding().getValue(this.currentBreakpoint)
+        )
     }
 }

@@ -14,10 +14,10 @@ import ohos_app_cangjie_entry.constants.*
 @Component
 public class HomePosition {
     func build() {
-        Row(BaseConstants.ROW_SPACE_4) {
+        Row(BaseConstants.ROW_COLUMN_SPACE_THIN) {
             Image(@r(app.media.ic_position))
-                .width(@r(app.float.icon_width_two))
-                .height(@r(app.float.icon_height_two))
+                .width(@r(app.float.icon_width_large))
+                .height(@r(app.float.icon_height_large))
 
             Text(BaseConstants.POSITION)
                 .textAlign(TextAlign.Center)
@@ -26,8 +26,8 @@ public class HomePosition {
                 .height(100.percent)
 
             Image(@r(app.media.ic_down_arrow))
-                .width(@r(app.float.icon_width_one))
-                .height(@r(app.float.icon_height_one))
+                .width(@r(app.float.icon_width_small))
+                .height(@r(app.float.icon_height_small))
         }
         .alignItems(VerticalAlign.Center)
         .justifyContent(FlexAlign.Start)

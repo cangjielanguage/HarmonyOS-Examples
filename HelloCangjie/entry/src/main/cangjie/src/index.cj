@@ -13,6 +13,7 @@ internal import ohos.component.CJEntry
 internal import ohos.component.loadNativeView
 internal import ohos.state_manage.SubscriberManager
 internal import ohos.state_manage.ObservedProperty
+internal import ohos.state_manage.LocalStorage
 import ohos.state_macro_manage.Entry
 import ohos.state_macro_manage.Component
 import ohos.state_macro_manage.State
@@ -23,7 +24,7 @@ import std.random.*
 
 @Entry
 @Component
-class MyView {
+class EntryView {
     let random = Random()
     let unicode = ArrayList<Rune>(2000) { i =>
         Rune(0x4E00 + Random().nextUInt32(0x9FFF - 0x4E00))
