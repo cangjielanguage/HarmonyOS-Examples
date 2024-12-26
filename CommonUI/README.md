@@ -32,6 +32,6 @@
 
 ### 适配版本
 
-- DevEco: 5.0.3.427
-- Cangjie: 0.53.4
-- HarmonyOS Next Beta: 3.0.0.31
+- DevEco: 5.0.5.300
+- Cangjie: 0.53.15
+- HarmonyOS Next: 5.0.0.112
