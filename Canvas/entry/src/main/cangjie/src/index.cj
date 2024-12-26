@@ -27,9 +27,7 @@ import ohos_app_cangjie_entry.card.*
 
 @Entry
 @Component
-class MyView {
-    //    @State
-    //    var message: String = "Hello Cangjie"
+class EntryView {
     @State
     var angle: Float64 = 10.0 //牌旋转角度间隔
     @State

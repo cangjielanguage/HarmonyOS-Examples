@@ -4,7 +4,6 @@ internal import ohos.base.AppLog
 internal import ohos.ability.AbilityStage
 internal import ohos.ability.LaunchReason
 internal import cj_res_entry.app
-import ohos_app_cangjie_entry.card.*
 
 class MainAbility <: Ability {
     public init() {
@@ -22,6 +21,6 @@ class MainAbility <: Ability {
 
     public override func onWindowStageCreate(windowStage: WindowStage): Unit {
         AppLog.info("MainAbility onWindowStageCreate.")
-        windowStage.loadContent("MyView")
+        windowStage.loadContent("EntryView")
     }
 }
