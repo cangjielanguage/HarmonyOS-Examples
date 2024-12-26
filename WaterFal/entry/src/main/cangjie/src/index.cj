@@ -28,8 +28,8 @@ class IndexView {
 
     func onScroll(e: OffsetResult) {
         if (let None <- this.timer) {
+            nativeLog("scrolled y: ${e.yOffset}")
             if (e.yOffset >= 180.0) {
-                nativeLog("scrolled y: ${e.yOffset}")
                 this.eventBus.emit("scrolled")
                 this.timer = Timer.after(Duration.millisecond * 300, this.clearTimer)
             }
