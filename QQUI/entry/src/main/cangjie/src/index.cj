@@ -14,7 +14,6 @@ import ohos_app_cangjie_entry.components.chat.ChatList
 import ohos_app_cangjie_entry.components.friend.FriendList
 import ohos_app_cangjie_entry.components.dynamic.DynamicList
 
-
 @Entry
 @Component
 class IndexView {
