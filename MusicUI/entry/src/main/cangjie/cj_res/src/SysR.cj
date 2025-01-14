@@ -765,6 +765,22 @@ public class SysColor {
     public let dialog_inner_border_color = 125833690
     public let toast_outer_border_color = 125833696
     public let toast_inner_border_color = 125833698
+    public let indexer_pressed_bg_color = 125833722
+    public let indexer_selected_bg_color = 125833723
+    public let glass_material_outline_primary = 125833938
+    public let glass_material_outline_secondary = 125833939
+    public let glass_material_mask_primary = 125833940
+    public let glass_material_mask_secondary = 125833941
+    public let button_background_color_transparent = 125834003
+    public let window_outline_color = 125834007
+    public let window_border_color = 125834008
+    public let comp_outline_color = 125834009
+    public let comp_border_color = 125834010
+    public let ohos_id_dialog_mask_color_end_dark = 125834222
+    public let navigation_drag_bar_item_default = 125834256
+    public let navigation_drag_bar_active = 125834257
+    public let navigation_divider_light_blue_active = 125834258
+    public let navigation_divider_dark_blue_active = 125834259
 }
 
 public class SysFloat {
@@ -1651,13 +1667,6 @@ public class SysFloat {
     public let sidebarcontainer_width = 125833507
     public let dialog_title_max_scale_aging = 125833508
     public let dialog_default_scale_aging = 125833509
-    public let list_container_height_level1 = 125833511
-    public let list_container_height_level2 = 125833512
-    public let list_container_height_level3 = 125833513
-    public let list_container_height_level4 = 125833514
-    public let list_container_height_level5 = 125833515
-    public let list_container_height_level6 = 125833516
-    public let list_container_height_level7 = 125833517
     public let dialog_content_max_scale_aging = 125833520
     public let dialog_content_landscape_max_scale_aging = 125833521
     public let dialog_button_max_scale_aging = 125833522
@@ -1701,6 +1710,10 @@ public class SysFloat {
     public let menu_border_radius_token = 125833738
     public let inner_border_radius_token = 125833739
     public let sub_tab_bar_third_large_font_size_scale = 125833933
+    public let window_radius_small = 125834002
+    public let window_shadow_config = 125834004
+    public let window_outline_width = 125834005
+    public let window_border_width = 125834006
 }
 
 public class SysString {
@@ -1912,9 +1925,80 @@ public class SysString {
     public let textfield_accessibility_show_password = 125833526
     public let textfield_accessibility_hide_password = 125833527
     public let ohos_toolbar_more = 125833704
+    public let slider_accessibility_selected = 125833934
+    public let slider_accessibility_unselected = 125833935
+    public let slider_accessibility_unselectedDesc = 125833936
+    public let slider_accessibility_disabledDesc = 125833937
+    public let general_confirm = 125833942
+    public let general_last_step = 125833943
+    public let general_next_step = 125833944
+    public let last_updated_time = 125833945
+    public let general_refresh = 125833946
+    public let general_copy = 125833947
+    public let general_cut = 125833948
+    public let general_select_all = 125833949
+    public let general_translate = 125833950
+    public let general_share = 125833951
+    public let general_search = 125833952
+    public let general_open = 125833953
+    public let general_close = 125833954
+    public let general_start = 125833955
+    public let general_skip = 125833956
+    public let general_maximized_display = 125833957
+    public let general_exit_maximized_display = 125833958
+    public let general_full_screen_display = 125833959
+    public let general_exit_full_screen_display = 125833960
+    public let general_window_left_screen = 125833961
+    public let general_window_right_screen = 125833962
+    public let general_text_clock_week = 125833963
+    public let general_display_lunar_calendar = 125833964
+    public let general_calendar_week = 125833965
+    public let general_year = 125833966
+    public let general_month = 125833967
+    public let general_day = 125833968
+    public let general_pre_month = 125833969
+    public let general_pre_year = 125833970
+    public let general_next_year = 125833971
+    public let general_next_month = 125833972
+    public let general_today = 125833973
+    public let pass_point = 125833974
+    public let general_paste = 125833975
+    public let general_cancel = 125833976
+    public let general_more = 125833977
+    public let stepper_back = 125833978
+    public let stepper_next = 125833979
+    public let res_writting_tool_bundle_name = 125833980
+    public let res_writting_tool_ability_name = 125833981
+    public let textfield_show_password = 125833988
+    public let textfield_hide_password = 125833989
+    public let textfield_show_password_button = 125833990
+    public let textfield_hide_password_button = 125833991
+    public let textfield_has_showed_password = 125833992
+    public let textfield_has_hidden_password = 125833993
+    public let ai_write_menu_name = 125833994
+    public let calendar_picker_mon = 125833995
+    public let calendar_picker_tue = 125833996
+    public let calendar_picker_wed = 125833997
+    public let calendar_picker_thu = 125833998
+    public let calendar_picker_fri = 125833999
+    public let calendar_picker_sat = 125834000
+    public let calendar_picker_sun = 125834001
     public let save_button_description_export_to_gallery = 125834011
     public let save_button_description_quick_save_to_gallery = 125834012
     public let save_button_description_quick_resave_to_gallery = 125834013
+    public let textfield_accessibility_clear = 125834014
+    public let ohos_lab_short_term_write_imagevideo = 125834220
+    public let ohos_desc_short_term_write_imagevideo = 125834221
+    public let ohos_id_notification_restore_volume_tittle = 125834223
+    public let ohos_id_notification_restore_volume_context = 125834224
+    public let ohos_id_notification_restore_volume_button = 125834225
+    public let ohos_id_notification_increase_volume_tittle = 125834226
+    public let ohos_id_notification_increase_volume_context = 125834227
+    public let ohos_id_notification_increase_volume_button = 125834228
+    public let res_writting_tool_is_support = 125834230
+    public let delete_used_for_accessibility_text = 125834251
+    public let ohos_lab_custom_screen_capture = 125834269
+    public let ohos_desc_custom_screen_capture = 125834270
 }
 
 public class SysMedia {
@@ -2019,6 +2103,13 @@ public class SysMedia {
     public let clone_app_badge_4 = 125833503
     public let clone_app_badge_5 = 125833504
     public let ic_public_worldclock_filled = 125833519
+    public let ic_public_ai_write = 125833982
+    public let Copy_Drag = 125833983
+    public let Copy_One_Drag = 125833984
+    public let Forbid_Drag = 125833985
+    public let Forbid_One_Drag = 125833986
+    public let Move_Drag = 125833987
+    public let safe_volume_notification_icon = 125834229
 }
 
 public class sys {
