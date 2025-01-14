@@ -1,25 +1,11 @@
 {
   "app": {
-    "signingConfigs": [
-      {
-        "name": "default",
-        "type": "HarmonyOS",
-        "material": {
-          "certpath": "/Users/kelin/.ohos/config/default_ElectricQuantity_5ZZYkgpmj_jxvxjdQvcy3sFfQlTQZTskTcJGRh61Hao=.cer",
-          "storePassword": "0000001BD17348530E01DC7E0BD4BDC9FE3B88AF03BE01F597981BAF329C7A14943859EF4AF9A2F56B93E3",
-          "keyAlias": "debugKey",
-          "keyPassword": "0000001B03D364CBA381E8395FE583B49C22618BA4AACC1BA203F5445BA918E3F6E27E6AE299D10B53DB30",
-          "profile": "/Users/kelin/.ohos/config/default_ElectricQuantity_5ZZYkgpmj_jxvxjdQvcy3sFfQlTQZTskTcJGRh61Hao=.p7b",
-          "signAlg": "SHA256withECDSA",
-          "storeFile": "/Users/kelin/.ohos/config/default_ElectricQuantity_5ZZYkgpmj_jxvxjdQvcy3sFfQlTQZTskTcJGRh61Hao=.p12"
-        }
-      }
-    ],
+    "signingConfigs": [],
     "products": [
       {
         "name": "default",
         "signingConfig": "default",
-        "compatibleSdkVersion": "5.0.0(12)",
+        "compatibleSdkVersion": "5.0.1(13)",
         "runtimeOS": "HarmonyOS",
         "buildOption": {
           "strictMode": {
