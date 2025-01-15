@@ -1,34 +1,30 @@
 {
   "app": {
+    "signingConfigs": [],
     "products": [
       {
         "name": "default",
         "signingConfig": "default",
         "compatibleSdkVersion": "5.0.1(13)",
-        "runtimeOS": "HarmonyOS"
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          },
+          "cangjieOptions": {
+            "path": "./src/main/cangjie/cjpm.toml",
+            "abiFilters": ["arm64-v8a", "x86_64"]
+          }
+        }
       }
     ],
     "buildModeSet": [
       {
-        "name": "debug"
+        "name": "debug",
       },
       {
         "name": "release"
-      }
-    ],
-    "signingConfigs": [
-      {
-        "name": "default",
-        "type": "HarmonyOS",
-        "material": {
-          "certpath": "C:\\Users\\zyq\\.ohos\\config\\default_SimpleDraw_bvmENTHimnQQwIET0rMidQjl-sWZwRTikD9mjWkmYjE=.cer",
-          "storePassword": "0000001ACA0EEAAA1FE11AC0F1A5AD632B1D79674005ACB399C6F106D7EEA8066FBDCDB88984FFEB757B",
-          "keyAlias": "debugKey",
-          "keyPassword": "0000001AE8EB6C96285A6A84CB5BC7E2DCA3D186A06F992F3C8C2548BAA609370A1CAD7B2F594EABAB0A",
-          "profile": "C:\\Users\\zyq\\.ohos\\config\\default_SimpleDraw_bvmENTHimnQQwIET0rMidQjl-sWZwRTikD9mjWkmYjE=.p7b",
-          "signAlg": "SHA256withECDSA",
-          "storeFile": "C:\\Users\\zyq\\.ohos\\config\\default_SimpleDraw_bvmENTHimnQQwIET0rMidQjl-sWZwRTikD9mjWkmYjE=.p12"
-        }
       }
     ]
   },
