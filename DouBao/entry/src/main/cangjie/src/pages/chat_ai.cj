@@ -18,8 +18,7 @@ extend Client {
     {
       "model": "deepseek-chat",
       "messages": [
-        {"role": "system", "content": "你是我的全能助手，你的名字叫仓宝"},
-        {"role": "user", "content": "${question}"}
+        ${question}
       ],
       "stream": false
     }
@@ -33,7 +32,7 @@ extend Client {
       .build()
     let response = this.send(request)
     let text = StringReader(response.body).readToEnd()
-    return parse(text) + '\n'
+    return parse(text)
   }
 }
 

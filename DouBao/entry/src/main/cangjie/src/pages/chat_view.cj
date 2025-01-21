@@ -23,7 +23,7 @@ import net.http.*
 import net.tls.*
 import encoding.json.*
 import std.console.Console
-
+import encoding.json.stream.*
 @Entry
 @Component
 public class ChatView {
@@ -43,6 +43,12 @@ public class ChatView {
 
   // 消息列表
   @State var msgList: ArrayList<Message> = ArrayList<Message>([])
+
+  @State var msgss: StringBuilder =  StringBuilder("""
+    {"role": "system", "content": "你是我的全能助手，你的名字叫仓宝"}
+  """)
+
+  @State var answ: String = ""
 
   // 底部各个图标的大小
   let bottomIconSize = 30
@@ -64,6 +70,18 @@ public class ChatView {
     this.currentChat = CURRENT_CHAT.get()
     this.msgList = ArrayList<Message>(this.currentChat.msgs)
     this.msgDataSource = GeneralDataSource<Message>(msgList)
+    var role: String= ""
+    for (x in msgList) {
+      if (x.userId==1) {
+        role = "user"
+      } else {
+        role = "system"
+      }
+      var m = """
+        , {"role": "${role}", "content": "${x.content}"}
+      """
+      this.msgss.append(m)
+    }
   }
 
   // 回退的按钮点击
@@ -150,18 +168,25 @@ public class ChatView {
               return
             }
             let time = DateTime.now().toString('yyyy-MM-dd HH:mm:ss')
-            msgDataSource.append(Message(ix, 1, time,message))
-            ix = ix + 1
-            let question = message
+            msgDataSource.append(Message(this.ix, 1, time,message))
+            this.ix = this.ix + 1
+            var question ="""
+              , {"role": "user", "content": "${message}"}
+            """
+            this.msgss.append(question)
             spawn {
-              let text = client.chat(question)
+              let text = client.chat(msgss.toString())
               let time = DateTime.now().toString('yyyy-MM-dd HH:mm:ss')
-              let answer = Message(ix, targetUser.id, time,text)
-              ix = ix + 1
+              let answer = Message(this.ix, targetUser.id, time,text)
+              this.ix = this.ix + 1
+              this.answ = """
+                , {"role": "system", "content": "${text}"}
+              """
               spawn(Main) {
                 msgDataSource.append(answer)
               }
             }
+            this.msgss.append(this.answ)
             msgDataSource.notifyChange()
             message = ''
           }
