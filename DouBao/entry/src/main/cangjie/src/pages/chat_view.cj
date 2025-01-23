@@ -2,7 +2,6 @@
  * Created on 2024/8/26
  */
 package ohos_app_cangjie_entry.pages
-
 import ohos.base.*
 import ohos.component.*
 import ohos.state_manage.*
@@ -24,10 +23,42 @@ import net.tls.*
 import encoding.json.*
 import std.console.Console
 import encoding.json.stream.*
+import ohos.hilog.*
+
+const DEEPSEEK_API_KEY = 'sk-00ec69e9df0e49389215c2b37063f67a' // 示例自带的密钥可能失效
+extend Client {
+  func chat(question: String) {
+    let info = """
+    {
+      "model": "deepseek-chat",
+      "messages": [
+        ${question}
+      ],
+      "stream": true
+    }
+    """
+    let request = HttpRequestBuilder()
+      .url('https://api.deepseek.com/chat/completions')
+      .header('Authorization', 'Bearer ${DEEPSEEK_API_KEY}')
+      .header('Content-Type', 'application/json')
+      .header("Accept", "text/event-stream")
+      .body(info)
+      .readTimeout(Duration.second * 5)
+      .post()
+      .build()
+    var response = this.send(request)
+    return response
+  }
+}
+
 @Entry
 @Component
 public class ChatView {
-  @State var ix: Int64 = 100
+  @State var index: Int64 = 0
+
+  @State var resTexts: String = ''
+
+  @State var msgIndex: Int64 = 100
 
   @State var message: String = ''
 
@@ -44,7 +75,7 @@ public class ChatView {
   // 消息列表
   @State var msgList: ArrayList<Message> = ArrayList<Message>([])
 
-  @State var msgss: StringBuilder =  StringBuilder("""
+  @State var messages: StringBuilder =  StringBuilder("""
     {"role": "system", "content": "你是我的全能助手，你的名字叫仓宝"}
   """)
 
@@ -71,16 +102,16 @@ public class ChatView {
     this.msgList = ArrayList<Message>(this.currentChat.msgs)
     this.msgDataSource = GeneralDataSource<Message>(msgList)
     var role: String= ""
-    for (x in msgList) {
-      if (x.userId==1) {
+    for (msg in msgList) {
+      if (msg.userId==1) {
         role = "user"
       } else {
         role = "system"
       }
-      var m = """
-        , {"role": "${role}", "content": "${x.content}"}
+      var rebuMsg = """
+        , {"role": "${role}", "content": "${msg.content}"}
       """
-      this.msgss.append(m)
+      this.messages.append(rebuMsg)
     }
   }
 
@@ -88,7 +119,13 @@ public class ChatView {
   func onBackBtnClick() {
     Router.back()
   }
-
+  func parseContent(text: String) {
+    let json = JsonValue.fromStr(text).asObject()
+    let choices = json.getFields()['choices'].asArray()
+    let message = choices[0].asObject().getFields()['delta'].asObject()
+    let content = message.getFields()['content'].asString().getValue()
+    return content
+  }
   func build() {
     Column() {
       Row() {
@@ -168,26 +205,56 @@ public class ChatView {
               return
             }
             let time = DateTime.now().toString('yyyy-MM-dd HH:mm:ss')
-            msgDataSource.append(Message(this.ix, 1, time,message))
-            this.ix = this.ix + 1
-            var question ="""
+            msgDataSource.append(Message(this.msgIndex, 1, time,message))
+            this.msgIndex = this.msgIndex + 1
+            var question = """
               , {"role": "user", "content": "${message}"}
             """
-            this.msgss.append(question)
+            this.messages.append(question)
             spawn {
-              let text = client.chat(msgss.toString())
-              let time = DateTime.now().toString('yyyy-MM-dd HH:mm:ss')
-              let answer = Message(this.ix, targetUser.id, time,text)
-              this.ix = this.ix + 1
-              this.answ = """
-                , {"role": "system", "content": "${text}"}
-              """
-              spawn(Main) {
-                msgDataSource.append(answer)
+              var response = client.chat(messages.toString())
+              var tempText2 = ""
+              var resText = StringBuilder("")
+              while(tempText2 != "[DONE]") {
+                let buffer = Array<Byte>(10240, item: 0)
+                var length = response.body.read(buffer)
+                let rawText = String.fromUtf8(buffer[..length])
+                for (tempText in rawText.split("\n")) {
+                  tempText2 = if (tempText.startsWith("data: ")) {
+                    tempText["data: ".size..]
+                  } else {
+                    tempText
+                  }
+                  if (tempText2.size == 0) {
+                    continue
+                  }
+                  if (tempText2 == "[DONE]") {
+                    break
+                  }
+                  Hilog.info(0, "hilog_test", "******Info: ${tempText}******")
+                  Hilog.info(0, "hilog_test", "******Info2: ${resText}******")
+                  resText.append(parseContent(tempText2.toString()).toString())
+                  this.resTexts = resText.toString()
+                  let time = DateTime.now().toString('yyyy-MM-dd HH:mm:ss')
+                  spawn(Main) {
+                    if(this.index==0){
+                      this.msgIndex = this.msgIndex + 1
+                      var answer = Message(this.msgIndex,targetUser.id,time,"")
+                      msgDataSource.append(answer)
+                      this.index = this.index + 1
+                    }
+                    else{
+                      msgDataSource.set(msgDataSource.totalCount() -1,Message(this.msgIndex, targetUser.id, time,this.resTexts))
+                    }
+                  }
+                }
               }
+              this.answ = """
+                , {"role": "system", "content": "${this.resTexts}"}
+              """
             }
-            this.msgss.append(this.answ)
-            msgDataSource.notifyChange()
+            this.messages.append(this.answ)
+            this.index = 0
             message = ''
           }
         }.shadow(radius: 20, color:Color(0x999999))
