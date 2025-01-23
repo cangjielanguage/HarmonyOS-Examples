@@ -44,4 +44,8 @@ public class GeneralDataSource<T> <: IDataSource<T> {
     data.append(item)
     notifyChange()
   }
+  public func set(index: Int64,item: T) {
+    data[index] = item
+    notifyChange()
+  }
 }
