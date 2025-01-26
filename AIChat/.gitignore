@@ -14,5 +14,3 @@
 **/*.cj.macrocall
 **/ability_mainability_entry.cj
 **/module_**_entry.cj
-entry/src/main/cangjie/.cache/
-entry/src/main/cangjie/.vscode/
