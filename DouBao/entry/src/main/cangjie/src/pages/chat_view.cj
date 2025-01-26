@@ -25,32 +25,6 @@ import std.console.Console
 import encoding.json.stream.*
 import ohos.hilog.*
 
-const DEEPSEEK_API_KEY = 'sk-00ec69e9df0e49389215c2b37063f67a' // 示例自带的密钥可能失效
-extend Client {
-  func chat(question: String) {
-    let info = """
-    {
-      "model": "deepseek-chat",
-      "messages": [
-        ${question}
-      ],
-      "stream": true
-    }
-    """
-    let request = HttpRequestBuilder()
-      .url('https://api.deepseek.com/chat/completions')
-      .header('Authorization', 'Bearer ${DEEPSEEK_API_KEY}')
-      .header('Content-Type', 'application/json')
-      .header("Accept", "text/event-stream")
-      .body(info)
-      .readTimeout(Duration.second * 5)
-      .post()
-      .build()
-    var response = this.send(request)
-    return response
-  }
-}
-
 @Entry
 @Component
 public class ChatView {
@@ -119,13 +93,7 @@ public class ChatView {
   func onBackBtnClick() {
     Router.back()
   }
-  func parseContent(text: String) {
-    let json = JsonValue.fromStr(text).asObject()
-    let choices = json.getFields()['choices'].asArray()
-    let message = choices[0].asObject().getFields()['delta'].asObject()
-    let content = message.getFields()['content'].asString().getValue()
-    return content
-  }
+
   func build() {
     Column() {
       Row() {
@@ -231,8 +199,8 @@ public class ChatView {
                   if (tempText2 == "[DONE]") {
                     break
                   }
-                  Hilog.info(0, "hilog_test", "******Info: ${tempText}******")
-                  Hilog.info(0, "hilog_test", "******Info2: ${resText}******")
+//                  Hilog.info(0, "hilog_test", "******Info: ${tempText}******")
+//                  Hilog.info(0, "hilog_test", "******Info2: ${resText}******")
                   resText.append(parseContent(tempText2.toString()).toString())
                   this.resTexts = resText.toString()
                   let time = DateTime.now().toString('yyyy-MM-dd HH:mm:ss')
@@ -254,6 +222,9 @@ public class ChatView {
               """
             }
             this.messages.append(this.answ)
+//            for (x in messages.toString().split("\n")) {
+//                Hilog.info(0, "hilog_test", "******Info3: ${x}******")
+//            }
             this.index = 0
             message = ''
           }
