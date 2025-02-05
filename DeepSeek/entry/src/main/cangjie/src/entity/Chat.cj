@@ -7,9 +7,9 @@ import encoding.json.*
 import std.collection.ArrayList
 
 public class Chat {
-  public Chat(
-    public let id: Int64,
-    public let time: String,
-    public let msgs: Array<Message>
-  ) { }
+    public Chat(
+        public let id: Int64,
+        public let time: String,
+        public let msgs: Array<Message>
+    ) { }
 }
