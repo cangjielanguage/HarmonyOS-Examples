@@ -6,8 +6,8 @@ package ohos_app_cangjie_entry.entity
 import encoding.json.*
 
 public class Message {
-  public Message(
-    public let id: String,
-    public let content: String
-  ) { }
+    public Message(
+        public let id: String,
+        public let content: String
+    ) { }
 }

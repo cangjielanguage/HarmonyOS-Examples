@@ -67,21 +67,20 @@ class EntryView {
                     Image(@r(app.media.history))
                         .fillColor(0x000000)
                         .size(width: 30, height: 30)
-                        .margin(right: 20)
                         .onClick { e: ClickEvent => swiperController.showPrevious() }
 
                     Row() {
                         Text(currentChat.msgs[0].content)
-                            .fontSize(18)
+                            .fontSize(17)
                             .fontWeight(Bold)
                             .maxLines(1)
                             .textOverflow(TextOverflow.Ellipsis)
-                    }.width(78.percent).justifyContent(FlexAlign.Center)
+                    }.width(75.percent).justifyContent(FlexAlign.Center)
 
-                    Image(@r(app.media.add)).fillColor(0x000000).size(width: 30, height: 30).margin(right: 20)
+                    Image(@r(app.media.add)).fillColor(0x000000).size(width: 30, height: 30)
                 }.width(100.percent)
-                .padding(left: 15, right: 15, bottom: 10, top: 5)
-                .justifyContent(FlexAlign.Center)
+                .padding(left: 5, right: 5, bottom: 10, top: 5)
+                .justifyContent(FlexAlign.SpaceBetween)
                 .backgroundColor(0xffffff)
                 .expandSafeArea(
                     types: [SafeAreaType.SYSTEM],
@@ -125,46 +124,45 @@ class EntryView {
                     }
 
                     Row() {
-                        bottomImage(src: @r(app.media.deep), text: '深度思考 (R1)')
-                        bottomImage(src: @r(app.media.net), text: '網路搜尋')
+                        Row() {
+                            bottomImage(src: @r(app.media.deep), text: '深度思考 (R1)')
+                            Row().width(5)
+                            bottomImage(src: @r(app.media.net), text: '網路搜尋')
+                        }.width(70.percent)
+                        .justifyContent(FlexAlign.Start)
 
-                        Button()
-                        .shape(ShapeType.Normal)
-                        .height(30)
-                        .width(30)
-                        .borderRadius(30)
-                        .backgroundImage(src: @r(app.media.jia))
-                        .backgroundImageSize(width: 30, height: 30)
-                        .backgroundColor(0xffffff)
-                        .margin(left: 70)
-
-                        Button()
-                        .shape(ShapeType.Normal)
-                        .height(30)
-                        .width(30)
-                        .borderRadius(30)
-                        .backgroundImage(src: @r(app.media.send))
-                        .backgroundImageSize(width: 30, height: 30)
-                        .backgroundColor(0xffffff)
-                        .onClick {
-                            if (input.isEmpty()) {
-                                return
-                            }
-                            chatData.append(Message('user', input))
-                            context.append(',{\"role\": \"user\", \"content\": \"${input}\"}')
-                            input = ''
-                            spawn {
-                                client.streamChat(context.toString()) { slice: String =>
-                                    launch { streamOutput += slice }
+                        Row() {
+                            bottomBtn(src: @r(app.media.jia))
+                            Row().width(5)
+                            Button()
+                            .shape(ShapeType.Normal)
+                            .height(30)
+                            .width(30)
+                            .borderRadius(30)
+                            .backgroundImage(src: @r(app.media.send))
+                            .backgroundImageSize(width: 30, height: 30)
+                            .backgroundColor(0xffffff)
+                            .onClick {
+                                if (input.isEmpty()) {
+                                    return
                                 }
-                                // 流式传输完成
-                                launch {
-                                    chatData.append(Message('system', streamOutput))
-                                    context.append(', {\"role\": \"system\", \"content\": \"${streamOutput}\"}')
-                                    streamOutput = ''
+                                chatData.append(Message('user', input))
+                                context.append(',{\"role\": \"user\", \"content\": \"${input}\"}')
+                                input = ''
+                                spawn {
+                                    client.streamChat(context.toString()) { slice: String =>
+                                        launch { streamOutput += slice }
+                                    }
+                                    // 流式传输完成
+                                    launch {
+                                        chatData.append(Message('system', streamOutput))
+                                        context.append(', {\"role\": \"system\", \"content\": \"${streamOutput}\"}')
+                                        streamOutput = ''
+                                    }
                                 }
                             }
-                        }
+                        }.width(30.percent)
+                        .justifyContent(FlexAlign.End)
                     }
                 }
                 .width(100.percent)
