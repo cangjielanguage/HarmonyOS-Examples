@@ -8,13 +8,6 @@ import cj_res_entry.*
 import ohos.resource_manager.*
 import ohos_app_cangjie_entry.util.*
 import ohos_app_cangjie_entry.components.message.MessageLine
-import std.time.*
-import std.io.*
-import std.collection.*
-import net.http.*
-import net.tls.*
-import encoding.json.*
-import ohos.hilog.*
 import ohos_app_cangjie_entry.components.badge.*
 import ohos_app_cangjie_entry.components.chat.*
 import std.collection.ArrayList
@@ -23,6 +16,9 @@ import ohos_app_cangjie_entry.mock.*
 import ohos.router.Router
 import ohos_app_cangjie_entry.global.*
 import ohos.concurrency.launch
+import ohos.hilog.*
+
+import std.collection.*
 
 @Entry
 @Component
@@ -35,8 +31,12 @@ class EntryView {
     var streamOutput: String = ''
     @State
     var chatData: GeneralDataSource<Message> = GeneralDataSource<Message>([])
-    let context: StringBuilder = StringBuilder()
-    var client: Client = ClientBuilder().build()
+    // 示例使用 SiliconFlow 提供的服务接口
+    var robot: LLM = LLM(url: 'https://api.siliconflow.cn/v1/chat/completions',
+        // 如果示例自带的密钥失效，请自行注册，https://cloud.siliconflow.cn/account/ak
+        key: 'sk-ujrvulmnsdiolckgtjklhqbwbkfudgeglrkxxbzljagbtrnk',
+        model: 'deepseek-ai/DeepSeek-V2.5',
+        context: true)
     let swiperController: SwiperController = SwiperController()
 
     // 这会在渲染组件前执行
@@ -44,12 +44,8 @@ class EntryView {
         currentChat = CURRENT_CHAT.get()
         chatData = GeneralDataSource<Message>(currentChat.msgs)
         currentChat.msgs |> map { item =>
-            '{\"role\": \"${item.id}\", \"content\": \"${item.content}\"}'
-        } |> reduce { left, right =>
-            left + ',' + right
-        } |> { option: Option<String> =>
-            option.getOrThrow()
-        } |> context.append
+            (item.id, item.content)
+        } |> collectArray |> robot.preset
     }
 
     func build() {
@@ -147,16 +143,15 @@ class EntryView {
                                     return
                                 }
                                 chatData.append(Message('user', input))
-                                context.append(',{\"role\": \"user\", \"content\": \"${input}\"}')
+                                let message = input
                                 input = ''
                                 spawn {
-                                    client.streamChat(context.toString()) { slice: String =>
+                                    robot.chat(message) { slice: String =>
                                         launch { streamOutput += slice }
                                     }
                                     // 流式传输完成
                                     launch {
                                         chatData.append(Message('system', streamOutput))
-                                        context.append(', {\"role\": \"system\", \"content\": \"${streamOutput}\"}')
                                         streamOutput = ''
                                     }
                                 }
@@ -177,11 +172,6 @@ class EntryView {
             types: [SafeAreaType.SYSTEM],
             edges: [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]
         )
-        .onAppear {
-            var config = TlsClientConfig()
-            config.verifyMode = TrustAll
-            client = ClientBuilder().tlsConfig(config).readTimeout(Duration.Max).build()
-        }
         .index(1)
         .displayMode(SwiperDisplayMode.AutoLinear)
         .loop(false)
