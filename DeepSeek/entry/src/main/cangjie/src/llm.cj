@@ -27,13 +27,9 @@ class LLM {
 
     func send(input: String, stream!: Bool = false) {
         let message = encode('user', input)
-        let messages = if (context) {
-            history.append(message)
-            history.toString()
-        } else {
-            message
-        }
-        let content = '{"model":"${model}","messages":[${messages}],"stream":${stream}}'
+        let content =
+            '{"model":"${model}","messages":[${history}${message}],"stream":${stream}}'
+        if (context) { history.append(message) }
         let request = HttpRequestBuilder()
             .url(url)
             .header('Authorization', 'Bearer ${key}')
