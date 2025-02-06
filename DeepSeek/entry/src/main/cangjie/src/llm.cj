@@ -6,7 +6,6 @@ import std.time.Duration
 import encoding.json.*
 import net.http.*
 import net.tls.*
-import ohos.hilog.*
 
 class LLM {
     let client: Client
