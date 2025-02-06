@@ -52,6 +52,9 @@ class MyView {
     @State
     var numbers: ObservedArray<Int64> = ObservedArray([512, 0, 2, 2, 4, 8, 32, 16, 128, 4, 4, 2048, 1024, 8, 8, 64])
 
+    //判断上一次移动是否改变了布局，如果没有改变，说明滑动无效（不会新生成一个格子）
+    var statusChange = true
+
     @State
     var gameBeign: Bool = false
 
@@ -80,6 +83,21 @@ class MyView {
     //将puzzle中的数据同步到numbers，使用ObservedArray机制绑定UI更新（在最新版HM5.0.0中有bug，见CangjieMoBileUsersForm/issues/137）
     func sync(): Unit {
         var board: Array<Int64> = puzzle.board
+
+        // 判断用户移动是否有效
+        var change = false
+        for (i in 0..board.size) {
+            if (board[i] != numbers[i]){
+                change = true
+                break
+            }
+        }
+        if (!change){
+            statusChange = false
+        }else{
+            statusChange = true
+        }
+
         score = puzzle.score
         //Hilog.info(0, "score", "score: ${score}")
 
@@ -169,7 +187,13 @@ class MyView {
                             puzzle.move(currentDirect())
 
                             //添加过渡动画
-                            moveAnimate({=> sync()},{=>puzzle.pickOne();sync()})
+                            moveAnimate({ => sync()},{=>
+                                // 有效移动后，随机生成一个新的格子
+                                if (statusChange){
+                                        puzzle.pickOne()
+                                        sync()
+                                }
+                            })
 
                             //检查游戏是否结束
                             if (puzzle.check()) {
