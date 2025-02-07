@@ -124,12 +124,12 @@ public class ChatList {
     }
 
     @State
-    var privateChatDataSource: ArrayList<Chat> = CHATDATASOURSE
+    var privateChatDataSource: GeneralDataSource<Chat> = CHATDATASOURSE
 
     func build() {
         Column() {
             List() {
-                ForEach(privateChatDataSource, itemGeneratorFunc: {elem: Chat, index: Int64 =>
+                LazyForEach(privateChatDataSource, itemGeneratorFunc: {elem: Chat, index: Int64 =>
                     ListItem() {
                         ChatListItem(
                             id:elem.id,

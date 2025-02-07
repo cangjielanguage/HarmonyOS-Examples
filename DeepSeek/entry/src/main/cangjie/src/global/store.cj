@@ -6,6 +6,10 @@ package ohos_app_cangjie_entry.global
 import ohos_app_cangjie_entry.entity.*
 import ohos_app_cangjie_entry.mock.*
 import std.collection.*
+import ohos_app_cangjie_entry.util.*
+import ohos.base.*
+import ohos.component.*
+import std.collection.ArrayList
 public class DataStore<T> {
     private var _data: T
 
@@ -40,6 +44,7 @@ public class DataInt {
 
 public var CURRENT_CHAT: DataStore<Chat> = DataStore<Chat>(chat1)
 public var CURRENT_INDEX: DataInt = DataInt(1)
-public var CHATDATASOURSE: ArrayList<Chat> = ArrayList<Chat>([
+public var CHATDATASOURSE: GeneralDataSource<Chat> = GeneralDataSource<Chat>([
     chat1, chat2, chat3, chat4, chat5, chat6, chat7, chat8, chat9
 ])
+public var NEXT_CHAT_INDEX: DataInt = DataInt(9)

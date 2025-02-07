@@ -18,6 +18,10 @@ public class GeneralDataSource<T> <: IDataSource<T> {
         this.data = data
     }
 
+    public func backToArray(): Array<T> {
+        return data.toArray()
+    }
+
     public var listener: Option<DataChangeListener> = None
 
     public func totalCount(): Int64 {
