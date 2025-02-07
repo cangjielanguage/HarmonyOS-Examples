@@ -17,9 +17,9 @@ import ohos.router.Router
 import ohos_app_cangjie_entry.global.*
 import ohos.concurrency.launch
 import ohos.hilog.*
-
+import std.time.*
 import std.collection.*
-
+import cj_res_entry.app
 @Entry
 @Component
 class EntryView {
@@ -38,14 +38,34 @@ class EntryView {
         model: 'deepseek-ai/DeepSeek-V2.5',
         context: true)
     let swiperController: SwiperController = SwiperController()
+    @State
+    var ifNew: Bool = false
+    @State
+    var btnState: Int64 = 0
+    @State
+    var chat0: Chat = Chat(0, "", [])
+    @State
+    var time: String = ''
+
+    func changeBtnByClick(index: Int64): CJResource {
+        match (index) {
+            case 0 => @r(app.media.send)
+            case 1 => @r(app.media.send2)
+            case _ => @r(app.media.conti)
+        }
+    }
 
     // 这会在渲染组件前执行
     protected override func aboutToAppear() {
         currentChat = CURRENT_CHAT.get()
-        chatData = GeneralDataSource<Message>(currentChat.msgs)
-        currentChat.msgs |> map { item =>
-            (item.id, item.content)
-        } |> collectArray |> robot.preset
+        if(currentChat.msgs.size != 0){
+            chatData = GeneralDataSource<Message>(currentChat.msgs)
+            currentChat.msgs |> map { item =>
+                (item.id, item.content)
+            } |> collectArray |> robot.preset
+        } else {
+            this.ifNew = true
+        }
     }
 
     func build() {
@@ -66,7 +86,7 @@ class EntryView {
                         .onClick { e: ClickEvent => swiperController.showPrevious() }
 
                     Row() {
-                        Text(currentChat.msgs[0].content)
+                        Text(if (this.ifNew == true) { "新对话" } else { currentChat.msgs[0].content })
                             .fontSize(17)
                             .fontWeight(Bold)
                             .maxLines(1)
@@ -74,6 +94,13 @@ class EntryView {
                     }.width(75.percent).justifyContent(FlexAlign.Center)
 
                     Image(@r(app.media.add)).fillColor(0x000000).size(width: 30, height: 30)
+                    .onClick { e: ClickEvent =>
+                        NEXT_CHAT_INDEX.set(NEXT_CHAT_INDEX.get()+1)
+                        chat0 = Chat(NEXT_CHAT_INDEX.get(),"", [])
+                        CURRENT_CHAT.set(chat0)
+                        CURRENT_INDEX.set(chat0.id)
+                        Router.push(url: "EntryView")
+                    }
                 }.width(100.percent)
                 .padding(left: 5, right: 5, bottom: 10, top: 5)
                 .justifyContent(FlexAlign.SpaceBetween)
@@ -83,6 +110,18 @@ class EntryView {
                     edges: [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]
                 )
 
+                if(this.ifNew == true){
+                    Column(){
+                        Image(@r(app.media.logo)).width(80).height(60).margin(top:20).borderRadius(20)
+                        Text("嗨！我是 DeepSeek")
+                        .fontSize(20)
+                        .fontWeight(Bold)
+                        .margin(top:20)
+
+                        Text("我可以幫你搜尋、解答問题、寫作，请把你的任務交給我吧~").margin(top:15).fontColor(0x999999).width(300).textAlign(TextAlign.Center)
+                    }.width(100.percent).height(70.percent)
+                    .justifyContent(FlexAlign.Center)
+                }
                 // 聊天列表部分
                 Scroll() {
                     Column(20) {
@@ -116,6 +155,11 @@ class EntryView {
                         .margin(bottom: 10)
                         .onChange {
                             value => input = value
+                            if(input != '' && btnState != 2) {
+                                this.btnState = 1
+                            } else if (input == '' && btnState != 2) {
+                                this.btnState = 0
+                            }
                         }
                     }
 
@@ -135,7 +179,7 @@ class EntryView {
                             .height(30)
                             .width(30)
                             .borderRadius(30)
-                            .backgroundImage(src: @r(app.media.send))
+                            .backgroundImage(src: changeBtnByClick(this.btnState))
                             .backgroundImageSize(width: 30, height: 30)
                             .backgroundColor(0xffffff)
                             .onClick {
@@ -143,8 +187,19 @@ class EntryView {
                                     return
                                 }
                                 chatData.append(Message('user', input))
+
+                                 if (this.ifNew == true) {
+                                    time = DateTime.now().toString('yyyy/MM/dd')
+                                    this.chat0 = Chat(NEXT_CHAT_INDEX.get(), time, Message('user', input))
+                                    CURRENT_CHAT.set(chat0)
+                                    CHATDATASOURSE.append(chat0)
+                                    currentChat = CURRENT_CHAT.get()
+                                    this.ifNew = false
+                                }
+
                                 let message = input
                                 input = ''
+                                this.btnState = 2
                                 spawn {
                                     robot.chat(message) { slice: String =>
                                         launch { streamOutput += slice }
@@ -153,6 +208,12 @@ class EntryView {
                                     launch {
                                         chatData.append(Message('system', streamOutput))
                                         streamOutput = ''
+                                        CHATDATASOURSE.set(CURRENT_INDEX.get() - 1, Chat(CURRENT_INDEX.get(), currentChat.time, Array<Message>(chatData.backToArray())))
+                                        if(input == '') {
+                                            this.btnState = 0
+                                        } else {
+                                            this.btnState = 1
+                                        }
                                     }
                                 }
                             }
