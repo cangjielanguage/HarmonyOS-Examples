@@ -61,7 +61,7 @@ class EntryView {
                 (item.id, item.content)
             } |> collectArray |> robot.preset
         } else {
-            this.newChat = true
+            newChat = true
         }
     }
 
@@ -83,7 +83,7 @@ class EntryView {
                         .onClick { e: ClickEvent => swiperController.showPrevious() }
 
                     Row() {
-                        Text(if (this.newChat) { "新对话" } else { currentChat.msgs[0].content })
+                        Text(if (newChat) { "新对话" } else { currentChat.msgs[0].content })
                             .fontSize(17)
                             .fontWeight(Bold)
                             .maxLines(1)
@@ -106,7 +106,7 @@ class EntryView {
                     edges: [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]
                 )
 
-                if (this.newChat) {
+                if (newChat) {
                     Column() {
                         Image(@r(app.media.logo)).width(80).height(60).margin(top:20).borderRadius(20)
                         Text("嗨！我是 DeepSeek")
@@ -122,7 +122,7 @@ class EntryView {
                 Scroll(scrollerForScroll) {
                     Column(20) {
                         LazyForEach(chatData, itemGeneratorFunc: { item: Message, index: Int64 =>
-                            if (item.id == "user") {
+                            if (item.id.toString() == I.toString()) {
                                 MessageLine(content: item.content, self: true)
                             } else {
                                 MessageLine(content: item.content, self: false)
@@ -152,9 +152,9 @@ class EntryView {
                         .onChange {
                             value => input = value
                             if (input != '' && btnState != 2) {
-                                this.btnState = 1
+                                btnState = 1
                             } else if (input == '' && btnState != 2) {
-                                this.btnState = 0
+                                btnState = 0
                             }
                         }
                     }
@@ -175,24 +175,24 @@ class EntryView {
                             .height(30)
                             .width(30)
                             .borderRadius(30)
-                            .backgroundImage(src: btnStateChange(this.btnState))
+                            .backgroundImage(src: btnStateChange(btnState))
                             .backgroundImageSize(width: 30, height: 30)
                             .backgroundColor(0xffffff)
                             .onClick {
                                 if (input.isEmpty()) {
                                     return
                                 }
-                                chatData.append(Message('user', input))
-                                if (this.newChat) {
+                                chatData.append(Message(I, input))
+                                if (newChat) {
                                     let time = DateTime.now().toString('yyyy/MM/dd')
-                                    CURRENT_CHAT.set(Chat(NEXT_CHAT_INDEX.get(), time, Message('user', input)))
+                                    CURRENT_CHAT.set(Chat(NEXT_CHAT_INDEX.get(), time, Message(I, input)))
                                     currentChat = CURRENT_CHAT.get()
                                     CHATDATASOURSE.append(currentChat)
-                                    this.newChat = false
+                                    newChat = false
                                 }
                                 let message = input
                                 input = ''
-                                this.btnState = 2
+                                btnState = 2
                                 spawn {
                                     robot.chat(message) { slice: String =>
                                         launch {
@@ -202,13 +202,13 @@ class EntryView {
                                     }
                                     // 流式传输完成
                                     launch {
-                                        chatData.append(Message('system', streamOutput))
+                                        chatData.append(Message(System, streamOutput))
                                         streamOutput = ''
                                         CHATDATASOURSE.set(CURRENT_INDEX.get() - 1, Chat(CURRENT_INDEX.get(), currentChat.time, Array<Message>(chatData.backToArray())))
                                         if (input == '') {
-                                            this.btnState = 0
+                                            btnState = 0
                                         } else {
-                                            this.btnState = 1
+                                            btnState = 1
                                         }
                                     }
                                 }
