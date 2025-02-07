@@ -20,6 +20,7 @@ import ohos.hilog.*
 import std.time.*
 import std.collection.*
 import cj_res_entry.app
+
 @Entry
 @Component
 class EntryView {
