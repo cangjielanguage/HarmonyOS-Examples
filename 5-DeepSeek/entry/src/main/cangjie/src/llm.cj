@@ -6,6 +6,18 @@ import std.time.Duration
 import encoding.json.*
 import net.http.*
 import net.tls.*
+import ohos_app_cangjie_entry.entity.Role
+
+//public enum Role <: ToString {
+//    I | AI | System
+//    public func toString() {
+//        match (this) {
+//            case I => 'user'
+//            case AI => 'assistant'
+//            case System => 'system'
+//        }
+//    }
+//}
 
 class LLM {
     let client: Client
@@ -20,12 +32,12 @@ class LLM {
             .build()
     }
 
-    func encode(role: String, content: String) {
+    func encode(role: Role, content: String) {
         '{"role":"${role}","content":${JsonString(content)}}'
     }
 
     func send(input: String, stream!: Bool = false) {
-        let message = encode('user', input)
+        let message = encode(I, input)
         let content =
             '{"model":"${model}","messages":[${history}${message}],"stream":${stream}}'
         if (context) { history.append(message) }
@@ -54,14 +66,14 @@ class LLM {
         return content
     }
 
-    public func chat(input: String) {
-        let response = send(input)
-        let output = StringReader(response.body).readToEnd() |> parse
-        if (context) {
-            history.append(',${encode('system', output)},')
-        }
-        return output
-    }
+//    public func chat(input: String) {
+//        let response = send(input)
+//        let output = StringReader(response.body).readToEnd() |> parse
+//        if (context) {
+//            history.append(',${encode(AI, output)},')
+//        }
+//        return output
+//    }
 
     // 流式对话
     public func chat(input: String, task: (String) -> Unit) {
@@ -83,11 +95,11 @@ class LLM {
             length = response.body.read(buffer)
         }
         if (context) {
-            history.append(',${encode('system', output.toString())},')
+            history.append(',${encode(AI, output.toString())},')
         }
     }
 
-    public func preset(context: Array<(String, String)>) {
+    public func preset(context: Array<(Role, String)>) {
         history.reset()
         for ((role, message) in context) {
             history.append(encode(role, message) + ',')
