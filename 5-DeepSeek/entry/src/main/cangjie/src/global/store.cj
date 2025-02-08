@@ -3,13 +3,14 @@
  */
 package ohos_app_cangjie_entry.global
 
-import ohos_app_cangjie_entry.entity.*
+import ohos_app_cangjie_entry.chat.*
 import ohos_app_cangjie_entry.mock.*
 import std.collection.*
 import ohos_app_cangjie_entry.util.*
 import ohos.base.*
 import ohos.component.*
 import std.collection.ArrayList
+
 public class DataStore<T> {
     private var _data: T
 

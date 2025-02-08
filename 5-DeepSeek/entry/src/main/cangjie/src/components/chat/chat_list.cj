@@ -10,11 +10,12 @@ import ohos.state_macro_manage.*
 import cj_res_entry.app
 import ohos.resource_manager.*
 import ohos_app_cangjie_entry.util.*
-import ohos_app_cangjie_entry.entity.*
+import ohos_app_cangjie_entry.chat.*
 import ohos_app_cangjie_entry.mock.*
 import ohos.router.Router
 import ohos_app_cangjie_entry.global.*
 import std.collection.ArrayList
+
 @Component
 public class ChatList {
     @Builder
@@ -28,8 +29,7 @@ public class ChatList {
         date !: Bool,
         bindItem!: Chat,
         onClick!: (Chat) -> Unit
-    )
-    {
+    ) {
         Row() {
             Column() {
                 if(!date) {
