@@ -11,7 +11,7 @@ import ohos_app_cangjie_entry.components.message.MessageLine
 import ohos_app_cangjie_entry.components.badge.*
 import ohos_app_cangjie_entry.components.chat.*
 import std.collection.ArrayList
-import ohos_app_cangjie_entry.entity.*
+import ohos_app_cangjie_entry.chat.*
 import ohos_app_cangjie_entry.mock.*
 import ohos.router.Router
 import ohos_app_cangjie_entry.global.*
@@ -20,6 +20,18 @@ import ohos.hilog.*
 import std.time.*
 import std.collection.*
 import cj_res_entry.app
+
+enum ChatState {
+    Empty | Input | Output
+
+    func icon(): CJResource {
+        match (this) {
+            case Empty => @r(app.media.send)
+            case Input => @r(app.media.send2)
+            case Output => @r(app.media.conti)
+        }
+    }
+}
 
 @Entry
 @Component
@@ -43,15 +55,7 @@ class EntryView {
     @State
     var newChat: Bool = false
     @State
-    var btnState: Int64 = 0
-
-    func btnStateChange(index: Int64): CJResource {
-        match (index) {
-            case 0 => @r(app.media.send)
-            case 1 => @r(app.media.send2)
-            case _ => @r(app.media.conti)
-        }
-    }
+    var state: ChatState = Empty
 
     // 这会在渲染组件前执行
     protected override func aboutToAppear() {
@@ -59,7 +63,7 @@ class EntryView {
         if (currentChat.msgs.size != 0){
             chatData = GeneralDataSource<Message>(currentChat.msgs)
             currentChat.msgs |> map { item =>
-                (item.id, item.content)
+                (item.role, item.content)
             } |> collectArray |> robot.preset
         } else {
             newChat = true
@@ -93,8 +97,8 @@ class EntryView {
 
                     Image(@r(app.media.add)).fillColor(0x000000).size(width: 30, height: 30)
                     .onClick { e: ClickEvent =>
-                        NEXT_CHAT_INDEX.set(NEXT_CHAT_INDEX.get()+1)
-                        CURRENT_CHAT.set(Chat(NEXT_CHAT_INDEX.get(),"", []))
+                        NEXT_CHAT_INDEX.set(NEXT_CHAT_INDEX.get() + 1)
+                        CURRENT_CHAT.set(Chat(NEXT_CHAT_INDEX.get(), "", []))
                         CURRENT_INDEX.set(NEXT_CHAT_INDEX.get())
                         Router.push(url: "EntryView")
                     }
@@ -109,24 +113,26 @@ class EntryView {
 
                 if (newChat) {
                     Column() {
-                        Image(@r(app.media.logo)).width(80).height(60).margin(top:20).borderRadius(20)
+                        Image(@r(app.media.logo))
+                            .width(80).height(60).margin(top: 20).borderRadius(20)
                         Text("嗨！我是 DeepSeek")
-                        .fontSize(20)
-                        .fontWeight(Bold)
-                        .margin(top:20)
+                            .fontSize(20)
+                            .fontWeight(Bold)
+                            .margin(top: 20)
 
-                        Text("我可以幫你搜尋、解答問题、寫作，请把你的任務交給我吧~").margin(top:15).fontColor(0x999999).width(300).textAlign(TextAlign.Center)
-                    }.width(100.percent).height(70.percent)
-                    .justifyContent(FlexAlign.Center)
+                        Text("我可以帮你搜索、答疑、写作，请把你的任务交给我吧~")
+                            .margin(top: 15).fontColor(0x999999).width(300).textAlign(TextAlign.Center)
+                    }.width(100.percent).height(70.percent).justifyContent(FlexAlign.Center)
                 }
+
                 // 聊天列表部分
                 Scroll(scrollerForScroll) {
                     Column(20) {
                         LazyForEach(chatData, itemGeneratorFunc: { item: Message, index: Int64 =>
-                            if (item.id.toString() == I.toString()) {
-                                MessageLine(content: item.content, self: true)
-                            } else {
+                            if (let AI <- item.role) {
                                 MessageLine(content: item.content, self: false)
+                            } else {
+                                MessageLine(content: item.content, self: true)
                             }
                         })
                         // 流式输出框使用独立组件控制，可避免整体刷新产生的屏闪问题
@@ -143,19 +149,18 @@ class EntryView {
                 // 底部输入及按钮区部分
                 Column(10) {
                     Row() {
-                        TextInput(text: input, placeholder: '傳送訊息給 DeepSeek')
+                        TextInput(text: input, placeholder: '给 DeepSeek 发送消息')
                         .height(50)
                         .fontColor(0x717171)
                         .backgroundColor(0xf5f5f5)
                         .layoutWeight(1)
                         .borderRadius(50)
                         .margin(bottom: 10)
-                        .onChange {
-                            value => input = value
-                            if (input != '' && btnState != 2) {
-                                btnState = 1
-                            } else if (input == '' && btnState != 2) {
-                                btnState = 0
+                        .onChange { value =>
+                            input = value
+                            match (state) {
+                                case Output => ()
+                                case _ => state = if (input.isEmpty()) { Empty } else { Input }
                             }
                         }
                     }
@@ -164,24 +169,26 @@ class EntryView {
                         Row() {
                             bottomImage(src: @r(app.media.deep), text: '深度思考 (R1)')
                             Row().width(5)
-                            bottomImage(src: @r(app.media.net), text: '網路搜尋')
+                            bottomImage(src: @r(app.media.net), text: '联网搜索')
                         }.width(70.percent)
                         .justifyContent(FlexAlign.Start)
 
                         Row() {
                             bottomBtn(src: @r(app.media.jia))
                             Row().width(5)
+
                             Button()
                             .shape(ShapeType.Normal)
                             .height(30)
                             .width(30)
                             .borderRadius(30)
-                            .backgroundImage(src: btnStateChange(btnState))
+                            .backgroundImage(src: state.icon())
                             .backgroundImageSize(width: 30, height: 30)
                             .backgroundColor(0xffffff)
                             .onClick {
-                                if (input.isEmpty()) {
-                                    return
+                                match (state) {
+                                    case Input => state = Output
+                                    case _ => return
                                 }
                                 chatData.append(Message(I, input))
                                 if (newChat) {
@@ -193,7 +200,6 @@ class EntryView {
                                 }
                                 let message = input
                                 input = ''
-                                btnState = 2
                                 spawn {
                                     robot.chat(message) { slice: String =>
                                         launch {
@@ -203,14 +209,10 @@ class EntryView {
                                     }
                                     // 流式传输完成
                                     launch {
-                                        chatData.append(Message(System, streamOutput))
+                                        chatData.append(Message(AI, streamOutput))
                                         streamOutput = ''
                                         CHATDATASOURSE.set(CURRENT_INDEX.get() - 1, Chat(CURRENT_INDEX.get(), currentChat.time, Array<Message>(chatData.backToArray())))
-                                        if (input == '') {
-                                            btnState = 0
-                                        } else {
-                                            btnState = 1
-                                        }
+                                        state = if (input.isEmpty()) { Empty } else { Input }
                                     }
                                 }
                             }

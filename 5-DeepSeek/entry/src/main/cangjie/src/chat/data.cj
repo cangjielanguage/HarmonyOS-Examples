@@ -1,9 +1,7 @@
 /**
  * Created on 2024/8/26
  */
-package ohos_app_cangjie_entry.entity
-
-import encoding.json.*
+package ohos_app_cangjie_entry.chat
 
 public enum Role <: ToString {
     I | AI | System
@@ -16,9 +14,17 @@ public enum Role <: ToString {
     }
 }
 
-public class Message {
+public struct Message {
     public Message(
-        public let id: Role,
+        public let role: Role,
         public let content: String
+    ) { }
+}
+
+public struct Chat {
+    public Chat(
+        public let id: Int64,
+        public let time: String,
+        public let msgs: Array<Message>
     ) { }
 }

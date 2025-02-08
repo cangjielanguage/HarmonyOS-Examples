@@ -1,25 +1,13 @@
 
-package ohos_app_cangjie_entry
+package ohos_app_cangjie_entry.chat
 
 import std.io.StringReader
 import std.time.Duration
 import encoding.json.*
 import net.http.*
 import net.tls.*
-import ohos_app_cangjie_entry.entity.Role
 
-//public enum Role <: ToString {
-//    I | AI | System
-//    public func toString() {
-//        match (this) {
-//            case I => 'user'
-//            case AI => 'assistant'
-//            case System => 'system'
-//        }
-//    }
-//}
-
-class LLM {
+public class LLM {
     let client: Client
     let history = StringBuilder()
     public LLM(let url!: String, let key!: String, let model!: String,
@@ -65,15 +53,6 @@ class LLM {
         let content = message.getFields()['content'].asString().getValue()
         return content
     }
-
-//    public func chat(input: String) {
-//        let response = send(input)
-//        let output = StringReader(response.body).readToEnd() |> parse
-//        if (context) {
-//            history.append(',${encode(AI, output)},')
-//        }
-//        return output
-//    }
 
     // 流式对话
     public func chat(input: String, task: (String) -> Unit) {
