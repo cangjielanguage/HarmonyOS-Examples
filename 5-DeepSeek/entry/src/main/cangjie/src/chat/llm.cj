@@ -24,11 +24,17 @@ public class LLM {
         '{"role":"${role}","content":${JsonString(content)}}'
     }
 
+    func record(message: String) {
+        if (context) {
+            history.append(message)
+        }
+    }
+
     func send(input: String, stream!: Bool = false) {
         let message = encode(I, input)
         let content =
             '{"model":"${model}","messages":[${history}${message}],"stream":${stream}}'
-        if (context) { history.append(message) }
+        record(message)
         let request = HttpRequestBuilder()
             .url(url)
             .header('Authorization', 'Bearer ${key}')
@@ -55,7 +61,7 @@ public class LLM {
     }
 
     // 流式对话
-    public func chat(input: String, task: (String) -> Unit) {
+    public func chat(input: String, task: (String) -> Bool) {
         let response = send(input, stream: true)
         let output = StringBuilder()
         let buffer = Array<Byte>(1024 * 8, item: 0)
@@ -68,14 +74,15 @@ public class LLM {
                     let json = line[INDEX..line.size]
                     let slice = parse(json, stream: true)
                     if (context) { output.append(slice) }
-                    task(slice)
+                    if (!task(slice)) {
+                        record(',${encode(AI, output.toString())},')
+                        return
+                    }
                 }
             }
             length = response.body.read(buffer)
         }
-        if (context) {
-            history.append(',${encode(AI, output.toString())},')
-        }
+        record(',${encode(AI, output.toString())},')
     }
 
     public func preset(context: Array<(Role, String)>) {

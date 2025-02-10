@@ -1,7 +1,7 @@
 /**
  * Created on 2025/1/29
  */
-package ohos_app_cangjie_entry.components.badge
+package ohos_app_cangjie_entry.components
 
 import ohos.base.*
 import ohos.component.*

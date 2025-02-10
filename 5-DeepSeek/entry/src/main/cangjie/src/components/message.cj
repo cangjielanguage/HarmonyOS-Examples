@@ -1,19 +1,17 @@
 /**
  * Created on 2024/10/24
  */
-package ohos_app_cangjie_entry.components.message
+package ohos_app_cangjie_entry.components
 
 import ohos.base.*
 import ohos.component.*
 import ohos.state_macro_manage.*
 import ohos.state_manage.*
-import ohos_app_cangjie_entry.components.badge.*
-import ohos_app_cangjie_entry.mock.*
+import cj_res_entry.*
 
 @Component
 public class MessageLine {
     @Prop var content: String
-
     @Prop var self: Bool
 
     func build() {
@@ -24,7 +22,7 @@ public class MessageLine {
                         Text(content).fontColor(0x000000).fontSize(16).lineHeight(26)
                     }
                     .constraintSize(maxWidth: 90.percent)
-                    .padding(top:7,bottom:7,right:16,left:16)
+                    .padding(top:7, bottom:7, right:16, left:16)
                     .backgroundColor(0xebf3fe)
                     .borderRadius(50)
                 }
@@ -39,7 +37,7 @@ public class MessageLine {
                 Row() {
                     Row().width(5)
                     Row() {
-                        ChatAvatar(src: systemAvatar, size: 36)
+                        ChatAvatar(src: @r(app.media.system), size: 36)
                     }
                     .margin(top:10)
 
