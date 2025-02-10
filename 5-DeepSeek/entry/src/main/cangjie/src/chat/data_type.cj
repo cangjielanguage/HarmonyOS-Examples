@@ -18,13 +18,12 @@ public struct Message {
     public Message(
         public let role: Role,
         public let content: String
-    ) { }
+    ) {}
 }
 
 public struct Chat {
     public Chat(
-        public let id: Int64,
         public let time: String,
-        public let msgs: Array<Message>
-    ) { }
+        public let messages: Array<Message>
+    ) {}
 }

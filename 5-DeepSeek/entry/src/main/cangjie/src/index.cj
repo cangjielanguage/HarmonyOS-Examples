@@ -4,31 +4,28 @@ import ohos.base.*
 import ohos.component.*
 import ohos.state_macro_manage.*
 import ohos.state_manage.*
-import cj_res_entry.*
 import ohos.resource_manager.*
-import ohos_app_cangjie_entry.util.*
-import ohos_app_cangjie_entry.components.message.MessageLine
-import ohos_app_cangjie_entry.components.badge.*
-import ohos_app_cangjie_entry.components.chat.*
-import std.collection.ArrayList
+import ohos.hilog.*
+import ohos.concurrency.launch
+import cj_res_entry.*
+
+import ohos_app_cangjie_entry.components.*
 import ohos_app_cangjie_entry.chat.*
 import ohos_app_cangjie_entry.mock.*
-import ohos.router.Router
-import ohos_app_cangjie_entry.global.*
-import ohos.concurrency.launch
-import ohos.hilog.*
-import std.time.*
+import ohos_app_cangjie_entry.util.*
+
 import std.collection.*
-import cj_res_entry.app
+import std.sync.*
+import std.time.*
 
 enum ChatState {
     Empty | Input | Output
 
     func icon(): CJResource {
         match (this) {
-            case Empty => @r(app.media.send)
-            case Input => @r(app.media.send2)
-            case Output => @r(app.media.conti)
+            case Empty => @r(app.media.send_disable)
+            case Input => @r(app.media.send_enable)
+            case Output => @r(app.media.stop)
         }
     }
 }
@@ -37,44 +34,85 @@ enum ChatState {
 @Component
 class EntryView {
     @State
-    var currentChat: Chat = chat1
-    @State
     var input: String = ''
     @State
-    var streamOutput: String = ''
+    var output: String = ''
     @State
-    var chatData: GeneralDataSource<Message> = GeneralDataSource<Message>([])
+    var caption: String = '新对话'
+    @State
+    var newChat: Bool = true
+    @State
+    var state: ChatState = Empty
+    @State
+    var currentChat: GeneralDataSource<Message> = GeneralDataSource<Message>()
+    @State
+    var chatHistory: GeneralDataSource<Chat> = GeneralDataSource<Chat>([chat1, chat2, chat3, chat4, chat5, chat6, chat7, chat8, chat9])
     // 示例使用 SiliconFlow 提供的服务接口
     var robot: LLM = LLM(url: 'https://api.siliconflow.cn/v1/chat/completions',
         // 如果示例自带的密钥失效，请自行注册，https://cloud.siliconflow.cn/account/ak
         key: 'sk-ujrvulmnsdiolckgtjklhqbwbkfudgeglrkxxbzljagbtrnk',
         model: 'deepseek-ai/DeepSeek-V2.5',
         context: true)
+    var modified: Bool = false
+    var taskThread: Option<Future<Unit>> = None
     let swiperController: SwiperController = SwiperController()
-    let scrollerForScroll: Scroller = Scroller()
-    @State
-    var newChat: Bool = false
-    @State
-    var state: ChatState = Empty
+    let scroller: Scroller = Scroller()
 
-    // 这会在渲染组件前执行
-    protected override func aboutToAppear() {
-        currentChat = CURRENT_CHAT.get()
-        if (currentChat.msgs.size != 0){
-            chatData = GeneralDataSource<Message>(currentChat.msgs)
-            currentChat.msgs |> map { item =>
-                (item.role, item.content)
-            } |> collectArray |> robot.preset
-        } else {
-            newChat = true
+    func loadChat(index: Int64) {
+        currentChat.set(chatHistory[index].messages)
+        currentChat.notifyChange()
+        chatHistory[index].messages |> map { item =>
+            (item.role, item.content)
+        } |> collectArray |> robot.preset
+    }
+
+    func stopTask() {
+        if (let Some(future) <- taskThread) {
+            future.cancel()
+            future.get()
+            taskThread = None
         }
+    }
+
+    func resetState() {
+        state = if (input.isEmpty()) { Empty } else { Input }
+    }
+
+    func appendMessage() {
+        currentChat.append(Message(AI, output))
+        output = ''
+        resetState()
+    }
+
+    func appendHistory() {
+        if (modified) {
+            modified = false
+            let time = DateTime.now().toString('yyyy/MM/dd')
+            chatHistory.append(Chat(time, currentChat.get()))
+        }
+    }
+
+    func reset(newChat_: Bool) {
+        input = ''
+        output = ''
+        state = Empty
+        newChat = newChat_
+        stopTask()
+        appendHistory()
+        currentChat.clear()
+        robot.reset()
     }
 
     func build() {
         Swiper(swiperController) {
             // 侧栏
             Column() {
-                ChatList()
+                ChatList(chatData: chatHistory, onSelect: { index =>
+                    reset(false)
+                    loadChat(index)
+                    caption = currentChat[0].content
+                    swiperController.showNext()
+                })
                 userAvatarLine(src: @r(app.media.user), text: '仓颉')
             }.width(80.percent).height(100.percent).backgroundColor(0xffffff)
 
@@ -85,10 +123,10 @@ class EntryView {
                     Image(@r(app.media.history))
                         .fillColor(0x000000)
                         .size(width: 30, height: 30)
-                        .onClick { e: ClickEvent => swiperController.showPrevious() }
+                        .onClick { _ => swiperController.showPrevious() }
 
                     Row() {
-                        Text(if (newChat) { "新对话" } else { currentChat.msgs[0].content })
+                        Text(caption)
                             .fontSize(17)
                             .fontWeight(Bold)
                             .maxLines(1)
@@ -96,11 +134,9 @@ class EntryView {
                     }.width(75.percent).justifyContent(FlexAlign.Center)
 
                     Image(@r(app.media.add)).fillColor(0x000000).size(width: 30, height: 30)
-                    .onClick { e: ClickEvent =>
-                        NEXT_CHAT_INDEX.set(NEXT_CHAT_INDEX.get() + 1)
-                        CURRENT_CHAT.set(Chat(NEXT_CHAT_INDEX.get(), "", []))
-                        CURRENT_INDEX.set(NEXT_CHAT_INDEX.get())
-                        Router.push(url: "EntryView")
+                    .onClick { _ =>
+                        reset(true)
+                        caption = '新对话'
                     }
                 }.width(100.percent)
                 .padding(left: 5, right: 5, bottom: 15, top: 5)
@@ -126,9 +162,9 @@ class EntryView {
                 }
 
                 // 聊天列表部分
-                Scroll(scrollerForScroll) {
+                Scroll(scroller) {
                     Column(20) {
-                        LazyForEach(chatData, itemGeneratorFunc: { item: Message, index: Int64 =>
+                        LazyForEach(currentChat, itemGeneratorFunc: { item: Message, index: Int64 =>
                             if (let AI <- item.role) {
                                 MessageLine(content: item.content, self: false)
                             } else {
@@ -136,8 +172,8 @@ class EntryView {
                             }
                         })
                         // 流式输出框使用独立组件控制，可避免整体刷新产生的屏闪问题
-                        if (!streamOutput.isEmpty()) {
-                            MessageLine(content: streamOutput, self: false)
+                        if (let Output <- state) {
+                            MessageLine(content: output, self: false)
                         }
                     }.padding(top: 0, bottom: 20)
                 }
@@ -160,7 +196,7 @@ class EntryView {
                             input = value
                             match (state) {
                                 case Output => ()
-                                case _ => state = if (input.isEmpty()) { Empty } else { Input }
+                                case _ => resetState()
                             }
                         }
                     }
@@ -188,33 +224,36 @@ class EntryView {
                             .onClick {
                                 match (state) {
                                     case Input => state = Output
-                                    case _ => return
+                                    case Output =>
+                                        stopTask()
+                                        appendMessage()
+                                        return
+                                    case Empty => return
                                 }
-                                chatData.append(Message(I, input))
                                 if (newChat) {
-                                    let time = DateTime.now().toString('yyyy/MM/dd')
-                                    CURRENT_CHAT.set(Chat(NEXT_CHAT_INDEX.get(), time, Message(I, input)))
-                                    currentChat = CURRENT_CHAT.get()
-                                    CHATDATASOURSE.append(currentChat)
                                     newChat = false
+                                    caption = input
                                 }
-                                let message = input
-                                input = ''
-                                spawn {
-                                    robot.chat(message) { slice: String =>
-                                        launch {
-                                            streamOutput += slice
-                                            scrollerForScroll.scrollEdge(Edge.Bottom)
+                                modified = true
+                                currentChat.append(Message(I, input))
+                                taskThread = spawn {
+                                    robot.chat(currentChat[-1].content) { slice: String =>
+                                        if (Thread.currentThread.hasPendingCancellation) {
+                                            return false
                                         }
+                                        launch {
+                                            output += slice
+                                            scroller.scrollEdge(Edge.Bottom)
+                                        }
+                                        return true
+                                    }
+                                    if (Thread.currentThread.hasPendingCancellation) {
+                                        return
                                     }
                                     // 流式传输完成
-                                    launch {
-                                        chatData.append(Message(AI, streamOutput))
-                                        streamOutput = ''
-                                        CHATDATASOURSE.set(CURRENT_INDEX.get() - 1, Chat(CURRENT_INDEX.get(), currentChat.time, Array<Message>(chatData.backToArray())))
-                                        state = if (input.isEmpty()) { Empty } else { Input }
-                                    }
+                                    launch { appendMessage() }
                                 }
+                                input = ''
                             }
                         }.width(30.percent)
                         .justifyContent(FlexAlign.End)
