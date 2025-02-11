@@ -19,6 +19,10 @@ import std.sync.*
 import std.time.*
 
 enum ChatState {
+    New | History | Modified
+}
+
+enum IOState {
     Empty | Input | Output
 
     func icon(): CJResource {
@@ -30,6 +34,8 @@ enum ChatState {
     }
 }
 
+type State = (ChatState, IOState)
+
 @Entry
 @Component
 class EntryView {
@@ -40,9 +46,7 @@ class EntryView {
     @State
     var caption: String = '新对话'
     @State
-    var newChat: Bool = true
-    @State
-    var state: ChatState = Empty
+    var state: State = (New, Empty)
     @State
     var currentChat: GeneralDataSource<Message> = GeneralDataSource<Message>()
     @State
@@ -53,14 +57,12 @@ class EntryView {
         key: 'sk-ujrvulmnsdiolckgtjklhqbwbkfudgeglrkxxbzljagbtrnk',
         model: 'deepseek-ai/DeepSeek-V2.5',
         context: true)
-    var modified: Bool = false
     var taskThread: Option<Future<Unit>> = None
     let swiperController: SwiperController = SwiperController()
     let scroller: Scroller = Scroller()
 
     func loadChat(index: Int64) {
         currentChat.set(chatHistory[index].messages)
-        currentChat.notifyChange()
         chatHistory[index].messages |> map { item =>
             (item.role, item.content)
         } |> collectArray |> robot.preset
@@ -74,33 +76,35 @@ class EntryView {
         }
     }
 
-    func resetState() {
-        state = if (input.isEmpty()) { Empty } else { Input }
+    func resetIOState() {
+        let stateIO = if (input.isEmpty()) { Empty } else { Input }
+        state = (state[0], stateIO)
     }
 
     func appendMessage() {
-        currentChat.append(Message(AI, output))
-        output = ''
-        resetState()
-    }
-
-    func appendHistory() {
-        if (modified) {
-            modified = false
-            let time = DateTime.now().toString('yyyy/MM/dd')
-            chatHistory.append(Chat(time, currentChat.get()))
+        if (!output.isEmpty()) {
+            currentChat.append(Message(AI, output))
+            output = ''
         }
     }
 
-    func reset(newChat_: Bool) {
-        input = ''
-        output = ''
-        state = Empty
-        newChat = newChat_
+    func appendHistory() {
+        match (state) {
+            case (Modified, _) =>
+                let time = DateTime.now().toString('yyyy/MM/dd')
+                chatHistory.append(Chat(time, currentChat.get()))
+            case _ => ()
+        }
+    }
+
+    func reset(state_: State) {
         stopTask()
+        appendMessage()
         appendHistory()
         currentChat.clear()
         robot.reset()
+        input = ''
+        state = state_
     }
 
     func build() {
@@ -108,7 +112,7 @@ class EntryView {
             // 侧栏
             Column() {
                 ChatList(chatData: chatHistory, onSelect: { index =>
-                    reset(false)
+                    reset((History, Empty))
                     loadChat(index)
                     caption = currentChat[0].content
                     swiperController.showNext()
@@ -135,7 +139,7 @@ class EntryView {
 
                     Image(@r(app.media.add)).fillColor(0x000000).size(width: 30, height: 30)
                     .onClick { _ =>
-                        reset(true)
+                        reset((New, Empty))
                         caption = '新对话'
                     }
                 }.width(100.percent)
@@ -147,7 +151,7 @@ class EntryView {
                     edges: [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]
                 )
 
-                if (newChat) {
+                if (let (New, _) <- state) {
                     Column() {
                         Image(@r(app.media.logo))
                             .width(80).height(60).margin(top: 20).borderRadius(20)
@@ -164,7 +168,7 @@ class EntryView {
                 // 聊天列表部分
                 Scroll(scroller) {
                     Column(20) {
-                        LazyForEach(currentChat, itemGeneratorFunc: { item: Message, index: Int64 =>
+                        LazyForEach(currentChat, itemGeneratorFunc: { item: Message, _: Int64 =>
                             if (let AI <- item.role) {
                                 MessageLine(content: item.content, self: false)
                             } else {
@@ -172,7 +176,7 @@ class EntryView {
                             }
                         })
                         // 流式输出框使用独立组件控制，可避免整体刷新产生的屏闪问题
-                        if (let Output <- state) {
+                        if (let (Modified, Output) <- state) {
                             MessageLine(content: output, self: false)
                         }
                     }.padding(top: 0, bottom: 20)
@@ -194,9 +198,9 @@ class EntryView {
                         .margin(bottom: 10)
                         .onChange { value =>
                             input = value
-                            match (state) {
+                            match (state[1]) {
                                 case Output => ()
-                                case _ => resetState()
+                                case _ => resetIOState()
                             }
                         }
                     }
@@ -218,23 +222,21 @@ class EntryView {
                             .height(30)
                             .width(30)
                             .borderRadius(30)
-                            .backgroundImage(src: state.icon())
+                            .backgroundImage(src: state[1].icon())
                             .backgroundImageSize(width: 30, height: 30)
                             .backgroundColor(0xffffff)
                             .onClick {
                                 match (state) {
-                                    case Input => state = Output
-                                    case Output =>
+                                    case (chatState, Input) =>
+                                        if (let New <- chatState) { caption = input }
+                                        state = (Modified, Output)
+                                    case (_, Output) => // 终止当前请求
                                         stopTask()
                                         appendMessage()
+                                        resetIOState()
                                         return
-                                    case Empty => return
+                                    case _ => return
                                 }
-                                if (newChat) {
-                                    newChat = false
-                                    caption = input
-                                }
-                                modified = true
                                 currentChat.append(Message(I, input))
                                 taskThread = spawn {
                                     robot.chat(currentChat[-1].content) { slice: String =>
@@ -251,7 +253,10 @@ class EntryView {
                                         return
                                     }
                                     // 流式传输完成
-                                    launch { appendMessage() }
+                                    launch {
+                                        appendMessage()
+                                        resetIOState()
+                                    }
                                 }
                                 input = ''
                             }

@@ -58,6 +58,7 @@ public class GeneralDataSource<T> <: IDataSource<T> {
 
     public func set(array: Array<T>) {
         data = ArrayList(array)
+        notifyChange()
     }
 
     public func get(): Array<T> {
