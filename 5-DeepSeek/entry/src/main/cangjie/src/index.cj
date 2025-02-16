@@ -13,10 +13,14 @@ import ohos_app_cangjie_entry.components.*
 import ohos_app_cangjie_entry.chat.*
 import ohos_app_cangjie_entry.mock.*
 import ohos_app_cangjie_entry.util.*
+import ohos_app_cangjie_entry.pages.*
+import ohos.file_picker.*
+import ohos.router.Router
 
 import std.collection.*
 import std.sync.*
 import std.time.*
+import std.fs.*
 
 enum ChatState {
     New | History | Modified
@@ -35,6 +39,59 @@ enum IOState {
 }
 
 type State = (ChatState, IOState)
+
+enum AddState {
+    Appear | Hide
+
+    func icon(): CJResource {
+        match (this) {
+            case Appear => @r(app.media.cha)
+            case Hide => @r(app.media.jia)
+        }
+    }
+}
+
+extend Button {
+    func style(src: CJResource) {
+        this.shape(ShapeType.Normal)
+        .height(30)
+        .width(30)
+        .borderRadius(30)
+        .backgroundImage(src: src)
+        .backgroundImageSize(width: 30, height: 30)
+        .backgroundColor(0xffffff)
+    }
+}
+
+extend Column {
+    func style() {
+        this.width(110)
+        .height(75)
+        .backgroundColor(0xf5f5f5)
+        .borderRadius(20)
+        .justifyContent(FlexAlign.Center)
+        .alignItems(HorizontalAlign.Center)
+    }
+}
+
+extend Row {
+    func style() {
+        this.backgroundColor(0xffffff)
+        .padding(top:10,bottom:10,left:15)
+        .borderStyle(BorderStyle.Solid)
+        .borderWidth(EdgeWidths(top:1.vp,bottom:1.vp))
+        .borderColor(0xf2f2f2)
+    }
+}
+
+extend Text {
+    func style() {
+        this.fontColor(0x717171)
+        .fontSize(14)
+        .margin(top:5)
+    }
+}
+
 
 @Entry
 @Component
@@ -60,6 +117,10 @@ class EntryView {
     var taskThread: Option<Future<Unit>> = None
     let swiperController: SwiperController = SwiperController()
     let scroller: Scroller = Scroller()
+    @State
+    var unfold: AddState = Hide
+    @State
+    var choiceList: GeneralDataSource<(String, FileType)> = GeneralDataSource<(String, FileType)>()
 
     func loadChat(index: Int64) {
         currentChat.set(chatHistory[index].messages)
@@ -107,6 +168,53 @@ class EntryView {
         state = state_
     }
 
+    func dealWithFileName (name: String) {
+        return Path(name).fileName.getOrDefault{''}
+    }
+
+    func openPicture() {
+        let actualContext: AbilityContext = getContext()
+        let picker = PhotoViewPicker(actualContext)
+        let option = PhotoSelectOptions(MIMEType: PhotoViewMIMETypes.IMAGE_TYPE, maxSelectNumber: 20)
+        let photoResultCallback = {
+            errorCode: Option<AsyncError>, data: Option<PhotoSelectResult> => match (errorCode) {
+                case Some(e) =>
+                    AppLog.info("photo select error: errcode is ${e.code}")
+                case _ =>
+                    match (data) {
+                        case Some(value) =>
+                            Hilog.info(0, "hilog_picture", "******Info: ${value.photoUris}******")
+                            for (img in value.photoUris) {
+                                choiceList.append((dealWithFileName(img), IMG))
+                            }
+                            AppLog.info("photoUris is ${value.photoUris}")
+                            AppLog.info("isOriginalPhoto is ${value.isOriginalPhoto}")
+                        case _ => AppLog.info("photo select error: data is null")
+                    }
+            }
+        }
+        picker.select(photoResultCallback, option: option)
+    }
+
+    func openDocument() {
+        let actualContext: AbilityContext = getContext()
+        let picker = DocumentViewPicker(actualContext)
+        let option = DocumentSelectOptions(selectMode: DocumentSelectMode.FILE, maxSelectNumber:10)
+        let documentSelectCallback = {
+            errorCode: Option<AsyncError>, data: Option<Array<String>> => match (errorCode) {
+                case Some(e) =>
+                    Hilog.info(0, "hilog_fold","document select error: errcode is ${e.code}")
+                case _ =>
+                    match (data) {
+                        case Some(value) =>
+                            AppLog.info("documentUris is ${value}")
+                        case _ => AppLog.info("document select error: data is null")
+                    }
+            }
+        }
+        picker.select(documentSelectCallback, option: option)
+    }
+
     func build() {
         Swiper(swiperController) {
             // 侧栏
@@ -118,7 +226,7 @@ class EntryView {
                     swiperController.showNext()
                 })
                 userAvatarLine(src: @r(app.media.user), text: '仓颉')
-            }.width(80.percent).height(100.percent).backgroundColor(0xffffff)
+            }.width(72.percent).height(100.percent).backgroundColor(0xffffff)
 
             // 主页面
             Column() {
@@ -162,7 +270,7 @@ class EntryView {
 
                         Text("我可以帮你搜索、答疑、写作，请把你的任务交给我吧~")
                             .margin(top: 15).fontColor(0x999999).width(300).textAlign(TextAlign.Center)
-                    }.width(100.percent).height(70.percent).justifyContent(FlexAlign.Center)
+                    }.width(100.percent).height(60.percent).justifyContent(FlexAlign.Center)
                 }
 
                 // 聊天列表部分
@@ -188,6 +296,7 @@ class EntryView {
 
                 // 底部输入及按钮区部分
                 Column(10) {
+                    FileLine(dataList: choiceList)
                     Row() {
                         TextInput(text: input, placeholder: '给 DeepSeek 发送消息')
                         .height(50)
@@ -214,18 +323,20 @@ class EntryView {
                         .justifyContent(FlexAlign.Start)
 
                         Row() {
-                            bottomBtn(src: @r(app.media.jia))
+                            Button().style(unfold.icon())
+                            .onClick {
+                                match (unfold) {
+                                    case Hide => unfold = Appear
+                                    case Appear => unfold = Hide
+                                }
+                            }
                             Row().width(5)
 
-                            Button()
-                            .shape(ShapeType.Normal)
-                            .height(30)
-                            .width(30)
-                            .borderRadius(30)
-                            .backgroundImage(src: state[1].icon())
-                            .backgroundImageSize(width: 30, height: 30)
-                            .backgroundColor(0xffffff)
+                            Button().style(state[1].icon())
                             .onClick {
+                                if (choiceList.totalCount() != 0) {
+                                    choiceList.clear()
+                                }
                                 match (state) {
                                     case (chatState, Input) =>
                                         if (let New <- chatState) { caption = input }
@@ -237,7 +348,9 @@ class EntryView {
                                         return
                                     case _ => return
                                 }
+
                                 currentChat.append(Message(I, input))
+
                                 taskThread = spawn {
                                     robot.chat(currentChat[-1].content) { slice: String =>
                                         if (Thread.currentThread.hasPendingCancellation) {
@@ -262,6 +375,40 @@ class EntryView {
                             }
                         }.width(30.percent)
                         .justifyContent(FlexAlign.End)
+                    }
+                    if (let Appear <- unfold) {
+                        Row() {
+                            Column(){
+                                Column() {
+                                   Image(@r(app.media.cam)).width(25).height(25)
+                                }.style()
+
+                                Text("拍照識文字").style()
+                            }
+                            Column(){
+                                Column() {
+                                   Image(@r(app.media.pic)).width(25).height(25)
+                                }.style()
+                                .onClick { e =>
+                                    openPicture()
+                                }
+
+                                Text("圖片識文字").style()
+                            }
+                            Column(){
+                                Column() {
+                                   Image(@r(app.media.fold)).width(25).height(25)
+                                }.style()
+                                .onClick { e =>
+                                    openDocument()
+                                }
+
+                                Text("檔案").style()
+                            }
+                        }
+                        .width(100.percent)
+                        .padding(left: 5, right: 5, top: 12)
+                        .justifyContent(FlexAlign.SpaceBetween)
                     }
                 }
                 .width(100.percent)

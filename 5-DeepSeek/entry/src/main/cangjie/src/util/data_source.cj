@@ -69,4 +69,9 @@ public class GeneralDataSource<T> <: IDataSource<T> {
         data.clear()
         notifyChange()
     }
+
+    public func delete(index: Int64) {
+        data.remove(index)
+        notifyChange()
+    }
 }

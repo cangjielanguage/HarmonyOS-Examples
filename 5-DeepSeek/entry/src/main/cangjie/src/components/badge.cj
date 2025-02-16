@@ -7,7 +7,8 @@ import ohos.base.*
 import ohos.component.*
 import ohos.state_macro_manage.*
 import ohos.state_manage.*
-
+import ohos.router.Router
+import cj_res_entry.*
 @Builder
 public func ChatAvatar(src!: CJResource, size!: Int64 = 50) {
     Image(src).width(size).height(size).borderRadius(size / 2)
@@ -70,16 +71,30 @@ public func userAvatarLine(src!: CJResource, text!: String) {
     .borderStyle(BorderStyle.Solid)
     .borderWidth(EdgeWidths(top:1.vp,bottom:1.vp))
     .borderColor(0xf2f2f2)
+    .onClick { _ =>
+        Router.push(url: "userView")
+    }
 }
 
 @Builder
-public func bottomBtn(src!: CJResource) {
-    Button()
-    .shape(ShapeType.Normal)
-    .height(30)
-    .width(30)
-    .borderRadius(30)
-    .backgroundImage(src: src)
-    .backgroundImageSize(width: 30, height: 30)
-    .backgroundColor(0xffffff)
+public func smallTitle(text!: String) {
+    Row() {
+        Text(text).fontColor(0x9ba2a8)
+        .fontSize(12)
+        .fontWeight(Bold)
+    }.width(90.percent)
+    .justifyContent(FlexAlign.Start)
+    .margin(left:20)
+    .padding(top:5, bottom:5)
+}
+
+@Builder
+public func radios(group!: String, text!: String, bottom!: Int64) {
+    Row() {
+        Radio(group: "radioGroup", value: text).checked(true).height(22).width(22).margin(right: 15, left: 20)
+        Text(text).fontSize(16).fontWeight(Bold)
+    }
+    .width(100.percent)
+    .justifyContent(FlexAlign.Start)
+    .margin(bottom: bottom)
 }
