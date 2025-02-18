@@ -61,6 +61,11 @@ public class GeneralDataSource<T> <: IDataSource<T> {
         notifyChange()
     }
 
+    public func update(index: Int64, item: T) {
+        data[index] = item
+        notifyChange()
+    }
+
     public func get(): Array<T> {
         data.toArray()
     }

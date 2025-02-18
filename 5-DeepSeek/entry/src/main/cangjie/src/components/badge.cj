@@ -54,7 +54,6 @@ public func bottomImage(src!: CJResource, text!: String) {
     .padding(top:7,bottom:7,left:10,right:10)
 }
 
-
 @Builder
 public func userAvatarLine(src!: CJResource, text!: String) {
     Row(){
@@ -86,15 +85,4 @@ public func smallTitle(text!: String) {
     .justifyContent(FlexAlign.Start)
     .margin(left:20)
     .padding(top:5, bottom:5)
-}
-
-@Builder
-public func radios(group!: String, text!: String, bottom!: Int64) {
-    Row() {
-        Radio(group: "radioGroup", value: text).checked(true).height(22).width(22).margin(right: 15, left: 20)
-        Text(text).fontSize(16).fontWeight(Bold)
-    }
-    .width(100.percent)
-    .justifyContent(FlexAlign.Start)
-    .margin(bottom: bottom)
 }
