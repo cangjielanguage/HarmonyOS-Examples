@@ -211,11 +211,51 @@ public class userView {
         Router.push(url: "aboutView", params: params)
     }
 
-    var colorDialogController: CustomDialogController = CustomDialogController(CustomDialogControllerOptions(builder: radioDialog(selectValues: selectValues, title: "颜色主题", radioList: ["系统", "浅色", "深色"], currentIndex: 0), maskColor: Color(0x66000000), customStyle: true))
-    var languageDialogController: CustomDialogController = CustomDialogController(CustomDialogControllerOptions(builder: radioDialog(selectValues: selectValues, title: "应用语言", radioList: ["系统", "中文(繁体中文)", "中文(简体中文)", "中文(香港)", "hrvatski", "dansk", "Nederlands", "English", "Filipino", "suomi", "Deutsch", "magyar", "Indonesia", "italiano", "日本语"], currentIndex: 1), maskColor: Color(0x66000000), customStyle: true))
-    var logoutDialogController: CustomDialogController = CustomDialogController(CustomDialogControllerOptions(builder: alertDialog(title: "确认登出？", content: "登出不会遗失任何资料，你仍可登录此账号", buttonText: "登出"), maskColor: Color(0x66000000), customStyle: true))
-    var historyDialogController: CustomDialogController = CustomDialogController(CustomDialogControllerOptions(builder: alertDialog(title: "删除所有对话", content: "如点击确认删除，曾前账号的所有史对话將被清空，无法找回。确认要删除所有历史对话吗?", buttonText: "确认删除"), maskColor: Color(0x66000000), customStyle: true))
-    var userDialogController: CustomDialogController = CustomDialogController(CustomDialogControllerOptions(builder: alertDialog(title: "确认删除账号", content: "注销后，你将无法存取 DeepSeek 的所有服务。如你的开放平台账户中尚有储值余额，注销即视为放弃。", buttonText: "删除"), maskColor: Color(0x66000000), customStyle: true))
+    var colorDialogController: CustomDialogController = CustomDialogController(
+        CustomDialogControllerOptions(
+            builder: radioDialog(
+                selectValues: selectValues, title: "颜色主题",
+                radioList: ["系统", "浅色", "深色"],
+                currentIndex: 0),
+            maskColor: Color(0x66000000),
+            customStyle: true)
+        )
+    var languageDialogController: CustomDialogController = CustomDialogController(
+        CustomDialogControllerOptions(
+            builder: radioDialog(selectValues: selectValues, title: "应用语言",
+                radioList: ["系统", "中文(繁体中文)", "中文(简体中文)", "中文(香港)", "hrvatski", "dansk", "Nederlands",
+                    "English", "Filipino", "suomi", "Deutsch", "magyar", "Indonesia", "italiano", "日本语"],
+                currentIndex: 1),
+            maskColor: Color(0x66000000),
+            customStyle: true)
+        )
+    var logoutDialogController: CustomDialogController = CustomDialogController(
+        CustomDialogControllerOptions(
+            builder: alertDialog(
+                title: "确认登出？",
+                content: "登出不会遗失任何资料，你仍可登录此账号",
+                buttonText: "登出"),
+            maskColor: Color(0x66000000),
+            customStyle: true)
+        )
+    var historyDialogController: CustomDialogController = CustomDialogController(
+        CustomDialogControllerOptions(
+            builder: alertDialog(
+                title: "删除所有对话",
+                content: "如点击确认删除，曾前账号的所有史对话將被清空，无法找回。确认要删除所有历史对话吗?",
+                buttonText: "确认删除"),
+            maskColor: Color(0x66000000),
+            customStyle: true)
+        )
+    var userDialogController: CustomDialogController = CustomDialogController(
+        CustomDialogControllerOptions(
+            builder: alertDialog(
+                title: "确认删除账号",
+                content: "注销后，你将无法存取 DeepSeek 的所有服务。如你的开放平台账户中尚有储值余额，注销即视为放弃。",
+                buttonText: "删除"),
+            maskColor: Color(0x66000000),
+            customStyle: true)
+        )
 
     func openColorDialog() {
         colorDialogController.`open`()
@@ -249,9 +289,7 @@ public class userView {
                     .onClick({
                         e: ClickEvent => this.onBackBtnClick()
                     })
-
                     Text("账户").style(size: 16, weight: FontWeight.Bold)
-
                     Column().width(22)
                 }.style()
 
@@ -317,6 +355,5 @@ public class userView {
         .backgroundColor(0xfafafa)
         .width(100.percent)
         .height(100.percent)
-
     }
 }
