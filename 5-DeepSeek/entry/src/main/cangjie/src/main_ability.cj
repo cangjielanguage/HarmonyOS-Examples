@@ -5,7 +5,6 @@ internal import ohos.ability.AbilityStage
 internal import ohos.ability.AbilityContext
 internal import ohos.ability.LaunchReason
 internal import cj_res_entry.app
-import ohos.file_picker.*
 
 var globalAbilityContext: Option<AbilityContext> = Option<AbilityContext>.None
 
@@ -30,17 +29,3 @@ class MainAbility <: Ability {
     }
 }
 
-func createAbility(): MainAbility {
-    MainAbility()
-}
-
-let ABILITY_REGISTER_RESULT = Ability.registerCreator("CangjieAbility", createAbility)
-
-func getContext(): AbilityContext {
-    match (globalAbilityContext) {
-        case Some(context) =>
-            context
-        case _ =>
-            throw Exception("get globalAbilityContext failed")
-    }
-}

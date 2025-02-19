@@ -168,51 +168,32 @@ class EntryView {
         state = state_
     }
 
-    func dealWithFileName (name: String) {
-        return Path(name).fileName.getOrDefault{''}
-    }
-
     func openPicture() {
-        let actualContext: AbilityContext = getContext()
-        let picker = PhotoViewPicker(actualContext)
-        let option = PhotoSelectOptions(MIMEType: PhotoViewMIMETypes.IMAGE_TYPE, maxSelectNumber: 20)
-        let photoResultCallback = {
-            errorCode: Option<AsyncError>, data: Option<PhotoSelectResult> => match (errorCode) {
-                case Some(e) =>
-                    AppLog.info("photo select error: errcode is ${e.code}")
-                case _ =>
-                    match (data) {
-                        case Some(value) =>
-                            Hilog.info(0, "hilog_picture", "******Info: ${value.photoUris}******")
-                            for (img in value.photoUris) {
-                                choiceList.append((dealWithFileName(img), IMG))
-                            }
-                            AppLog.info("photoUris is ${value.photoUris}")
-                            AppLog.info("isOriginalPhoto is ${value.isOriginalPhoto}")
-                        case _ => AppLog.info("photo select error: data is null")
-                    }
+        let picker = PhotoViewPicker(globalAbilityContext.getOrThrow())
+        let callback = { error: Option<AsyncError>, result: Option<PhotoSelectResult> =>
+            if (let Some(result) <- result) {
+                for (path in result.photoUris) {
+                    choiceList.append((Path(path).fileName.getOrDefault {''}, IMG))
+                }
+            } else if (let Some(error) <- error) {
+                AppLog.info("photo select error: ${error.code}")
             }
         }
-        picker.select(photoResultCallback, option: option)
+        picker.select(callback, option:
+            PhotoSelectOptions(MIMEType: PhotoViewMIMETypes.IMAGE_TYPE, maxSelectNumber: 20))
     }
 
     func openDocument() {
-        let actualContext: AbilityContext = getContext()
-        let picker = DocumentViewPicker(actualContext)
-        let option = DocumentSelectOptions(selectMode: DocumentSelectMode.FILE, maxSelectNumber:10)
-        let documentSelectCallback = {
-            errorCode: Option<AsyncError>, data: Option<Array<String>> => match (errorCode) {
-                case Some(e) =>
-                    Hilog.info(0, "hilog_fold","document select error: errcode is ${e.code}")
-                case _ =>
-                    match (data) {
-                        case Some(value) =>
-                            AppLog.info("documentUris is ${value}")
-                        case _ => AppLog.info("document select error: data is null")
-                    }
+        let picker = DocumentViewPicker(globalAbilityContext.getOrThrow())
+        let callback = { error: Option<AsyncError>, uris: Option<Array<String>> =>
+            if (let Some(uris) <- uris) {
+                AppLog.info("select files: ${uris}")
+            } else if (let Some(error) <- error) {
+                AppLog.info("file select error: ${error.code}")
             }
         }
-        picker.select(documentSelectCallback, option: option)
+        picker.select(callback, option:
+            DocumentSelectOptions(selectMode: DocumentSelectMode.FILE, maxSelectNumber:10))
     }
 
     func build() {
@@ -292,7 +273,7 @@ class EntryView {
                 .align(Alignment.TopStart)
                 .layoutWeight(1)
                 .backgroundColor(0xffffff)
-                .onClick { e: ClickEvent => swiperController.showNext() }
+                .onClick { _ => swiperController.showNext() }
 
                 // 底部输入及按钮区部分
                 Column(10) {
