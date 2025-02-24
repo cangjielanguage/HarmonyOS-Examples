@@ -1,0 +1,55 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\qgsws\\.ohos\\config\\default_ColorPicker_kUs8o3AR_KPqVKxRqbjcNtzcxrg6cVHxXpn-3g-bCt8=.cer",
+          "storePassword": "0000001BCC08EE99CCC6F0291BF307AD435ABB783997217888E3B72E4B7B5D621662977A61713827F94876",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B282F50300F9BB4ED0CC4D8FED2812F439C8703608C6B2DA28947A17E6241892268BAFB2C8B572C",
+          "profile": "C:\\Users\\qgsws\\.ohos\\config\\default_ColorPicker_kUs8o3AR_KPqVKxRqbjcNtzcxrg6cVHxXpn-3g-bCt8=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\qgsws\\.ohos\\config\\default_ColorPicker_kUs8o3AR_KPqVKxRqbjcNtzcxrg6cVHxXpn-3g-bCt8=.p12"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compatibleSdkVersion": "5.0.2(14)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}
