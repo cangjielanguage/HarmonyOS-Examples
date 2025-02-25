@@ -2,11 +2,11 @@ package ohos_app_cangjie_entry
 
 import ohos.base.*
 import ohos.component.*
-import ohos.state_macro_manage.*
-import ohos.state_manage.*
-import ohos.resource_manager.*
-import ohos.hilog.*
 import ohos.concurrency.launch
+import ohos.hilog.*
+import ohos.resource_manager.*
+import ohos.state_manage.*
+import ohos.state_macro_manage.*
 import cj_res_entry.*
 
 import ohos_app_cangjie_entry.components.*
@@ -14,13 +14,11 @@ import ohos_app_cangjie_entry.chat.*
 import ohos_app_cangjie_entry.mock.*
 import ohos_app_cangjie_entry.util.*
 import ohos_app_cangjie_entry.pages.*
-import ohos.file_picker.*
 import ohos.router.Router
 
 import std.collection.*
 import std.sync.*
 import std.time.*
-import std.fs.*
 
 enum ChatState {
     New | History | Modified
@@ -37,19 +35,8 @@ enum IOState {
         }
     }
 }
-
+// 管理对话状态
 type State = (ChatState, IOState)
-
-enum AddState {
-    Appear | Hide
-
-    func icon(): CJResource {
-        match (this) {
-            case Appear => @r(app.media.cha)
-            case Hide => @r(app.media.jia)
-        }
-    }
-}
 
 extend Button {
     func style(src: CJResource) {
@@ -63,36 +50,6 @@ extend Button {
     }
 }
 
-extend Column {
-    func style() {
-        this.width(110)
-        .height(75)
-        .backgroundColor(0xf5f5f5)
-        .borderRadius(20)
-        .justifyContent(FlexAlign.Center)
-        .alignItems(HorizontalAlign.Center)
-    }
-}
-
-extend Row {
-    func style() {
-        this.backgroundColor(0xffffff)
-        .padding(top:10,bottom:10,left:15)
-        .borderStyle(BorderStyle.Solid)
-        .borderWidth(EdgeWidths(top:1.vp,bottom:1.vp))
-        .borderColor(0xf2f2f2)
-    }
-}
-
-extend Text {
-    func style() {
-        this.fontColor(0x717171)
-        .fontSize(14)
-        .margin(top:5)
-    }
-}
-
-
 @Entry
 @Component
 class EntryView {
@@ -105,9 +62,13 @@ class EntryView {
     @State
     var state: State = (New, Empty)
     @State
+    var expand: Bool = false
+    @State
     var currentChat: GeneralDataSource<Message> = GeneralDataSource<Message>()
     @State
     var chatHistory: GeneralDataSource<Chat> = GeneralDataSource<Chat>([chat1, chat2, chat3, chat4, chat5, chat6, chat7, chat8, chat9])
+    @State
+    var attachments: GeneralDataSource<(String, FileType)> = GeneralDataSource<(String, FileType)>()
     // 示例使用 SiliconFlow 提供的服务接口
     var robot: LLM = LLM(url: 'https://api.siliconflow.cn/v1/chat/completions',
         // 如果示例自带的密钥失效，请自行注册，https://cloud.siliconflow.cn/account/ak
@@ -117,10 +78,6 @@ class EntryView {
     var taskThread: Option<Future<Unit>> = None
     let swiperController: SwiperController = SwiperController()
     let scroller: Scroller = Scroller()
-    @State
-    var unfold: AddState = Hide
-    @State
-    var choiceList: GeneralDataSource<(String, FileType)> = GeneralDataSource<(String, FileType)>()
 
     func loadChat(index: Int64) {
         currentChat.set(chatHistory[index].messages)
@@ -168,57 +125,29 @@ class EntryView {
         state = state_
     }
 
-    func openPicture() {
-        let picker = PhotoViewPicker(globalAbilityContext.getOrThrow())
-        let callback = { error: Option<AsyncError>, result: Option<PhotoSelectResult> =>
-            if (let Some(result) <- result) {
-                for (path in result.photoUris) {
-                    choiceList.append((Path(path).fileName.getOrDefault {''}, IMG))
-                }
-            } else if (let Some(error) <- error) {
-                AppLog.info("photo select error: ${error.code}")
-            }
-        }
-        picker.select(callback, option:
-            PhotoSelectOptions(MIMEType: PhotoViewMIMETypes.IMAGE_TYPE, maxSelectNumber: 20))
-    }
-
-    func openDocument() {
-        let picker = DocumentViewPicker(globalAbilityContext.getOrThrow())
-        let callback = { error: Option<AsyncError>, uris: Option<Array<String>> =>
-            if (let Some(uris) <- uris) {
-                AppLog.info("select files: ${uris}")
-            } else if (let Some(error) <- error) {
-                AppLog.info("file select error: ${error.code}")
-            }
-        }
-        picker.select(callback, option:
-            DocumentSelectOptions(selectMode: DocumentSelectMode.FILE, maxSelectNumber:10))
-    }
-
     func build() {
         Swiper(swiperController) {
             // 侧栏
-            Column() {
+            Column {
                 ChatList(chatData: chatHistory, onSelect: { index =>
                     reset((History, Empty))
                     loadChat(index)
                     caption = currentChat[0].content
                     swiperController.showNext()
                 })
-                userAvatarLine(src: @r(app.media.user), text: '仓颉')
+                UserAvatarLine(src: @r(app.media.user), text: '仓颉')
             }.width(72.percent).height(100.percent).backgroundColor(0xffffff)
 
             // 主页面
-            Column() {
-                // 抬头部分
-                Row() {
+            Column {
+                // 标题栏
+                Row {
                     Image(@r(app.media.history))
                         .fillColor(0x000000)
                         .size(width: 30, height: 30)
                         .onClick { _ => swiperController.showPrevious() }
 
-                    Row() {
+                    Row {
                         Text(caption)
                             .fontSize(17)
                             .fontWeight(Bold)
@@ -226,7 +155,7 @@ class EntryView {
                             .textOverflow(TextOverflow.Ellipsis)
                     }.width(75.percent).justifyContent(FlexAlign.Center)
 
-                    Image(@r(app.media.add)).fillColor(0x000000).size(width: 30, height: 30)
+                    Image(@r(app.media.new)).fillColor(0x000000).size(width: 30, height: 30)
                     .onClick { _ =>
                         reset((New, Empty))
                         caption = '新对话'
@@ -240,21 +169,12 @@ class EntryView {
                     edges: [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]
                 )
 
+                // 新聊天 Slogan 展示
                 if (let (New, _) <- state) {
-                    Column() {
-                        Image(@r(app.media.logo))
-                            .width(80).height(60).margin(top: 20).borderRadius(20)
-                        Text("嗨！我是 DeepSeek")
-                            .fontSize(20)
-                            .fontWeight(Bold)
-                            .margin(top: 20)
-
-                        Text("我可以帮你搜索、答疑、写作，请把你的任务交给我吧~")
-                            .margin(top: 15).fontColor(0x999999).width(300).textAlign(TextAlign.Center)
-                    }.width(100.percent).height(60.percent).justifyContent(FlexAlign.Center)
+                    Slogan()
                 }
 
-                // 聊天列表部分
+                // 对话消息气泡
                 Scroll(scroller) {
                     Column(20) {
                         LazyForEach(currentChat, itemGeneratorFunc: { item: Message, _: Int64 =>
@@ -275,10 +195,10 @@ class EntryView {
                 .backgroundColor(0xffffff)
                 .onClick { _ => swiperController.showNext() }
 
-                // 底部输入及按钮区部分
+                // 底部控制栏
                 Column(10) {
-                    FileLine(dataList: choiceList)
-                    Row() {
+                    FileLine(dataList: attachments) // 选中的文件/图片浮动在输入栏上面
+                    Row {
                         TextInput(text: input, placeholder: '给 DeepSeek 发送消息')
                         .height(50)
                         .fontColor(0x717171)
@@ -295,29 +215,22 @@ class EntryView {
                         }
                     }
 
-                    Row() {
-                        Row() {
-                            bottomImage(src: @r(app.media.deep), text: '深度思考 (R1)')
+                    Row {
+                        Row {
+                            Switch(src: @r(app.media.deep), text: '深度思考 (R1)')
                             Row().width(5)
-                            bottomImage(src: @r(app.media.net), text: '联网搜索')
+                            Switch(src: @r(app.media.net), text: '联网搜索')
                         }.width(70.percent)
                         .justifyContent(FlexAlign.Start)
 
-                        Row() {
-                            Button().style(unfold.icon())
-                            .onClick {
-                                match (unfold) {
-                                    case Hide => unfold = Appear
-                                    case Appear => unfold = Hide
-                                }
-                            }
+                        Row {
+                            Button()
+                                .style(if (expand) { @r(app.media.close) } else { @r(app.media.add) })
+                                .onClick { expand = !expand }
                             Row().width(5)
-
+                            // 发送&终止按钮
                             Button().style(state[1].icon())
                             .onClick {
-                                if (choiceList.totalCount() != 0) {
-                                    choiceList.clear()
-                                }
                                 match (state) {
                                     case (chatState, Input) =>
                                         if (let New <- chatState) { caption = input }
@@ -329,9 +242,9 @@ class EntryView {
                                         return
                                     case _ => return
                                 }
-
                                 currentChat.append(Message(I, input))
-
+                                attachments.clear()
+                                input = ''
                                 taskThread = spawn {
                                     robot.chat(currentChat[-1].content) { slice: String =>
                                         if (Thread.currentThread.hasPendingCancellation) {
@@ -352,40 +265,20 @@ class EntryView {
                                         resetIOState()
                                     }
                                 }
-                                input = ''
                             }
                         }.width(30.percent)
                         .justifyContent(FlexAlign.End)
                     }
-                    if (let Appear <- unfold) {
-                        Row() {
-                            Column(){
-                                Column() {
-                                   Image(@r(app.media.cam)).width(25).height(25)
-                                }.style()
-
-                                Text("拍照識文字").style()
-                            }
-                            Column(){
-                                Column() {
-                                   Image(@r(app.media.pic)).width(25).height(25)
-                                }.style()
-                                .onClick { e =>
-                                    openPicture()
+                    // 图片&文件选择栏
+                    if (expand) {
+                        Row {
+                            Selector(@r(app.media.cam), "拍照识文字")
+                            Selector(@r(app.media.pic), "图片识文字", onClick: { =>
+                                for (uri in getImages()) {
+                                    attachments.append((uri, FileType.Image))
                                 }
-
-                                Text("圖片識文字").style()
-                            }
-                            Column(){
-                                Column() {
-                                   Image(@r(app.media.fold)).width(25).height(25)
-                                }.style()
-                                .onClick { e =>
-                                    openDocument()
-                                }
-
-                                Text("檔案").style()
-                            }
+                            })
+                            Selector(@r(app.media.attachment), "文件", onClick: getFiles)
                         }
                         .width(100.percent)
                         .padding(left: 5, right: 5, top: 12)

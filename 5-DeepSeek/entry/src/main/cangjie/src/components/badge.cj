@@ -9,80 +9,86 @@ import ohos.state_macro_manage.*
 import ohos.state_manage.*
 import ohos.router.Router
 import cj_res_entry.*
+
 @Builder
 public func ChatAvatar(src!: CJResource, size!: Int64 = 50) {
     Image(src).width(size).height(size).borderRadius(size / 2)
 }
 
 @Builder
-public func TheOptions(src!: CJResource, text!: String) {
-    Row() {
-        Text(text)
-        .fontWeight(FontWeight.Medium)
-        .fontSize(17)
-        .width(270)
+public func Slogan() {
+    Column {
+        Image(@r(app.media.logo))
+            .width(80).height(60).margin(top: 20).borderRadius(20)
+        Text("嗨！我是 DeepSeek")
+            .fontSize(20)
+            .fontWeight(Bold)
+            .margin(top: 20)
 
-        Image(src)
-        .size(width: 25, height: 25)
-    }
-    .borderRadius(20)
-    .borderColor(0x6d767e)
-    .shadow(radius: 50, color:Color(0xececec))
-    .padding(25)
-    .margin(bottom:20)
-    .width(90.percent)
+        Text("我可以帮你搜索、答疑、写作，请把你的任务交给我吧~")
+            .margin(top: 15).fontColor(0x999999).width(300).textAlign(TextAlign.Center)
+    }.width(100.percent).height(60.percent).justifyContent(FlexAlign.Center)
 }
 
 @Builder
-public func bottomImage(src!: CJResource, text!: String) {
+public func Switch(src!: CJResource, text!: String) {
     Text() {
         ImageSpan(src)
-        .width(18)
-        .height(18)
-        .objectFit(ImageFit.Contain)
-        .verticalAlign(ImageSpanAlignment.CENTER)
-        .margin(right:5)
+            .width(18)
+            .height(18)
+            .objectFit(ImageFit.Contain)
+            .verticalAlign(ImageSpanAlignment.CENTER)
+            .margin(right: 5)
         Span(text)
-        .fontColor(0x717171)
-        .backgroundColor(0xf5f5f5)
-        .layoutWeight(1)
-        .borderRadius(50)
-        .fontSize(14)
+            .fontColor(0x717171)
+            .backgroundColor(0xf5f5f5)
+            .layoutWeight(1)
+            .borderRadius(50)
+            .fontSize(14)
     }
     .backgroundColor(0xf5f5f5)
     .borderRadius(50)
-    .padding(top:7,bottom:7,left:10,right:10)
+    .padding(top: 7, bottom: 7, left: 10, right: 10)
 }
 
 @Builder
-public func userAvatarLine(src!: CJResource, text!: String) {
-    Row(){
-        ChatAvatar(src: src,size:40)
+public func Selector(image: CJResource, caption: String, onClick!: () -> Unit = {=>}) {
+    Column {
+        Column {
+           Image(image).width(25).height(25)
+        }
+        .width(110)
+        .height(75)
+        .backgroundColor(0xf5f5f5)
+        .borderRadius(20)
+        .justifyContent(FlexAlign.Center)
+        .alignItems(HorizontalAlign.Center)
+        .onClick { _ => onClick() }
+
+        Text(caption)
+        .fontColor(0x717171)
+        .fontSize(14)
+        .margin(top: 5)
+    }
+}
+
+@Builder
+public func UserAvatarLine(src!: CJResource, text!: String) {
+    Row() {
+        ChatAvatar(src: src, size: 40)
         Text(text)
         .height(50)
         .fontColor(0x000000)
         .backgroundColor(0xffffff)
         .layoutWeight(1)
-        .margin(left:10)
+        .margin(left: 10)
     }
     .backgroundColor(0xffffff)
-    .padding(top:10,bottom:10,left:15)
+    .padding(top: 10, bottom: 10, left: 15)
     .borderStyle(BorderStyle.Solid)
-    .borderWidth(EdgeWidths(top:1.vp,bottom:1.vp))
+    .borderWidth(EdgeWidths(top: 1.vp, bottom: 1.vp))
     .borderColor(0xf2f2f2)
     .onClick { _ =>
         Router.push(url: "userView")
     }
-}
-
-@Builder
-public func smallTitle(text!: String) {
-    Row() {
-        Text(text).fontColor(0x9ba2a8)
-        .fontSize(12)
-        .fontWeight(Bold)
-    }.width(90.percent)
-    .justifyContent(FlexAlign.Start)
-    .margin(left:20)
-    .padding(top:5, bottom:5)
 }

@@ -9,12 +9,10 @@ import ohos.state_manage.*
 import ohos.resource_manager.*
 import cj_res_entry.*
 import ohos.router.Router
-import ohos_app_cangjie_entry.components.smallTitle
 import ohos_app_cangjie_entry.util.*
 import ohos.prompt_action.*
 import encoding.json.*
 import std.collection.*
-
 
 extend Text {
     func style(color!: Color = Color(0x000000), size!: Int64 = 12, weight!: FontWeight = FontWeight.Medium) {
@@ -146,38 +144,6 @@ public class userView {
 
     public func noEvent () {}
 
-    @Builder
-    public func userListItem(src!: CJResource, name!: String, text!: String = "", color!: Color = Color(0x000000), next!: Bool = true, event!: () -> Unit = noEvent) {
-        Row() {
-            Row() {
-                Image(src).size(width: 15, height: 15).margin(right: 15)
-                Text(name)
-                .fontColor(color)
-                .fontSize(14)
-                .fontWeight(FontWeight.Medium)
-            }.justifyContent(FlexAlign.Start)
-
-            Row() {
-                if (text != "") {
-                    Text(text)
-                    .fontColor(color)
-                    .fontSize(14)
-                    .fontWeight(FontWeight.Medium)
-                    .margin(right: 5)
-                }
-                if (next) {
-                    Image(@r(app.media.next)).size(width: 20, height: 20)
-                }
-            }.justifyContent(FlexAlign.End)
-        }.width(100.percent)
-        .backgroundColor(0xffffff)
-        .padding(left: 0, right: 0, bottom: 10, top: 10)
-        .justifyContent(FlexAlign.SpaceBetween)
-        .onClick ({ e =>
-            event()
-        })
-    }
-
     // 回退的按钮点击
     func onBackBtnClick() {
         Router.back()
@@ -281,6 +247,51 @@ public class userView {
         PromptAction.showToast(message: "目前已经是最新版本")
     }
 
+    @Builder
+    func Item(src!: CJResource, name!: String, text!: String = "",
+            color!: Color = Color(0x000000), next!: Bool = true, event!: () -> Unit = noEvent) {
+        Row() {
+            Row() {
+                Image(src).size(width: 15, height: 15).margin(right: 15)
+                Text(name)
+                .fontColor(color)
+                .fontSize(14)
+                .fontWeight(FontWeight.Medium)
+            }.justifyContent(FlexAlign.Start)
+
+            Row() {
+                if (!text.isEmpty()) {
+                    Text(text)
+                    .fontColor(color)
+                    .fontSize(14)
+                    .fontWeight(FontWeight.Medium)
+                    .margin(right: 5)
+                }
+                if (next) {
+                    Image(@r(app.media.next)).size(width: 20, height: 20)
+                }
+            }.justifyContent(FlexAlign.End)
+        }.width(100.percent)
+        .backgroundColor(0xffffff)
+        .padding(left: 0, right: 0, bottom: 10, top: 10)
+        .justifyContent(FlexAlign.SpaceBetween)
+        .onClick ({ e =>
+            event()
+        })
+    }
+
+    @Builder
+    func Title(text: String) {
+        Row() {
+            Text(text).fontColor(0x9ba2a8)
+            .fontSize(12)
+            .fontWeight(Bold)
+        }.width(90.percent)
+        .justifyContent(FlexAlign.Start)
+        .margin(left: 20)
+        .padding(top: 5, bottom: 5)
+    }
+
     func build() {
         Scroll() {
             Column() {
@@ -294,32 +305,32 @@ public class userView {
                 }.style()
 
                 Column() {
-                    smallTitle(text: "账户")
+                    Title("账户")
                     Column() {
-                        userListItem(src: @r(app.media.phone), name: "手机号码", text: "138****3838", next: false)
-                        userListItem(src: @r(app.media.wechat), name: "微信", text: "已绑定", next: false)
+                        Item(src: @r(app.media.phone), name: "手机号码", text: "138****3838", next: false)
+                        Item(src: @r(app.media.wechat), name: "微信", text: "已绑定", next: false)
                     }.style()
                 }.margin(bottom: 10)
 
                 Column() {
-                    smallTitle(text: "关于")
+                    Title("关于")
                     Column() {
-                        userListItem(src: @r(app.media.agreement), name: "用户协议", event: toUserAgreementPage)
-                        userListItem(src: @r(app.media.privacy), name: "隐私政策", event: toPrivacyPolicyPage)
-                        userListItem(src: @r(app.media.share), name: "第三方资讯共享清单", event: toThirdPartyInfoSharingListPage)
-                        userListItem(src: @r(app.media.limit), name: "应用程式权限", event: toAppPermissionsPage)
-                        userListItem(src: @r(app.media.update), name: "检查更新", text: "1.0.7(36)", event: toUpdateApp)
+                        Item(src: @r(app.media.agreement), name: "用户协议", event: toUserAgreementPage)
+                        Item(src: @r(app.media.privacy), name: "隐私政策", event: toPrivacyPolicyPage)
+                        Item(src: @r(app.media.share), name: "第三方资讯共享清单", event: toThirdPartyInfoSharingListPage)
+                        Item(src: @r(app.media.limit), name: "应用程式权限", event: toAppPermissionsPage)
+                        Item(src: @r(app.media.update), name: "检查更新", text: "1.0.7(36)", event: toUpdateApp)
                     }.style()
                 }.margin(bottom: 10)
 
                 Column() {
-                    smallTitle(text: "应用")
+                    Title("应用")
                     Column() {
                         LazyForEach(selectValues, itemGeneratorFunc: {item: String, index: Int64 =>
                             if (index == 0) {
-                                userListItem(src: @r(app.media.color), name: "颜色主题", text: item, event: openColorDialog)
+                                Item(src: @r(app.media.color), name: "颜色主题", text: item, event: openColorDialog)
                             } else if (index == 1) {
-                                userListItem(src: @r(app.media.language), name: "应用语言", text: item, event: openLanguageDialog)
+                                Item(src: @r(app.media.language), name: "应用语言", text: item, event: openLanguageDialog)
                             }
                         })
                     }.style()
@@ -327,20 +338,20 @@ public class userView {
 
                 Column() {
                     Column() {
-                        userListItem(src: @r(app.media.us), name: "联络我们")
+                        Item(src: @r(app.media.us), name: "联络我们")
                     }.style()
                 }.margin(bottom: 18)
 
                 Column() {
                     Column() {
-                        userListItem(src: @r(app.media.out), name: "登出", next: false, event: openLogoutDialog)
+                        Item(src: @r(app.media.out), name: "登出", next: false, event: openLogoutDialog)
                     }.style()
                 }.margin(bottom: 18)
 
                 Column() {
                     Column() {
-                        userListItem(src: @r(app.media.deletehistory), name: "删除所有历史对话", color: Color(0xd74c47), next: false, event: openHistoryDialog)
-                        userListItem(src: @r(app.media.deleteuser), name: "删除账户", color: Color(0xd74c47), next: false, event: openUserDialog)
+                        Item(src: @r(app.media.deletehistory), name: "删除所有历史对话", color: Color(0xd74c47), next: false, event: openHistoryDialog)
+                        Item(src: @r(app.media.deleteuser), name: "删除账户", color: Color(0xd74c47), next: false, event: openUserDialog)
                     }.style()
                 }.margin(bottom: 22)
 
