@@ -6,18 +6,7 @@ import ohos.base.*
 import ohos.component.*
 import ohos.state_macro_manage.*
 import ohos.state_manage.*
-import cj_res_entry.*
 import ohos_app_cangjie_entry.util.*
-
-public enum FileType {
-    IMG | DOCUMENT
-    public func icon(): CJResource {
-        match (this) {
-            case IMG => @r(app.media.picture)
-            case DOCUMENT => @r(app.media.file)
-        }
-    }
-}
 
 extend Text {
     func style(fcolor: Color, fsize: Int64, width: Int64) {
