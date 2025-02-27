@@ -6,9 +6,9 @@ import encoding.json.*
 import encoding.json.stream.*
 import std.io.ByteArrayStream
 import std.collection.HashMap
+import std.collection.ArrayList
 import CJson.jsonmacro.*
 import CJson.*
-import std.collection.ArrayList
 
 public enum Role <: ToString {
     I | AI | System

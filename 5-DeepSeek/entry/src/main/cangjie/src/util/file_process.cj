@@ -11,6 +11,7 @@ import cj_res_entry.*
 import std.collection.ArrayList
 import std.fs.*
 import ohos.hilog.*
+
 public var g_abilityContext: Option<AbilityContext> = None
 
 public enum FileType {
@@ -28,26 +29,21 @@ public func getImages() {
     let picker = PhotoViewPicker(g_abilityContext.getOrThrow())
     let callback = { error: ?AsyncError, result: ?PhotoSelectResult =>
         if (let Some(result) <- result) {
-            for (path in result.photoUris) {
-                uriList.append(Path(path).fileName.getOrDefault {''})
-            }
-            Hilog.info(0, "hilog_test", "******Info: ${uriList.toString()}******")
+            // Todo: 获取选择的图片路径并处理
+            AppLog.info("select images: ${result.photoUris}")
         } else if (let Some(error) <- error) {
             AppLog.info("photo select error: ${error.code}")
         }
     }
-
     picker.select(callback, option:
         PhotoSelectOptions(MIMEType: PhotoViewMIMETypes.IMAGE_TYPE, maxSelectNumber: 20))
-    Hilog.info(0, "hilog_test2", "******Info: ${uriList.toString()}******")
-    return uriList
 }
 
 public func getFiles() {
     let picker = DocumentViewPicker(g_abilityContext.getOrThrow())
     let callback = { error: ?AsyncError, uris: ?Array<String> =>
         if (let Some(uris) <- uris) {
-            // 当前不做任何处理
+            // Todo: 获取选择的文件路径并处理
             AppLog.info("select files: ${uris}")
         } else if (let Some(error) <- error) {
             AppLog.info("file select error: ${error.code}")
