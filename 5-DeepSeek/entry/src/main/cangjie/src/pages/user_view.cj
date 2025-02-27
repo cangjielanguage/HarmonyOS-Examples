@@ -57,14 +57,14 @@ class radioDialog {
     var currentIndex: Int64
 
     func build() {
-        Column() {
+        Column {
             Text(title).style(size: 18, weight: FontWeight.Bold).height(60)
             Divider().strokeWidth(1).color(0xd5d5d5)
-            Column() {
+            Column {
                 List(space: 25) {
                     ForEach(radioList, itemGeneratorFunc: {item: String, index: Int64 =>
-                        ListItem() {
-                            Row() {
+                        ListItem {
+                            Row {
                                 Radio(group: title, value: item).checked(selectValues[currentIndex] == item).height(22).width(22).margin(right: 15, left: 20).onChange{ isChecked =>
                                     if(isChecked) {
                                         selectValues.update(currentIndex, item)
@@ -107,10 +107,10 @@ class alertDialog {
     var content: String
     var buttonText: String
     func build() {
-        Column() {
+        Column {
             Text(title).style(size: 18, weight: FontWeight.Bold).margin(top: 25, bottom: 15)
             Text(content).style(size: 15).lineHeight(24).width(240).textAlign(TextAlign.Center)
-            Row() {
+            Row {
                 Text("取消").style(color: Color(0x4381e7), size: 18, weight: FontWeight.Bold)
                 .alertBottomStyle()
                 .borderRadius(bottomLeft: 24.vp)
@@ -250,8 +250,8 @@ public class userView {
     @Builder
     func Item(src!: CJResource, name!: String, text!: String = "",
             color!: Color = Color(0x000000), next!: Bool = true, event!: () -> Unit = noEvent) {
-        Row() {
-            Row() {
+        Row {
+            Row {
                 Image(src).size(width: 15, height: 15).margin(right: 15)
                 Text(name)
                 .fontColor(color)
@@ -259,7 +259,7 @@ public class userView {
                 .fontWeight(FontWeight.Medium)
             }.justifyContent(FlexAlign.Start)
 
-            Row() {
+            Row {
                 if (!text.isEmpty()) {
                     Text(text)
                     .fontColor(color)
@@ -282,7 +282,7 @@ public class userView {
 
     @Builder
     func Title(text: String) {
-        Row() {
+        Row {
             Text(text).fontColor(0x9ba2a8)
             .fontSize(12)
             .fontWeight(Bold)
@@ -293,9 +293,9 @@ public class userView {
     }
 
     func build() {
-        Scroll() {
-            Column() {
-                Row() {
+        Scroll {
+            Column {
+                Row {
                     Image(@r(app.media.prev)).size(width: 22, height: 22).fillColor(0x000000)
                     .onClick({
                         e: ClickEvent => this.onBackBtnClick()
@@ -304,17 +304,17 @@ public class userView {
                     Column().width(22)
                 }.style()
 
-                Column() {
+                Column {
                     Title("账户")
-                    Column() {
+                    Column {
                         Item(src: @r(app.media.phone), name: "手机号码", text: "138****3838", next: false)
                         Item(src: @r(app.media.wechat), name: "微信", text: "已绑定", next: false)
                     }.style()
                 }.margin(bottom: 10)
 
-                Column() {
+                Column {
                     Title("关于")
-                    Column() {
+                    Column {
                         Item(src: @r(app.media.agreement), name: "用户协议", event: toUserAgreementPage)
                         Item(src: @r(app.media.privacy), name: "隐私政策", event: toPrivacyPolicyPage)
                         Item(src: @r(app.media.share), name: "第三方资讯共享清单", event: toThirdPartyInfoSharingListPage)
@@ -323,9 +323,9 @@ public class userView {
                     }.style()
                 }.margin(bottom: 10)
 
-                Column() {
+                Column {
                     Title("应用")
-                    Column() {
+                    Column {
                         LazyForEach(selectValues, itemGeneratorFunc: {item: String, index: Int64 =>
                             if (index == 0) {
                                 Item(src: @r(app.media.color), name: "颜色主题", text: item, event: openColorDialog)
@@ -336,26 +336,26 @@ public class userView {
                     }.style()
                 }.margin(bottom: 18)
 
-                Column() {
-                    Column() {
+                Column {
+                    Column {
                         Item(src: @r(app.media.us), name: "联络我们")
                     }.style()
                 }.margin(bottom: 18)
 
-                Column() {
-                    Column() {
+                Column {
+                    Column {
                         Item(src: @r(app.media.out), name: "登出", next: false, event: openLogoutDialog)
                     }.style()
                 }.margin(bottom: 18)
 
-                Column() {
-                    Column() {
+                Column {
+                    Column {
                         Item(src: @r(app.media.deletehistory), name: "删除所有历史对话", color: Color(0xd74c47), next: false, event: openHistoryDialog)
                         Item(src: @r(app.media.deleteuser), name: "删除账户", color: Color(0xd74c47), next: false, event: openUserDialog)
                     }.style()
                 }.margin(bottom: 22)
 
-                Column() {
+                Column {
                     Text("模型名称: Deepseek Chat").style(color: Color(0x737373))
                     Text("备案号: Beijing-DeepseekChat-202404280016").style(color: Color(0x737373))
                     Text("浙ICP备2023025841号-3A").style(color: Color(0x737373))

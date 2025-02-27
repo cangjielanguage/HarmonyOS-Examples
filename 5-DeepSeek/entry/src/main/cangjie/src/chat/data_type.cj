@@ -2,6 +2,13 @@
  * Created on 2024/8/26
  */
 package ohos_app_cangjie_entry.chat
+import encoding.json.*
+import encoding.json.stream.*
+import std.io.ByteArrayStream
+import std.collection.HashMap
+import CJson.jsonmacro.*
+import CJson.*
+import std.collection.ArrayList
 
 public enum Role <: ToString {
     I | AI | System
@@ -14,16 +21,53 @@ public enum Role <: ToString {
     }
 }
 
-public struct Message {
-    public Message(
-        public let role: Role,
-        public let content: String
-    ) {}
+class CustRoleSerializer <: IJsonValueSerializable<Role> {
+    public CustRoleSerializer(let value: Role) {}
+    public static func fromJsonValue(json: JsonValue): Role {
+        let temp_role = json.asString().getValue()
+        var result_role = if (temp_role == 'system') {
+            System
+        } else if (temp_role == 'user') {
+            I
+        } else {
+        	AI
+        }
+        return result_role
+    }
+
+    public func toJsonValue(): JsonValue {
+        return JsonString(this.value.toString())
+    }
 }
 
-public struct Chat {
-    public Chat(
-        public let time: String,
-        public let messages: Array<Message>
-    ) {}
+@JsonSerializable
+public struct Message {
+    @JsonCust[CustRoleSerializer]
+    public var role: Role
+    public var content: String
+    public var reason: String
+    public init() {
+        this.role = System
+        this.content = ""
+        this.reason = ""
+    }
+    public init(role: Role, content: String, reason: String) {
+        this.role = role
+        this.content = content
+        this.reason = reason
+    }
+}
+
+@JsonSerializable
+public struct Chat{
+    public var time: String
+    public var messages: ArrayList<Message>
+    public init() {
+        this.time = ''
+        this.messages = ArrayList<Message>()
+    }
+    public init(time: String, messages: ArrayList<Message>) {
+        this.time = time
+        this.messages = messages
+    }
 }

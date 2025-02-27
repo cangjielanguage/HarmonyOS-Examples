@@ -23,8 +23,8 @@ public class aboutView {
     var src: String = Router.getParamsObject().getFields()["src"].asString().getValue()
 
     func build() {
-        Column() {
-            Row() {
+        Column {
+            Row {
                 Image(@r(app.media.prev)).size(width: 22, height: 22).fillColor(0x000000)
                 .onClick({
                     e: ClickEvent => this.onBackBtnClick()

@@ -78,10 +78,10 @@ public class ChatList {
     }
 
     func build() {
-        Column() {
-            List() {
+        Column {
+            List {
                 LazyForEach(chatData, itemGeneratorFunc: { chat: Chat, id: Int64 =>
-                    ListItem() {
+                    ListItem {
                         ChatListItem(id, chat, drawDate(chat.time))
                     }
                     .backgroundColor(0xffffff)

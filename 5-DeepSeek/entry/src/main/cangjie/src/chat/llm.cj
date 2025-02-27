@@ -10,7 +10,7 @@ import net.tls.*
 public class LLM {
     let client: Client
     let history = StringBuilder()
-    public LLM(let url!: String, let key!: String, let model!: String,
+    public LLM(let url!: String, let key!: String, var model!: String,
         let context!: Bool = false) {
         var config = TlsClientConfig()
         config.verifyMode = TrustAll
@@ -18,6 +18,10 @@ public class LLM {
             .tlsConfig(config)
             .readTimeout(Duration.Max) // AI 服务响应有时候比较慢，这里设置为无限等待
             .build()
+    }
+
+    public func changeModel(model: String) {
+        this.model = model
     }
 
     func encode(role: Role, content: String) {
@@ -50,31 +54,42 @@ public class LLM {
         client.send(request)
     }
 
-    func parse(text: String, stream!: Bool = false) {
+    func parse(text: String, stream!: Bool = false, reason!: Bool = false) {
         let json = JsonValue.fromStr(text).asObject()
         let choices = json.getFields()['choices'].asArray()
         // 流式和非流式情况下，这个字段名称不同
         let key = if (stream) { 'delta' } else { 'message' }
         let message = choices[0].asObject().getFields()[key].asObject()
-        let content = message.getFields()['content'].asString().getValue()
+        let value = if (reason) { 'reasoning_content' } else { 'content' }
+        let content = message.getFields()[value].asString().getValue()
         return content
     }
 
     // 流式对话
-    public func chat(input: String, task: (String) -> Bool) {
+    public func chat(input: String, task: (String, String) -> Bool) {
         let response = send(input, stream: true)
         let output = StringBuilder()
         let buffer = Array<Byte>(1024 * 8, item: 0)
         var length = response.body.read(buffer)
+        var reason = ''
+        var slice = ''
         while (length != 0) {
             let text = String.fromUtf8(buffer[..length])
             const INDEX = 6
             for (line in text.split('\n', removeEmpty: true)) {
                 if (line.size > INDEX && line[INDEX] == b'{') {
                     let json = line[INDEX..line.size]
-                    let slice = parse(json, stream: true)
-                    if (context) { output.append(slice) }
-                    if (!task(slice)) {
+                    if (!json.contains('"reasoning_content":null')) {
+                        reason = parse(json, stream: true, reason: true)
+                    } else {
+                        reason = ''
+                        slice = parse(json, stream: true)
+                        if (output.toString() == '' && slice.startsWith('\n\n')) {
+                            slice = slice.replace('\n\n', '')
+                        }
+                        if (context) { output.append(slice) }
+                    }
+                    if (!task(reason, slice)) {
                         record(',${encode(AI, output.toString())},')
                         return
                     }
