@@ -30,25 +30,37 @@ public func Slogan() {
     }.width(100.percent).height(60.percent).justifyContent(FlexAlign.Center)
 }
 
-@Builder
-public func Switch(src!: CJResource, text!: String) {
-    Text {
-        ImageSpan(src)
-            .width(18)
-            .height(18)
-            .objectFit(ImageFit.Contain)
-            .verticalAlign(ImageSpanAlignment.CENTER)
-            .margin(right: 5)
-        Span(text)
-            .fontColor(0x717171)
-            .backgroundColor(0xf5f5f5)
-            .layoutWeight(1)
-            .borderRadius(50)
-            .fontSize(14)
+@Component
+public class Switch {
+    var caption: String = ''
+    var onImage: CJResource
+    var offImage: CJResource
+    var onChange: (Bool) -> Unit = { _ => }
+    @State
+    var state: Bool = false
+
+    func build() {
+        Text {
+            ImageSpan(if (state) { onImage } else { offImage })
+                .width(18)
+                .height(18)
+                .objectFit(ImageFit.Contain)
+                .verticalAlign(ImageSpanAlignment.CENTER)
+                .margin(right:5)
+            Span(caption)
+                .fontColor(if (state) { Color(0x3f82ee) } else { Color(0x717171) })
+                .backgroundColor(if (state) { Color(0xe7f0fe) } else { Color(0xf5f5f5) })
+                .layoutWeight(1)
+                .borderRadius(50)
+                .fontSize(14)
+        }.backgroundColor(if (state) { Color(0xe7f0fe) } else { Color(0xf5f5f5) })
+        .borderRadius(50)
+        .padding(top: 7, bottom: 7, left: 10, right: 10)
+        .onClick { _ =>
+            state = !state
+            onChange(state)
+        }
     }
-    .backgroundColor(0xf5f5f5)
-    .borderRadius(50)
-    .padding(top: 7, bottom: 7, left: 10, right: 10)
 }
 
 @Builder

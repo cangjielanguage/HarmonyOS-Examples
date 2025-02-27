@@ -28,17 +28,23 @@ public class LLM {
         '{"role":"${role}","content":${JsonString(content)}}'
     }
 
-    func record(message: String) {
-        if (context) {
-            history.append(message)
+    func record(role: Role, message: String) {
+        if (!context) {
+            return
         }
+        let text = if (let AI <- role) {
+            ',' + encode(role, message) + ','
+        } else {
+            encode(role, message)
+        }
+        history.append(text)
     }
 
     func send(input: String, stream!: Bool = false) {
         let message = encode(I, input)
         let content =
             '{"model":"${model}","messages":[${history}${message}],"stream":${stream}}'
-        record(message)
+        record(I, input)
         let request = HttpRequestBuilder()
             .url(url)
             .header('Authorization', 'Bearer ${key}')
@@ -54,7 +60,7 @@ public class LLM {
         client.send(request)
     }
 
-    func parse(text: String, stream!: Bool = false, reason!: Bool = false) {
+    func parse(text: String, stream!: Bool = true, reason!: Bool = false) {
         let json = JsonValue.fromStr(text).asObject()
         let choices = json.getFields()['choices'].asArray()
         // 流式和非流式情况下，这个字段名称不同
@@ -66,38 +72,35 @@ public class LLM {
     }
 
     // 流式对话
-    public func chat(input: String, task: (String, String) -> Bool) {
-        let response = send(input, stream: true)
+    public func chat(input: String, task: (String, Bool) -> Bool) {
+        const INDEX = 6
+        var slice = ''
         let output = StringBuilder()
         let buffer = Array<Byte>(1024 * 8, item: 0)
+        let response = send(input, stream: true)
         var length = response.body.read(buffer)
-        var reason = ''
-        var slice = ''
         while (length != 0) {
             let text = String.fromUtf8(buffer[..length])
-            const INDEX = 6
             for (line in text.split('\n', removeEmpty: true)) {
                 if (line.size > INDEX && line[INDEX] == b'{') {
                     let json = line[INDEX..line.size]
-                    if (!json.contains('"reasoning_content":null')) {
-                        reason = parse(json, stream: true, reason: true)
-                    } else {
-                        reason = ''
-                        slice = parse(json, stream: true)
-                        if (output.toString() == '' && slice.startsWith('\n\n')) {
-                            slice = slice.replace('\n\n', '')
+                    let reason = !json.contains('"reasoning_content":null')
+                    slice = parse(json, reason: reason)
+                    if (!reason && context) {
+                        if (output.size == 0) {
+                            slice = slice.trimLeft('\n')
                         }
-                        if (context) { output.append(slice) }
+                        output.append(slice)
                     }
-                    if (!task(reason, slice)) {
-                        record(',${encode(AI, output.toString())},')
+                    if (!task(slice, reason)) {
+                        record(AI, output.toString())
                         return
                     }
                 }
             }
             length = response.body.read(buffer)
         }
-        record(',${encode(AI, output.toString())},')
+        record(AI, output.toString())
     }
 
     public func preset(context: Array<(Role, String)>) {

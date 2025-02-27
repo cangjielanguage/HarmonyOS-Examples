@@ -56,8 +56,8 @@ public class GeneralDataSource<T> <: IDataSource<T> {
         notifyChange()
     }
 
-    public func set(array: Array<T>) {
-        data = ArrayList(array)
+    public func set(data: ArrayList<T>) {
+        this.data = data.clone()
         notifyChange()
     }
 
