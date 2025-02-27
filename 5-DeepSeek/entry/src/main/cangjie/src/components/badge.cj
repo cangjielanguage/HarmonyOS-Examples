@@ -32,7 +32,7 @@ public func Slogan() {
 
 @Builder
 public func Switch(src!: CJResource, text!: String) {
-    Text() {
+    Text {
         ImageSpan(src)
             .width(18)
             .height(18)
@@ -74,7 +74,7 @@ public func Selector(image: CJResource, caption: String, onClick!: () -> Unit = 
 
 @Builder
 public func UserAvatarLine(src!: CJResource, text!: String) {
-    Row() {
+    Row {
         ChatAvatar(src: src, size: 40)
         Text(text)
         .height(50)

@@ -23,11 +23,12 @@ public class FileLine {
     @Prop var dataList: GeneralDataSource<(String, FileType)>
     let WIDTH: Int64 = 200
     let HEIGHT: Int64 = 50
+    @Link var choiceState: Bool
     @Builder
     public func fileLineItem(text!: String, logo!: CJResource) {
-        Row() {
+        Row {
             Image(logo).width(30).height(30)
-            Column() {
+            Column {
                 Text(text).style(Color(0x000000), 16, WIDTH - 50)
                 Text("已解析").style(Color(0x777777), 14, WIDTH - 50)
             }
@@ -42,12 +43,16 @@ public class FileLine {
         .justifyContent(FlexAlign.SpaceAround)
     }
 
+    func setHeight(choiceState: Bool) {
+        return if (choiceState) { 65 } else { 0 }
+    }
+
     func build() {
-        Row() {
-            List() {
+        Row {
+            List {
                 LazyForEach(dataList, itemGeneratorFunc: { item: (String, FileType), id: Int64 =>
-                    ListItem() {
-                        Row() {
+                    ListItem {
+                        Row {
                             Badge(
                                 BadgeParams(value: "×",
                                 style: BadgeStyle(color: Color(0xffffff), fontSize: 30, badgeSize: 25, badgeColor: Color.RED),
@@ -58,6 +63,9 @@ public class FileLine {
                             }
                             .onClick { _ =>
                                 dataList.delete(id)
+                                if(dataList.totalCount() == 0) {
+                                    choiceState = false
+                                }
                             }
                             .width(WIDTH)
                             .height(HEIGHT)
@@ -66,7 +74,7 @@ public class FileLine {
                 })
             }
             .scrollBar(BarState.Off)
-            .height(65)
+            .height(setHeight(choiceState))
             .listDirection(Axis.Horizontal)
             .align(Alignment.Center)
             .layoutWeight(1)

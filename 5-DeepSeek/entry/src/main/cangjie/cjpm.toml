@@ -14,6 +14,10 @@
       [target.x86_64-unknown-windows-gnu.bin-dependencies.package-option]
 
 [dependencies]
+  [dependencies.CJson]
+    branch = "ohos-5.0"
+    commitId = "ce15c5c552b9c25e3d385b770df473bb0873e4af"
+    git = "https://gitcode.com/Cangjie-TPC/CJson.git"
   [dependencies.cj_res_entry]
     path = "./cj_res"
     version = "1.0.0"

@@ -8,10 +8,9 @@ import ohos.resource_manager.*
 import ohos.state_manage.*
 import ohos.state_macro_manage.*
 import cj_res_entry.*
-
 import ohos_app_cangjie_entry.components.*
 import ohos_app_cangjie_entry.chat.*
-import ohos_app_cangjie_entry.mock.*
+import ohos_app_cangjie_entry.data.*
 import ohos_app_cangjie_entry.util.*
 import ohos_app_cangjie_entry.pages.*
 import ohos.router.Router
@@ -19,7 +18,8 @@ import ohos.router.Router
 import std.collection.*
 import std.sync.*
 import std.time.*
-
+import std.fs.*
+import ohos.hilog.*
 enum ChatState {
     New | History | Modified
 }
@@ -35,6 +35,7 @@ enum IOState {
         }
     }
 }
+
 // 管理对话状态
 type State = (ChatState, IOState)
 
@@ -50,13 +51,60 @@ extend Button {
     }
 }
 
+extend ImageSpan {
+    func style() {
+        this.width(18)
+        .height(18)
+        .objectFit(ImageFit.Contain)
+        .verticalAlign(ImageSpanAlignment.CENTER)
+        .margin(right:5)
+    }
+}
+
+extend Span {
+    func style(font: Color, background: Color) {
+        this.fontColor(font)
+        .backgroundColor(background)
+        .layoutWeight(1)
+        .borderRadius(50)
+        .fontSize(14)
+    }
+}
+
+extend Text {
+    func style() {
+        this.fontColor(0x717171)
+        .fontSize(14)
+        .margin(top:5)
+    }
+    func switchStyle(color: Color) {
+        this.backgroundColor(color)
+        .borderRadius(50)
+        .padding(top:7,bottom:7,left:10,right:10)
+    }
+}
+
+extend Column {
+    func style() {
+        this.width(110)
+        .height(75)
+        .backgroundColor(0xf5f5f5)
+        .borderRadius(20)
+        .justifyContent(FlexAlign.Center)
+        .alignItems(HorizontalAlign.Center)
+    }
+}
+
 @Entry
 @Component
 class EntryView {
+    let filePath = Path("/data/storage/el2/base/haps/entry/files/dataset.json")
     @State
     var input: String = ''
     @State
     var output: String = ''
+    @State
+    var reasons: String = ''
     @State
     var caption: String = '新对话'
     @State
@@ -66,7 +114,7 @@ class EntryView {
     @State
     var currentChat: GeneralDataSource<Message> = GeneralDataSource<Message>()
     @State
-    var chatHistory: GeneralDataSource<Chat> = GeneralDataSource<Chat>([chat1, chat2, chat3, chat4, chat5, chat6, chat7, chat8, chat9])
+    var chatHistory: GeneralDataSource<Chat> = GeneralDataSource<Chat>(readHistory(filePath))
     @State
     var attachments: GeneralDataSource<(String, FileType)> = GeneralDataSource<(String, FileType)>()
     // 示例使用 SiliconFlow 提供的服务接口
@@ -78,9 +126,13 @@ class EntryView {
     var taskThread: Option<Future<Unit>> = None
     let swiperController: SwiperController = SwiperController()
     let scroller: Scroller = Scroller()
+    @State
+    var choiceState: Bool = false
+    @State
+    var deepThink: Bool = false
 
     func loadChat(index: Int64) {
-        currentChat.set(chatHistory[index].messages)
+        currentChat.set(chatHistory[index].messages.toArray())
         chatHistory[index].messages |> map { item =>
             (item.role, item.content)
         } |> collectArray |> robot.preset
@@ -100,9 +152,14 @@ class EntryView {
     }
 
     func appendMessage() {
-        if (!output.isEmpty()) {
-            currentChat.append(Message(AI, output))
-            output = ''
+        if (!output.isEmpty() || !reasons.isEmpty()) {
+            currentChat.append(Message(AI, output, reasons))
+            if (!output.isEmpty()) {
+                output = ''
+            }
+            if (!reasons.isEmpty()) {
+                reasons = ''
+            }
         }
     }
 
@@ -110,7 +167,9 @@ class EntryView {
         match (state) {
             case (Modified, _) =>
                 let time = DateTime.now().toString('yyyy/MM/dd')
-                chatHistory.append(Chat(time, currentChat.get()))
+                let newChat = Chat(time, ArrayList(currentChat.get()))
+                chatHistory.append(newChat)
+                writeHistory(newChat, filePath)
             case _ => ()
         }
     }
@@ -179,14 +238,14 @@ class EntryView {
                     Column(20) {
                         LazyForEach(currentChat, itemGeneratorFunc: { item: Message, _: Int64 =>
                             if (let AI <- item.role) {
-                                MessageLine(content: item.content, self: false)
+                                MessageLine(content: item.content, reason: item.reason, self: false)
                             } else {
-                                MessageLine(content: item.content, self: true)
+                                MessageLine(content: item.content, reason: item.reason, self: true)
                             }
                         })
                         // 流式输出框使用独立组件控制，可避免整体刷新产生的屏闪问题
                         if (let (Modified, Output) <- state) {
-                            MessageLine(content: output, self: false)
+                            MessageLine(content: output, reason: reasons, self: false)
                         }
                     }.padding(top: 0, bottom: 20)
                 }
@@ -197,7 +256,7 @@ class EntryView {
 
                 // 底部控制栏
                 Column(10) {
-                    FileLine(dataList: attachments) // 选中的文件/图片浮动在输入栏上面
+                    FileLine(dataList: attachments, choiceState: choiceState) // 选中的文件/图片浮动在输入栏上面
                     Row {
                         TextInput(text: input, placeholder: '给 DeepSeek 发送消息')
                         .height(50)
@@ -217,9 +276,21 @@ class EntryView {
 
                     Row {
                         Row {
-                            Switch(src: @r(app.media.deep), text: '深度思考 (R1)')
+                            Text {
+                                ImageSpan(if (deepThink) { @r(app.media.deep_) } else { @r(app.media.deep) }).style()
+                                Span('深度思考 (R1)').style(if (deepThink) { Color(0x3f82ee) } else { Color(0x717171) }, if (deepThink) { Color(0xe7f0fe) } else { Color(0xf5f5f5) })
+                            }.switchStyle(if (deepThink) { Color(0xe7f0fe) } else { Color(0xf5f5f5) })
+                            .onClick { _ =>
+                                deepThink = !deepThink
+                                robot.changeModel(if (deepThink) { 'deepseek-ai/DeepSeek-R1' } else { 'deepseek-ai/DeepSeek-V2.5' })
+                            }
+
                             Row().width(5)
-                            Switch(src: @r(app.media.net), text: '联网搜索')
+
+                            Text {
+                                ImageSpan(@r(app.media.net)).style()
+                                Span('联网搜索').style(Color(0x717171), Color(0xf5f5f5))
+                            }.switchStyle(Color(0xf5f5f5))
                         }.width(70.percent)
                         .justifyContent(FlexAlign.Start)
 
@@ -242,15 +313,19 @@ class EntryView {
                                         return
                                     case _ => return
                                 }
-                                currentChat.append(Message(I, input))
-                                attachments.clear()
+                                currentChat.append(Message(I, input, ''))
+                                if (attachments.totalCount() != 0) {
+                                    attachments.clear()
+                                    choiceState = false
+                                }
                                 input = ''
                                 taskThread = spawn {
-                                    robot.chat(currentChat[-1].content) { slice: String =>
+                                    robot.chat(currentChat[-1].content) { reason: String, slice: String =>
                                         if (Thread.currentThread.hasPendingCancellation) {
                                             return false
                                         }
                                         launch {
+                                            reasons += reason
                                             output += slice
                                             scroller.scrollEdge(Edge.Bottom)
                                         }
@@ -276,6 +351,7 @@ class EntryView {
                             Selector(@r(app.media.pic), "图片识文字", onClick: { =>
                                 for (uri in getImages()) {
                                     attachments.append((uri, FileType.Image))
+//                                    choiceState = true // 选择器能够正常返回后需加回
                                 }
                             })
                             Selector(@r(app.media.attachment), "文件", onClick: getFiles)

@@ -8,10 +8,9 @@ import ohos.base.*
 import ohos.file_picker.*
 import ohos.state_macro_manage.*
 import cj_res_entry.*
-
 import std.collection.ArrayList
 import std.fs.*
-
+import ohos.hilog.*
 public var g_abilityContext: Option<AbilityContext> = None
 
 public enum FileType {
@@ -32,12 +31,15 @@ public func getImages() {
             for (path in result.photoUris) {
                 uriList.append(Path(path).fileName.getOrDefault {''})
             }
+            Hilog.info(0, "hilog_test", "******Info: ${uriList.toString()}******")
         } else if (let Some(error) <- error) {
             AppLog.info("photo select error: ${error.code}")
         }
     }
+
     picker.select(callback, option:
         PhotoSelectOptions(MIMEType: PhotoViewMIMETypes.IMAGE_TYPE, maxSelectNumber: 20))
+    Hilog.info(0, "hilog_test2", "******Info: ${uriList.toString()}******")
     return uriList
 }
 
