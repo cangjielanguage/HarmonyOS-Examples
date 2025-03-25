@@ -94,18 +94,8 @@
 
 ![图标](./entry/src/main/resources/base/media/foreground.png)
 
-- 主页
-![主页](./images/main.png)
-
-- 聊天页
-![聊天](./images/chat.png)
-
-- 设置页
-![设置页](./images/settings.png)
-
-- 对话演示
-![对话演示](./images/aichat.gif)
-
+| 主页 ![主页](./images/main.png) | 聊天页![聊天](./images/chat.png) |  对话演示 ![对话演示](./images/aichat.gif) | 设置页 ![设置页](./images/settings.png)  | 
+| ------------ | ------------ | ------------ | ------------ |
 
 ### 更新日志（2024-12-18）
 - 增加一个主页面，用于管理多次对话，支持点击会话框跳转聊天页面，支持会话时间和会话条数统计。
