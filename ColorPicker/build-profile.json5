@@ -5,13 +5,13 @@
         "name": "default",
         "type": "HarmonyOS",
         "material": {
-          "certpath": "C:\\Users\\qgsws\\.ohos\\config\\default_ColorPicker_kUs8o3AR_KPqVKxRqbjcNtzcxrg6cVHxXpn-3g-bCt8=.cer",
-          "storePassword": "0000001BCC08EE99CCC6F0291BF307AD435ABB783997217888E3B72E4B7B5D621662977A61713827F94876",
+          "certpath": "C:\\Users\\zqw\\.ohos\\config\\default_ColorPicker_77oC8MPQ4l6V1VwhzHSv1bW_cCKGihbGbmmZXNQ78g4=.cer",
           "keyAlias": "debugKey",
-          "keyPassword": "0000001B282F50300F9BB4ED0CC4D8FED2812F439C8703608C6B2DA28947A17E6241892268BAFB2C8B572C",
-          "profile": "C:\\Users\\qgsws\\.ohos\\config\\default_ColorPicker_kUs8o3AR_KPqVKxRqbjcNtzcxrg6cVHxXpn-3g-bCt8=.p7b",
+          "keyPassword": "0000001A078C08BB6141D49B36B2F6F0D65CA4CF6F783DEBC48C243E8247CDB2F89B0727DF55A78C932F",
+          "profile": "C:\\Users\\zqw\\.ohos\\config\\default_ColorPicker_77oC8MPQ4l6V1VwhzHSv1bW_cCKGihbGbmmZXNQ78g4=.p7b",
           "signAlg": "SHA256withECDSA",
-          "storeFile": "C:\\Users\\qgsws\\.ohos\\config\\default_ColorPicker_kUs8o3AR_KPqVKxRqbjcNtzcxrg6cVHxXpn-3g-bCt8=.p12"
+          "storeFile": "C:\\Users\\zqw\\.ohos\\config\\default_ColorPicker_77oC8MPQ4l6V1VwhzHSv1bW_cCKGihbGbmmZXNQ78g4=.p12",
+          "storePassword": "0000001A62BAE52D665C8FB5BFB3C040F4985E2E26835E510C1812C268BC2BAF3E18B93CAEBAAEA5747E"
         }
       }
     ],
