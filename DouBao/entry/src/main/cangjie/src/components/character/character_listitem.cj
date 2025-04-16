@@ -9,6 +9,7 @@ import ohos.state_manage.*
 import ohos.state_macro_manage.*
 import ohos_app_cangjie_entry.components.badge.*
 import ohos_app_cangjie_entry.entity.*
+import cj_res_entry.app
 
 const COLOR_SECONDARY: UInt32 = 0x6c757d
 
