@@ -1,7 +1,9 @@
 ### 项目介绍
 ### 项目概述
 - 使用仓颉编程语言，接入mindspore-lite，完成对通义千问2（2.5系列应该也支持，一样的结构）的模型进行离线推理，目前测试的qwen2-0.5b-instruct.
-- 仅支持鸿蒙Next(API 12)。
+- 仅支持鸿蒙Next(API 15+)。
+- 推荐虚拟机内存>=16G, 储存>=32G。
+- 注：代码在DevEco Studio for Windows 5.0.9.300和DevEco Studio-Cangjie Plugin 5.0.9.300 完成编译。
 
 ### 使用方法
 1. 去Huggingface下载Qwen2系列的模型，例如`QWen2-0.5B-Instruct`，[下载地址](https://huggingface.co/Qwen/Qwen2-0.5B-Instruct)，[国内镜像下载地址](https://hf-mirror.com/Qwen/Qwen2-0.5B-Instruct)
