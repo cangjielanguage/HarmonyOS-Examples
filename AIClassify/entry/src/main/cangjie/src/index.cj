@@ -3,6 +3,7 @@ package ohos_app_cangjie_entry
 internal import ohos.base.AsyncError
 internal import ohos.base.LengthProp
 internal import ohos.base.CJResource
+internal import ohos.base.__GenerateResource__
 internal import ohos.base.Length
 internal import ohos.base.Color
 internal import ohos.concurrency.launch

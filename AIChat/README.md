@@ -1,7 +1,7 @@
 ### 项目介绍
 ### 项目概述
 - 使用CangJie编程语言对接OpenAI或者其他兼容OpenAI的接口，完成聊天相关服务。
-- 仅支持鸿蒙Next(API 12及以上)。
+- 仅支持鸿蒙Next(API 15及以上)。
 - 聊天界面UI参考了[QQ UI项目](https://gitcode.com/Cangjie/HarmonyOS-Examples/tree/main/QQUI)，设置界面也同样由[QQ UI项目](https://gitcode.com/Cangjie/HarmonyOS-Examples/tree/main/QQUI)的作者进行优化。
 - 主要测试了[One-API](https://github.com/songquanpeng/one-api)服务提供的接口，以及清华智谱的`glm-4-flash`免费模型，阿里云灵积服务的qwen-max，其他openai兼容格式的模型应该问题不大。
 - 下面是一个智谱的模型配置文件参考：
@@ -104,4 +104,4 @@
 - 更换新的应用图标，由[aiappicongenerator.com](https://aiappicongenerator.com/)生成
 - 设置界面，保存配置时，进行一次校验。
 - 更新应用版本号为1.1.0
-- 注：代码在Dev Studio 5.0.5.306和Cangjie Support Plugin 5.0.5.300 完成编译。
+- 注：代码在DevEco Studio for Windows 5.0.9.300和DevEco Studio-Cangjie Plugin 5.0.9.300 完成编译。
