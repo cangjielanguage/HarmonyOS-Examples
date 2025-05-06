@@ -1,0 +1,79 @@
+[31merror[0m: expected declaration, found 'hour'
+ [36m==>[0m D:\Desktop\webPDFcangjie\src\test1.cj:9:5:
+  [36m| [0m
+[36m9[0m [36m| [0m    hour: Int32;[0m
+  [36m| [0m    [31m^^^^ expected declaration here[0m
+  [36m| [0m
+
+[31merror[0m: expected declaration, found keyword 'import'
+  [36m==>[0m D:\Desktop\webPDFcangjie\src\test1.cj:15:1:
+   [36m| [0m
+[36m15[0m [36m| [0mimport math;[0m
+   [36m| [0m[31m^^^^^^ expected declaration here[0m
+   [36m| [0m
+   [36m#[0m [0mnote[0m: only declarations or macro expressions can be used in the top-level
+
+[31merror[0m: expected a member name after '.' in qualified name, found keyword 'as'
+  [36m==>[0m D:\Desktop\webPDFcangjie\src\test1.cj:52:38:
+   [36m| [0m
+[36m52[0m [36m| [0m    let hourAngle = ((now.hour % 12).as<Float32>() * PI / 6.0) + [0m
+   [36m| [0m                                    [36m~[31m^^ expected a member name here[0m
+   [36m| [0m                                    [36m|[0m
+   [36m| [0m                                    [36mafter '.' in qualified name[0m
+   [36m| [0m
+[32mhelp[0m: you could escape keyword as a member name using '`':
+   [36m| [0m
+[36m52[0m [36m| [0m    let hourAngle = ((now.hour % 12).`as`<Float32>() * PI / 6.0) + [0m
+   [36m| [0m                                     [32m~~~~ [0m
+   [36m| [0m
+
+[31merror[0m: expected type name after keyword 'as', found '<'
+  [36m==>[0m D:\Desktop\webPDFcangjie\src\test1.cj:52:40:
+   [36m| [0m
+[36m52[0m [36m| [0m    let hourAngle = ((now.hour % 12).as<Float32>() * PI / 6.0) + [0m
+   [36m| [0m                                     [36m~~[31m^ expected type name here[0m
+   [36m| [0m                                     [36m|[0m
+   [36m| [0m                                     [36mafter keyword 'as'[0m
+   [36m| [0m
+
+[31merror[0m: unclosed delimiter: '('
+  [36m==>[0m D:\Desktop\webPDFcangjie\src\test1.cj:52:41:
+   [36m| [0m
+[36m52[0m [36m| [0m    let hourAngle = ((now.hour % 12).as<Float32>() * PI / 6.0) + [0m
+   [36m| [0m                    [36m~[0m                   [31m^ expected ')' here[0m
+   [36m| [0m                    [36m|[0m
+   [36m| [0m                    [36mto match this opening '('[0m
+   [36m| [0m
+
+[31merror[0m: expected expression after '<', found keyword 'Float32'
+  [36m==>[0m D:\Desktop\webPDFcangjie\src\test1.cj:52:41:
+   [36m| [0m
+[36m52[0m [36m| [0m    let hourAngle = ((now.hour % 12).as<Float32>() * PI / 6.0) + [0m
+   [36m| [0m                                        [31m^^^^^^^ expected expression here[0m
+   [36m| [0m
+
+[31merror[0m: expected a member name after '.' in qualified name, found keyword 'as'
+  [36m==>[0m D:\Desktop\webPDFcangjie\src\test1.cj:53:32:
+   [36m| [0m
+[36m53[0m [36m| [0m                   (now.minute.as<Float32>() * PI / 360.0);[0m
+   [36m| [0m                              [36m~[31m^^ expected a member name here[0m
+   [36m| [0m                              [36m|[0m
+   [36m| [0m                              [36mafter '.' in qualified name[0m
+   [36m| [0m
+[32mhelp[0m: you could escape keyword as a member name using '`':
+   [36m| [0m
+[36m53[0m [36m| [0m                   (now.minute.`as`<Float32>() * PI / 360.0);[0m
+   [36m| [0m                               [32m~~~~ [0m
+   [36m| [0m
+
+[31merror[0m: expected type name after keyword 'as', found '<'
+  [36m==>[0m D:\Desktop\webPDFcangjie\src\test1.cj:53:34:
+   [36m| [0m
+[36m53[0m [36m| [0m                   (now.minute.as<Float32>() * PI / 360.0);[0m
+   [36m| [0m                               [36m~~[31m^ expected type name here[0m
+   [36m| [0m                               [36m|[0m
+   [36m| [0m                               [36mafter keyword 'as'[0m
+   [36m| [0m
+
+31 errors generated, 8 errors printed.
+Error: compile package webPDFcangjie failed, return code is 1
