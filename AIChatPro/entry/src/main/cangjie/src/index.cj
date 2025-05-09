@@ -245,6 +245,7 @@ class MyView {
       this.free();
     }
 
+
     protected func onPageShow() {
       // 页面开启自动加载模型
       this.load_model();
@@ -285,8 +286,6 @@ class MyView {
 				}
       }
     }
-
-
 
     // public func chat_callback() {
     //   spawn {
