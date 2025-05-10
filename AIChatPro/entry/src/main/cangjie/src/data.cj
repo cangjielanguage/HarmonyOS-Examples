@@ -8,58 +8,44 @@ public enum SamplingMethod {
 }
 
 public struct ModelState {
-  public var code: Int64;
-  public var is_end: Bool;
-  public var message: String = "";
+  public var code: Int64
+  public var is_end: Bool
+  public var message: String = ""
+
   public init(
     code!: Int64 = 200,
     is_end!: Bool = false,
     message!: String = ""
   ) {
-    this.code = code;
-    this.is_end = is_end;
-    this.message = message;
+    this.code = code
+    this.is_end = is_end
+    this.message = message
   }
 }
 
 public struct FunctionCall <: JsonDeserializable<FunctionCall> & JsonSerializable {
-  public let name: String;
-  public let arguments: String;
+  public let name: String
+  public let arguments: String
 
   public init(name: String, arguments: String) {
-    this.name = name;
-    this.arguments = arguments;
+    this.name = name
+    this.arguments = arguments
   }
 
   public static func fromJson(r: JsonReader): FunctionCall {
-    var temp_name: String = "";
-    var temp_arguments: String = "";
-    while (let Some(v) <- r.peek()) {
-      match(v) {
-        case BeginObject =>
-          r.startObject();
-          while(r.peek() != EndObject) {
-              let n = r.readName()
-              match (n) {
-                  case "name" => temp_name = r.readValue<String>();
-                  case "arguments" => temp_arguments = r.readValue<String>();
-                  case unkow => println("unkow key ${unkow}");
-              }
-          }
-          r.endObject();
-          break;
-        case _ => throw Exception("can't deserialize for FunctionCall");
-      }
-    }
-    return FunctionCall(temp_name, temp_arguments);
+    r.startObject()
+    let name = JsonHelper.readField<String>(r, "name")
+    let arguments = JsonHelper.readField<String>(r, "arguments")
+    r.endObject()
+    return FunctionCall(name, arguments)
   }
 
   public func toJson(w: JsonWriter) {
-    w.startObject();
-    w.writeName("name").writeValue<String>(this.name);
-    w.writeName("arguments").writeValue<String>(this.arguments);
-    w.endObject();
-    w.flush();
+    w.startObject()
+    w.writeName("name").writeValue<String>(this.name)
+    w.writeName("arguments").writeValue<String>(this.arguments)
+    w.endObject()
+    w.flush()
   }
 }
 
@@ -79,67 +65,90 @@ public func role_type_to_str(role: RoleType): Option<String> {
 
 public func str_to_role_type(role_option_str: Option<String>): RoleType {
   return match(role_option_str) {
-    case Some(role_option) => 
+    case Some(role_option) =>
       match (role_option) {
         case "user" => RoleType.User
         case "assistant" => RoleType.Assistant
         case "system" => RoleType.System
         case "function" => RoleType.Function
-        case x => throw Exception("unknow enum ${x} for RoleType");
+        case x => throw Exception("unknown enum ${x} for RoleType")
       }
     case None => RoleType.NULL
   }
 }
 
-
-public struct Message<: JsonDeserializable<Message> & JsonSerializable {
-  public let role: RoleType;
-  public var content: String;
-  public let function_call: Option<FunctionCall>;
+public struct Message <: JsonDeserializable<Message> & JsonSerializable {
+  public let role: RoleType
+  public var content: String
+  public let function_call: Option<FunctionCall>
 
   public init(role: RoleType, content: String) {
-    this.role = role;
-    this.content = content;
-    this.function_call = None;
+    this.role = role
+    this.content = content
+    this.function_call = None
   }
 
   public init(role: RoleType, content: String, function_call: Option<FunctionCall>) {
-    this.role = role;
-    this.content = content;
-    this.function_call = function_call;
+    this.role = role
+    this.content = content
+    this.function_call = function_call
   }
 
   public static func fromJson(r: JsonReader): Message {
-    var temp_role: Option<String> = None; // role may null in stream chat
-    var temp_content: String = "";
-    var temp_functional_call: Option<FunctionCall> = None;
-    while (let Some(v) <- r.peek()) {
-      match(v) {
-        case BeginObject =>
-          r.startObject();
-          while(r.peek() != EndObject) {
-              let n = r.readName()
-              match (n) {
-                  case "role" => temp_role = r.readValue<Option<String>>();
-                  case "content" => temp_content = r.readValue<String>();
-                  case "function_call" => temp_functional_call = r.readValue<Option<FunctionCall>>();
-                  case unkow => println("unkow key ${unkow}");
-              }
-          }
-          r.endObject();
-          break;
-        case _ => throw Exception("can't deserialize for Message");
+    r.startObject()
+    let role_option_str = JsonHelper.readField<Option<String>>(r, "role")
+    let content = JsonHelper.readField<String>(r, "content")
+    let function_call = JsonHelper.readField<Option<FunctionCall>>(r, "function_call")
+    r.endObject()
+    let role_type = str_to_role_type(role_option_str)
+    return Message(role_type, content, function_call)
+  }
+  public func toJson(w: JsonWriter) {
+    w.startObject()
+    w.writeName("role").writeValue<Option<String>>(role_type_to_str(this.role))
+    w.writeName("content").writeValue<String>(this.content)
+    if (this.function_call.isSome()) {
+      w.writeName("function_call").writeValue<FunctionCall>(this.function_call.getOrThrow())
+    }
+    w.endObject()
+    w.flush()
+  }
+}
+// 辅助模块，用于JSON反序列化
+public struct JsonUtility {
+  // 从 JSON 中读取特定字段
+  public static func readField<T>(r: JsonReader, fieldName: String): T where T <: JsonDeserializable<T> {
+    while (r.peek() != EndObject) {
+      let n = r.readName()
+      if (n == fieldName) {
+        return r.readValue<T>()
       }
     }
-    let role_type: RoleType = str_to_role_type(temp_role);
-    return Message(role_type, temp_content);
+    throw Exception("Field not found: ${fieldName}")
   }
+  // 从 JSON 中读取多个字段
+  public static func readFields(r: JsonReader): (UInt32, String, Bool, Bool, Bool, Bool, Bool) {
+    var id: UInt32 = 0
+    var content: String = ""
+    var single_word: Bool = false
+    var lstrip: Bool = false
+    var rstrip: Bool = false
+    var normalized: Bool = false
+    var special: Bool = false
 
-  public func toJson(w: JsonWriter) {
-    w.startObject();
-    w.writeName("role").writeValue<Option<String>>(role_type_to_str(this.role));
-    w.writeName("content").writeValue<String>(this.content);
-    w.endObject();
-    w.flush();
+    while (r.peek() != EndObject) {
+      let n = r.readName()
+      match (n) {
+        case "id" => id = r.readValue<UInt32>()
+        case "content" => content = r.readValue<String>()
+        case "single_word" => single_word = r.readValue<Bool>()
+        case "lstrip" => lstrip = r.readValue<Bool>()
+        case "rstrip" => rstrip = r.readValue<Bool>()
+        case "normalized" => normalized = r.readValue<Bool>()
+        case "special" => special = r.readValue<Bool>()
+        case _ => println("未知键: $(n)")
+      }
+    }
+    return (id, content, single_word, lstrip, rstrip, normalized, special)
   }
 }
