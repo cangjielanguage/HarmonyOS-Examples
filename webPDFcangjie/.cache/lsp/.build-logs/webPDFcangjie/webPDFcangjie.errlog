@@ -1,0 +1,49 @@
+[31merror[0m: expected declaration, found 'extern'
+ [36m==>[0m D:\Desktop\webPDFcangjie\src\test1.cj:4:1:
+  [36m| [0m
+[36m4[0m [36m| [0mextern {[0m
+  [36m| [0m[31m^^^^^^ expected declaration here[0m
+  [36m| [0m
+  [36m#[0m [0mnote[0m: only declarations or macro expressions can be used in the top-level
+
+[31merror[0m: unclosed delimiter: '('
+  [36m==>[0m D:\Desktop\webPDFcangjie\src\test1.cj:73:29:
+   [36m| [0m
+[36m73[0m [36m| [0m    timerId = setInterval(() => {[0m
+   [36m| [0m                         [36m~[0m  [31m^ expected ')' here[0m
+   [36m| [0m                         [36m|[0m
+   [36m| [0m                         [36mto match this opening '('[0m
+   [36m| [0m
+
+[31merror[0m: expected ';' or '<NL>', found '=>'
+  [36m==>[0m D:\Desktop\webPDFcangjie\src\test1.cj:73:30:
+   [36m| [0m
+[36m73[0m [36m| [0m    timerId = setInterval(() => {[0m
+   [36m| [0m                             [31m^^ expected ';' or '<NL>' here[0m
+   [36m| [0m
+
+[31merror[0m: unclosed delimiter: '('
+  [36m==>[0m D:\Desktop\webPDFcangjie\src\test1.cj:79:21:
+   [36m| [0m
+[36m79[0m [36m| [0m    onWindowClose(() => {[0m
+   [36m| [0m                 [36m~[0m  [31m^ expected ')' here[0m
+   [36m| [0m                 [36m|[0m
+   [36m| [0m                 [36mto match this opening '('[0m
+   [36m| [0m
+
+[31merror[0m: expected ';' or '<NL>', found '=>'
+  [36m==>[0m D:\Desktop\webPDFcangjie\src\test1.cj:79:22:
+   [36m| [0m
+[36m79[0m [36m| [0m    onWindowClose(() => {[0m
+   [36m| [0m                     [31m^^ expected ';' or '<NL>' here[0m
+   [36m| [0m
+
+[31merror[0m: expected expression or declaration, found '}'
+  [36m==>[0m D:\Desktop\webPDFcangjie\src\test1.cj:82:1:
+   [36m| [0m
+[36m82[0m [36m| [0m}[0m
+   [36m| [0m[31m^ expected expression or declaration here[0m
+   [36m| [0m
+
+6 errors generated, 6 errors printed.
+Error: compile package webPDFcangjie failed, return code is 1
