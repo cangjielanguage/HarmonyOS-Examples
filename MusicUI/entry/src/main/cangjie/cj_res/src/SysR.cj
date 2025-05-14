@@ -2030,6 +2030,12 @@ public class SysString {
     public let title_adjust_beauty = 125834889
     public let summary_closed_beauty = 125834890
     public let summary_opened_beauty = 125834891
+    public let camera_device_eject_lab = 125835150
+    public let camera_device_eject_desc = 125835151
+    public let camera_device_block_confirm = 125835152
+    public let camera_device_block_lab = 125835153
+    public let camera_device_block_desc = 125835154
+    public let camera_use_continue = 125835155
 }
 
 public class SysMedia {
@@ -4913,6 +4919,7 @@ public class SysSymbol {
     public let earphone_16661_right_fill = 125834312
     public let earphone_16661_fill = 125834313
     public let earphone_case_16661 = 125834314
+    public let lock_shield_fill = 125834947
 }
 
 public class sys {
