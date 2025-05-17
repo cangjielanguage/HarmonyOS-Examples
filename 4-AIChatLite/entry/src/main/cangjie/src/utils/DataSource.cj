@@ -44,4 +44,13 @@ public class GeneralDataSource<T> <: IDataSource<T> {
         data.append(item)
         notifyChange()
     }
+
+
+    public operator func [](index: Int64): T {
+        data[if (index < 0) {
+            data.size + index
+        } else {
+            index
+        }]
+    }
 }
