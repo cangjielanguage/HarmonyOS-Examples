@@ -112,50 +112,30 @@ class MyView {
 	}
 
   func check_permission() {
-    // 检查权限
     let atManager = AbilityAccessCtrl.createAtManager()
-    // let tokenID: UInt32 = 0; // tokenID系统应用可以通过bundleManager.getApplicationInfo获取，普通应用可以通过bundleManager.getBundleInfoForSelf获取
-    let bundle_info: BundleInfo = BundleManager.getBundleInfoForSelf(BundleFlag.GET_BUNDLE_INFO_WITH_APPLICATION.getValue());
-    let token_id = bundle_info.appInfo.accessTokenId;
-    let grant_stats = bundle_info.permissionGrantStates;
-    try {
-      // let status = atManager.checkAccessToken(token_id, "ohos.permission.GRANT_SENSITIVE_PERMISSIONS")
-      // let status = atManager.checkAccessToken(token_id, "ohos.permission.GRANT_READ_IMAGEVIDEO");
-      let status = atManager.checkAccessToken(token_id, "ohos.permission.READ_IMAGEVIDEO");
-      match (status) {
+    let bundle_info: BundleInfo = BundleManager.getBundleInfoForSelf(BundleFlag.GET_BUNDLE_INFO_WITH_APPLICATION.getValue())
+    let token_id = bundle_info.appInfo.accessTokenId
+
+    let permissions = [
+      "ohos.permission.READ_IMAGEVIDEO",
+      "ohos.permission.READ_MEDIA",
+      "ohos.permission.FILE_ACCESS_PERSIST"
+    ]
+
+    let stage_context = getStageContext(get_context())
+
+    for (perm in permissions) {
+      match (atManager.checkAccessToken(token_id, perm)) {
         case PERMISSION_DENIED =>
-          Hilog.error(0, "check", "====== READ_IMAGEVIDEO PERMISSION_DENIED  =====")
-					// 需要授权
-          let permission_list: Array<String> = Array<String>(["ohos.permission.READ_IMAGEVIDEO"]);
-          let stage_context = getStageContext(get_context());
+          Hilog.error(0, "check", "====== ${perm} PERMISSION_DENIED =====")
+          let permission_list = Array<String>([perm])
           atManager.requestPermissionsFromUser(stage_context, permission_list, this.request_permission_callback)
-        case PERMISSION_GRANTED => Hilog.info(0, "check", "====== READ_IMAGEVIDEO PERMISSION_GRANTED ===== ")
+        case PERMISSION_GRANTED =>
+          Hilog.info(0, "check", "====== ${perm} PERMISSION_GRANTED =====")
       }
-      let status2 = atManager.checkAccessToken(token_id, "ohos.permission.READ_MEDIA");
-      match (status2) {
-        case PERMISSION_DENIED =>
-          Hilog.error(0, "check", "====== READ_MEDIA PERMISSION_DENIED  =====")
-		 		  // 需要授权
-          let permission_list: Array<String> = Array<String>(["ohos.permission.READ_MEDIA"]);
-          let stage_context = getStageContext(get_context());
-          atManager.requestPermissionsFromUser(stage_context, permission_list, this.request_permission_callback)
-        case PERMISSION_GRANTED => Hilog.info(0, "check", "====== READ_MEDIA PERMISSION_GRANTED ===== ")
-      }
-      let status3 = atManager.checkAccessToken(token_id, "ohos.permission.FILE_ACCESS_PERSIST");
-      match (status3) {
-        case PERMISSION_DENIED =>
-          Hilog.error(0, "check", "====== FILE_ACCESS_PERSIST PERMISSION_DENIED  =====")
-          // 需要授权
-          let permission_list: Array<String> = Array<String>(["ohos.permission.FILE_ACCESS_PERSIST"]);
-          let stage_context = getStageContext(get_context());
-          atManager.requestPermissionsFromUser(stage_context, permission_list, this.request_permission_callback)
-        case PERMISSION_GRANTED => Hilog.info(0, "check", "====== FILE_ACCESS_PERSIST PERMISSION_GRANTED ===== ")
-      }
-    } catch(e: Exception) {
-      Hilog.error(0, "error", "=== error message ${e.message} =====")
     }
   }
-    
+
   protected func aboutToAppear() {
     // 在页面构建前，做一些准备工作
     // 准备输入buffer
@@ -243,62 +223,46 @@ class MyView {
   }
 
   func photo_result_callback(errorCode: Option<AsyncError>, data: Option<PhotoSelectResult>): Unit {
-    // 编写一个图片选择器的回调函数
     match (errorCode) {
-      case Some(e) =>
-        Hilog.error(0, "select_image", "===== photo select error: errcode is ${e.code} =====")
-        // 标记图片为未选择
-        // this.has_select_image = false;
+      case Some(e) => Hilog.error(0, "select_image", "===== photo select error: errcode is ${e.code} =====")
       case _ =>
         match (data) {
           case Some(value) =>
             Hilog.info(0, "select_image", "===== photoUris is ${value.photoUris} =====")
-            Hilog.info(0, "select_iamge","===== isOriginalPhoto is ${value.isOriginalPhoto} =====")
-            // 标记图片为已选择
-            // this.has_select_image = true;
+            Hilog.info(0, "select_iamge", "===== isOriginalPhoto is ${value.isOriginalPhoto} =====")
+
             let temp_image_buffer: Array<UInt8> = try {
-              // let file_url = FileUri(this.photo_url_list[0]);
-              // Hilog.info(0, "read_image","===== MS_LITE_LOG: file url: ${file_url} =====");
-              // Hilog.info(0, "read_image","===== MS_LITE_LOG: file url: ${file_url.path} =====");
-              // === 临时注释 ===
-              // 获取沙箱文件的fd数值
-              let file: File = FileFs.open(value.photoUris[0], mode: OpenMode.READ_ONLY.mode);
-              Hilog.info(0, "read_image","===== MS_LITE_LOG: file fd: ${file.fd} =====");
-              // 从沙箱路径获取图片信息
-              let image_source = createImageSource(file.fd);
-              let pixel_map: PixelMap = image_source.createPixelMap();
-              launch {
-                PromptAction.showToast(message: "select image success\n 图片选择成功");
-              }
-              let image_buffer = this.process_image(pixel_map);
-              // 最后一步再保存图片路径到全局
-              this.photo_url_list.clear();
-              for (photo_url in value.photoUris) {
-                this.photo_url_list.append(photo_url);
-              }
-              this.use_random_image = false;
+              let file = FileFs.open(value.photoUris[0], mode: OpenMode.READ_ONLY.mode)
+              let image_source = createImageSource(file.fd)
+              let pixel_map = image_source.createPixelMap()
+              launch { PromptAction.showToast(message: "select image success\n 图片选择成功") }
+
+              let image_buffer = this.process_image(pixel_map)
+              this.use_random_image = false
               image_buffer
             } catch (e: Exception) {
-              // 使用临时图片和临时数据来执行
-              this.use_random_image = true;
-              Hilog.info(0, "read_image","===== MS_LITE_LOG: prepare create random pixel map =====");
-              this.get_random_pixel_map();
+              this.use_random_image = true
+              this.get_random_pixel_map()
             }
-            this.image_buffer = Some(temp_image_buffer);
+
+            this.image_buffer = Some(temp_image_buffer)
+            this.photo_url_list.clear()
+            for (photo_url in value.photoUris) {
+              this.photo_url_list.append(photo_url)
+            }
+
             launch {
               if (this.use_random_image) {
-                PromptAction.showToast(message: "image read failed, use random image replace it\n 图片读取失败，使用随机图片");
+                PromptAction.showToast(message: "image read failed, use random image replace it\n 图片读取失败，使用随机图片")
               } else {
-                PromptAction.showToast(message: "image select ok\n 图片选择成功");
+                PromptAction.showToast(message: "image select ok\n 图片选择成功")
               }
             }
-          case _ =>
-            // 标记图片为未选择
-            // this.has_select_image = false;
-            Hilog.info(0, "select_image", "===== photo select error: data is null =====")
+          case _ => Hilog.info(0, "select_image", "===== photo select error: data is null =====")
         }
     }
   }
+
 
   func photo_picker() {
     // 第一次调用图片选择器，其他时间调用随机图片
