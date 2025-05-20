@@ -4,4 +4,4 @@
 
 ## 效果预览
 
-<img src="./screenshots/demo.png" width="50%">
+<img src="./images/screenshot.png" width="50%">
