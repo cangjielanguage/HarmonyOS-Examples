@@ -11,6 +11,7 @@ import std.collection.HashSet
 // c function
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func free(ptr: CPointer<Unit>): Unit
+foreign func memcpy(dest: CPointer<Unit>, src: CPointer<Unit>, size: UIntNative): Unit
 
 public class Model {
   // 图像尺寸计算
@@ -111,7 +112,11 @@ public class Model {
     this.inputs = oh_ai_model_get_inputs(model)
     this.outputs = oh_ai_model_get_outputs(model)
 
-    if (inputs.handle_list.isNull() || inputs.handle_num != 1 || outputs.handle_list.isNull() || outputs.handle_num != 1) {
+    if (inputs.handle_list.isNull() ||
+        inputs.handle_num != 1 ||
+        outputs.handle_list.isNull() ||
+        outputs.handle_num != 1
+    ) {
       oh_ai_model_destroy(this.model)
       return false
     }
@@ -185,24 +190,20 @@ public class Model {
   public func inference(image_buffer: Array<UInt8>): (Float32, Array<Int64>, Array<Int64>) {
     this.preprocess(image_buffer)
     if (this.model.isNull()) {
-      var defaultMaxValue: Float32 = 0.0
-      let defaultValueArray = Array<Int64>(5, { _: Int64 => 0 })
-      let defaultIndexArray = Array<Int64>(5, { _: Int64 => 0 })
-      return (defaultMaxValue, defaultValueArray, defaultIndexArray)
+      return defaultResult()
     }
 
     let result = run_inference()
     if (result != OH_AI_StatusEnum.OH_AI_STATUS_SUCCESS) {
-      let error_msg = OH_AI_StatusEnum.get_error_message(result)
-      Hilog.error(0, "model_infer", "===== infer failed: ${error_msg} =====")
-      var defaultMaxValue: Float32 = 0.0
-      let defaultValueArray = Array<Int64>(5, { _: Int64 => 0 })
-      let defaultIndexArray = Array<Int64>(5, { _: Int64 => 0 })
-      return (defaultMaxValue, defaultValueArray, defaultIndexArray)
+      return defaultResult()
     }
+    return postprocess(parse_output())
+  }
 
-    let outputs_array = parse_output()
-    return postprocess(outputs_array)
+  // 默认返回结果
+  private func defaultResult(): (Float32, Array<Int64>, Array<Int64>) {
+    let defVal = Array<Int64>(5, { _: Int64 => 0 })
+    return (0.0, defVal, defVal)
   }
 
   // 释放资源
@@ -212,6 +213,9 @@ public class Model {
     }
     if (!this.p_model_buffer.isNull()) {
       unsafe { free(CPointer<Unit>(this.p_model_buffer)) }
+    }
+    if (!this.p_input_unit_buffer.isNull()) {
+      unsafe { free(CPointer<Unit>(this.p_input_unit_buffer)) }
     }
     unsafe { free(CPointer<Unit>(this.p_outputs)) }
   }
