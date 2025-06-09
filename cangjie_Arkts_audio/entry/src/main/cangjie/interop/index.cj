@@ -19,18 +19,30 @@ public class AudioFileInfo{
     public AudioFileInfo(
         public let uri: String,
         public let size: Int64,
-        public let AudioResult: String
+        public let recognitionResult: String
     ) {}
 }
 
 
-public var AudioCallBackFunc : ? (AudioFileInfo) -> Unit = None
+public type AudioFunc = (AudioFileInfo, Int8) -> Unit
+public var AudioCallBackFunc : ? (AudioFunc) -> Unit = None
 @Interop[ArkTS]
-public func setListener(fn: (AudioFileInfo) -> Unit ): Unit {
+public func startRecording(fn: ((AudioFileInfo, Int8) -> Unit) -> Unit ): Unit {
     AudioCallBackFunc = fn
 }
 
+public func AudioWithStartRecording(callback: AudioFunc) {
+    if (let Some(fn) <- AudioCallBackFunc) {
+        fn(callback)
+    } else {
+        ()
+    }
+}
 
+@Interop[ArkTS]
+public func ShutdownEngine(fn: ((AudioFileInfo, Int8) -> Unit) -> Unit ): Unit  {
+    AudioCallBackFunc = fn
+}
 
 var Stringstore : String = ""
 
@@ -41,18 +53,4 @@ public func getString(fn: String): Unit {
 
 public func arkgetString() {
     Stringstore
-}
-
-public var Stringfunc :? (String) -> Unit = None
-@Interop[ArkTS]
-public func initial(fn: (String) -> Unit) : Unit {
-    Stringfunc = fn
-}
-
-public func arkgetString_1(){
-    if( let Some(fn) <- Stringfunc ) {
-        fn
-    } else {
-        ()
-    }
 }

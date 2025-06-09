@@ -12,32 +12,24 @@ internal import ohos.state_manage.SubscriberManager
 internal import ohos.state_manage.ViewStackProcessor
 
 @Component
-public class startwave {
+public class background {
 
     func build() {
         Column {
-            Text("📷 识别指南")
+            Text("语音识别转文字指南")
             .fontSize(24)
-            .margin(top: 60)
+            .margin(top: 10)
 
-            Text("· 点击【相机】拍摄照片")
+            Text("· 点击【开始录音】即可开始说话")
             .fontSize(16)
             .margin(top: 10)
 
-            Text("· 点击【图库】选择已有图片")
-            .fontSize(16)
-            .margin(top: 10)
-
-            Text("· 点击【文件】选择支持格式的文件")
-            .fontSize(16)
-            .margin(top: 10)
-
-            Text("( 支持 JPG/PNG/PDF 格式文件 )")
+            Text("· 点击【清空内容】清除当前文字框内容")
             .fontSize(16)
             .margin(top: 10)
 
         }.width(100.percent)
         .height(100.percent)
-        .padding(top : 5, bottom: 35)
+        .padding(top: 5, bottom: 20)
     }
 }

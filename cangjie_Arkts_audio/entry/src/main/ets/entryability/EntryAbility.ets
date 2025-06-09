@@ -9,24 +9,29 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { AudioFileInfo,CustomLib } from 'libark_interop_api.so'
 import { requireCJLib } from 'libark_interop_loader.so'
 import { AudioInfo } from '@kit.SpeechKit';
-import Audio_handle from '../pages/Audio_handle';
+import AudioHandle from '../pages/Audio_handle';
 
 export let cjlib = requireCJLib("libohos_app_cangjie_entry.so") as CustomLib
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onCreate');
-    cjlib.initial((content: string) => {
-      Audio_handle.createByCallback()
-      Audio_handle.startRecording()
-      content = Audio_handle.generatedText
+
+    cjlib.startRecording((callback: (info: AudioFileInfo, stage: number) => void) => {
+      AudioHandle.startRecording(callback).then((uri:string) => {
+          hilog.info(0x0000, 'testTag', "selectedImage.uri: " + uri)
+        })
     })
-    Audio_handle.createByCallback()
-    Audio_handle.startRecording()
-    cjlib.getString(Audio_handle.generatedText)
+    /*
+    cjlib.ShutdownEngine((callback: (info: AudioFileInfo, stage: number) => void) => {
+        AudioHandle.releaseEngine()
+    })
+    */
+
   }
 
   onDestroy() {
+    AudioHandle.releaseEngine()
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onDestroy');
   }
 

@@ -21,23 +21,15 @@ import ohos.state_macro_manage.HybridComponentEntry
 import ohos.state_macro_manage.Provide
 import ohos.state_macro_manage.r
 import ohos.state_macro_manage.Watch
+import ohos_app_cangjie_entry.pages.*
 
 @HybridComponentEntry
 @Component
 public class AudioTransform {
-    @Provide  var generatedText : String = ""
-
-    @Provide @Watch[onChanged]
-    var whether_recording : Bool = false
-
-    func onChanged() {
-
-    }
 
     func build() {
         Column() {
-
-            Recording()
+            main_view()
         }
 
     }

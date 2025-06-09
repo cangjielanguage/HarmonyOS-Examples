@@ -2,8 +2,8 @@ export declare class AudioFileInfo {
 }
 
 export declare interface CustomLib {
-    AudioFileInfo: {new (uri: string, size: number, AudioResult: string): AudioFileInfo}
-    setListener(fn: (funcArg0: AudioFileInfo) => void): void
+    AudioFileInfo: {new (uri: string, size: number, recognitionResult: string): AudioFileInfo}
+    startRecording(fn: (funcArg0: (funcArgfuncArg0: AudioFileInfo, funcArgfuncArg1: number) => void) => void): void
+    ShutdownEngine(fn: (funcArg0: (funcArgfuncArg0: AudioFileInfo, funcArgfuncArg1: number) => void) => void): void
     getString(fn: string): void
-    initial(fn: (funcArg0: string) => void): void
 }
