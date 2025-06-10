@@ -18,7 +18,7 @@ public class background {
         Column {
             Text("语音识别转文字指南")
             .fontSize(24)
-            .margin(top: 10)
+            .margin(top: 100)
 
             Text("· 点击【开始录音】即可开始说话")
             .fontSize(16)
@@ -29,7 +29,6 @@ public class background {
             .margin(top: 10)
 
         }.width(100.percent)
-        .height(100.percent)
-        .padding(top: 5, bottom: 20)
+        .padding(top: 5, bottom: 100)
     }
 }

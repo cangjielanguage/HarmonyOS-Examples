@@ -33,30 +33,18 @@ extend Button {
 
 @Component
 public class recording {
-    @Consume var generatedText : String = ""
-    @Consume var whether_recording : Bool
-
+    @State var generatedText : String = ""
 
     public func build() {
          Column {
-            Text("语音识别转文字指南")
-            .fontSize(24)
-            .margin(top: 10)
-
-            Text("· 点击【开始录音】即可开始说话")
-            .fontSize(16)
-            .margin(top: 10)
-
-            Text("· 点击【清空内容】清除当前文字框内容")
-            .fontSize(16)
-            .margin(top: 10)
-
             // 可滚动的内容区域
             Scroll {
                 Text(this.generatedText).fontSize(15).fontColor(Color.BLACK).margin(top: 5).padding(5)
                         .width(100.percent).textAlign(TextAlign.Center)
             }
-            .height(100.percent)
+            .padding(left: 20, right: 20, bottom: 5, top: 10)
+
+            .width(95.percent)
             .backgroundColor(Color.WHITE)
             .borderRadius(12.vp)
             .padding(20)
@@ -73,7 +61,7 @@ public class recording {
             }
 
         }
+        .justifyContent(FlexAlign.Center)
         .width(100.percent)
-        .height(100.percent)
     }
 }

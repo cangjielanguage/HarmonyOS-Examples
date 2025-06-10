@@ -21,16 +21,17 @@ import ohos.state_macro_manage.HybridComponentEntry
 import ohos.state_macro_manage.Provide
 import ohos.state_macro_manage.r
 import ohos.state_macro_manage.Watch
-import ohos_app_cangjie_entry.pages.*
+import ohos_app_cangjie_entry.components.*
 
 @HybridComponentEntry
 @Component
 public class AudioTransform {
-
     func build() {
         Column() {
-            main_view()
+            background()
+            recording()
         }
+        .justifyContent(FlexAlign.Center)
 
     }
 }
