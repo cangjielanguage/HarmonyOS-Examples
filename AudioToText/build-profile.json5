@@ -1,0 +1,55 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\zqw\\.ohos\\config\\default_cangjie_Arkts_audio_6h7j-bRSUDOGNW-_sXDe5SIy-zJtxbcYMiLRkjGDvfw=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001BB15F42B38555929602D25481DA8A89C560C06B923A37853EF37AC625887D411BC191F139564626",
+          "profile": "C:\\Users\\zqw\\.ohos\\config\\default_cangjie_Arkts_audio_6h7j-bRSUDOGNW-_sXDe5SIy-zJtxbcYMiLRkjGDvfw=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\zqw\\.ohos\\config\\default_cangjie_Arkts_audio_6h7j-bRSUDOGNW-_sXDe5SIy-zJtxbcYMiLRkjGDvfw=.p12",
+          "storePassword": "0000001B9D647720100728161ABB5DC3D78D6E54BB37F3061EA1D9FB3E8D4FA471F7030A41ABBAF5FE1E9B"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compatibleSdkVersion": "5.0.4(16)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}
