@@ -92,7 +92,6 @@ export class AudioHandle {
       },
 
       onError: (sessionId: string, errorCode: number, errorMessage: string) => {
-        this.handleRecognitionError(sessionId, errorMessage, errorCode);
         console.error(TAG, "setListener onError sessionId: " + sessionId + "errorCode: " + errorCode + "errorMessage: " + errorMessage);
       }
     };
@@ -111,17 +110,6 @@ export class AudioHandle {
     }
   }
 
-  /**
-  * 处理识别错误
-  */
-  private handleRecognitionError(sessionId: string, errorMessage: string, errorCode: number) {
-    if (this.callback && this.activeSessionId === sessionId) {
-      const uri = `session://${sessionId}`;
-      const info = NewAudioFileInfo(uri, 0, `Error[${errorCode}]: ${errorMessage}`);
-      this.callback(info, FINISHED);
-      this.cleanupSession(sessionId);
-    }
-  }
 
   /**
   * 完成识别
@@ -232,8 +220,9 @@ export class AudioHandle {
     }
   }
 
-  /**
+  /*
   * 处理音频文件识别（符合文档要求）
+  *
   public async recognizeFromFile(fileUri: string, callback: AudioCallback): Promise<void> {
     try {
 

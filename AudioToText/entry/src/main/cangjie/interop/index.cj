@@ -38,19 +38,3 @@ public func AudioWithStartRecording(callback: AudioFunc) {
         ()
     }
 }
-
-@Interop[ArkTS]
-public func ShutdownEngine(fn: ((AudioFileInfo, Int8) -> Unit) -> Unit ): Unit  {
-    AudioCallBackFunc = fn
-}
-
-var Stringstore : String = ""
-
-@Interop[ArkTS]
-public func getString(fn: String): Unit {
-    Stringstore = fn
-}
-
-public func arkgetString() {
-    Stringstore
-}
