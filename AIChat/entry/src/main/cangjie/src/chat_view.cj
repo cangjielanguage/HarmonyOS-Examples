@@ -12,18 +12,23 @@ internal import ohos.component.ClickEvent
 internal import ohos.component.Column
 internal import ohos.component.Row
 internal import ohos.component.Button
+internal import ohos.component.Flex
 internal import ohos.component.FlexAlign
+internal import ohos.component.FlexDirection
+internal import ohos.component.FlexParams
 internal import ohos.component.ForEach
 internal import ohos.component.TextArea
 internal import ohos.component.TextInput
 internal import ohos.component.Text
 internal import ohos.component.LazyForEach
+internal import ohos.component.ItemAlign
 internal import ohos.component.List
 internal import ohos.component.ListItem
 internal import ohos.component.BarPosition
 internal import ohos.component.CustomView
 internal import ohos.component.CJEntry
 internal import ohos.component.FontWeight
+internal import ohos.component.FakeComponent
 internal import ohos.component.NestedScrollMode
 internal import ohos.component.NestedScrollOptions
 internal import ohos.component.loadNativeView
@@ -32,6 +37,9 @@ internal import ohos.component.If
 internal import ohos.component.Image
 internal import ohos.component.HorizontalAlign
 internal import ohos.component.Scroll
+internal import ohos.component.Scroller
+internal import ohos.component.ScrollDirection
+internal import ohos.component.Edge
 internal import ohos.component.ShapeType
 internal import ohos.component.SafeAreaEdge
 internal import ohos.component.SafeAreaType
@@ -78,6 +86,12 @@ import ohos.relational_store.ValueType as RelationValueType
 import std.collection.Map
 import ohos.i18n.getAppPreferredLanguage
 
+
+// custom project
+import ohos_app_cangjie_entry.components.Avatar
+// import markdown.components.*
+
+
 @Entry
 @Component
 class ChatView {
@@ -100,13 +114,20 @@ class ChatView {
     var blank_height: Length = 0.percent
     // total message
     @State
-    var messages: ObservedArrayList<Message> = ObservedArrayList<Message>([
-        Message(RoleType.System, this.system_prompt)
-    ])
+    var messages: MessageDataSource = MessageDataSource(ArrayList<Message>([
+         Message(RoleType.System, this.system_prompt)
+    ]))
+    // var messages: ObservedArrayList<Message> = ObservedArrayList<Message>([
+    //     Message(RoleType.System, this.system_prompt)
+    // ])
+    @State
+    var message_size: Int64 = 1
     // hisotry
     var history: ArrayList<(String, String)> = ArrayList<(String, String)>([])
     let user_avatar: CJResource = @r(app.media.user_avatar)
     let bot_avatar: CJResource = @r(app.media.bot_avatar)
+
+    let scroller = Scroller()
 
     @State
     var dialog_id = 0
@@ -348,7 +369,7 @@ class ChatView {
         this.max_id = this.query_max_id();
         Hilog.info(0, "==On Page Show==", "max id is ${this.max_id}, message_count: ${this.message_count}")
         // 从数据库查询历史数据填充messages和history
-        if (this.history.size == 0 && this.messages.size <= 1) {
+        if (this.history.size == 0 && this.messages.totalCount() <= 1) {
             try {
                 let message_select_sql: String = "SELECT id, role, content, datetime FROM Message WHERE fk_dialog_id = ${this.dialog_id}"
                 launch {
@@ -365,13 +386,14 @@ class ChatView {
                         // Todo 后面再将对话时间加上UI上面，目前暂时用不到
                         let temp_datetime = result_set.getString(result_set.getColumnIndex("datetime"))
                         launch {
-                            this.messages.append(Message(temp_role, temp_content))
+                            this.messages.addData(Message(temp_role, temp_content))
+                            this.scroller.scrollEdge(Edge.Bottom)
                         }
                     }
                     // 顺便也更新一下history
-                    for (i in 1..this.messages.size:2) {
+                    for (i in 1..this.messages.totalCount():2) {
                         launch {
-                            this.history.append((this.messages[i].content, this.messages[i + 1].content))
+                            this.history.append((this.messages.getData(i).content, this.messages.getData(i + 1).content))
                         }
                     }
                 }
@@ -390,11 +412,11 @@ class ChatView {
     @Builder
     func generate_chatLine(msg: Message, index: Int64) {
         if (index == 0) {
-           // todo system prompt process
+            // todo system prompt process
         } else if (index % 2 == 1) {
-          ChatLine(src: user_avatar, content: msg.content, is_self: true)
+            ChatLine(src: user_avatar, content: msg.content, is_self: true)
         } else {
-          ChatLine(src: bot_avatar, content: msg.content, is_self: false)
+            ChatLine(src: bot_avatar, content: msg.content, is_self: false)
         }
     }
 
@@ -407,6 +429,8 @@ class ChatView {
                 } else {
                     "Please generate a four to five word title summarizing our conversation without any lead-in, punctuation, quotation marks, periods, symbols, bold text, or additional text. Remove enclosing quotation marks."
                 }
+                Hilog.info(0, "===AIChat===", "summarize prompt is ${summarize_prompt}")
+                Hilog.info(0, "===AIChat===", "history is ${this.history.size}")
                 let response: Option<String> = chat(
                     summarize_prompt,
                     this.env_info,
@@ -416,7 +440,6 @@ class ChatView {
                     this.top_p,
                     timeout: this.chat_timeout
                 )
-                // Hilog.info(0, "===AIChat===", "summarize prompt is ${summarize_prompt}")
                 match (response) {
                     case Some(res: String) =>
                         // update topic
@@ -430,7 +453,7 @@ class ChatView {
                         Hilog.info(0, "===AIChat===", "change dialog topic to ${res}")
                     case None =>
                         Hilog.error(0, "AIChat", "can't get Response")
-                        PromptAction.showToast(message: "Error! call api failed, can't get Response \n 错误！调用接口失败，未收到任何返回。")
+                        PromptAction.showToast(message: "Do summarize get error! call api failed, can't get Response \n 会话总结出现错误！调用接口失败，未收到任何返回。")
                 }
             } catch (e: Exception) {
                   Hilog.error(0, "AIChat", "Network error")
@@ -452,6 +475,9 @@ class ChatView {
                     }
                     // Hilog.error(0, "response", "prompt: ${temp_prompt}")
                     // Hilog.error(0, "response", "url: ${env_info.base_url}")
+                    this.messages.addData(Message(RoleType.User, "${this.temp_user_content}"))
+                    // 滑到底部
+                    this.scroller.scrollEdge(Edge.Bottom)
                     let response: Option<String> = chat(
                         temp_prompt,
                         this.env_info,
@@ -467,13 +493,14 @@ class ChatView {
                             // Hilog.error(0, "res", "res: ${res}")
                             // update message and history
                             launch {
-                                this.messages.append(Message(RoleType.User, "${this.temp_user_content}"))
-                                this.messages.append(Message(RoleType.Assistant, res))
+                                this.messages.addData(Message(RoleType.Assistant, res))
+                                // 滑到底部
+                                this.scroller.scrollEdge(Edge.Bottom)
                                 this.history.append(("${this.temp_user_content}", res))
                                 // 顺便更新数据库
                                 this.insert_db_new_message(RoleType.User, this.temp_user_content)
                                 this.insert_db_new_message(RoleType.Assistant, res)
-                                this.update_message_count(this.dialog_id, this.messages.size - 1)
+                                this.update_message_count(this.dialog_id, this.messages.totalCount() - 1)
                                 this.temp_user_content = ""
                                 // 顺便更新标题
                                 this.sumarize_topic()
@@ -484,6 +511,9 @@ class ChatView {
                     }
                 } catch (e: Exception) {
                       Hilog.error(0, "AIChat", "Network error")
+                      this.messages.addData(Message(RoleType.Assistant, ""))
+                      // 滑到底部
+                      this.scroller.scrollEdge(Edge.Bottom)
                       PromptAction.showToast(message: "Error! Network error \n 错误！网络异常。")
                 }
                 launch {
@@ -501,6 +531,11 @@ class ChatView {
                 let temp_prompt = this.prompt
                 launch {
                     this.temp_user_content = this.prompt
+                    this.messages.addData(Message(RoleType.User, "${this.temp_user_content}"))
+                    // empty response
+                    this.messages.addData(Message(RoleType.Assistant, ""))
+                    // 滑到底部
+                    this.scroller.scrollEdge(Edge.Bottom)
                     this.prompt = ""
                 }
                 let (request, client) = build_http_client(
@@ -552,9 +587,14 @@ class ChatView {
                                 // Hilog.error(0, "stream", "finish reason: ${finish_reason}")
                                 if (finish_reason.isNone()) {
                                     let delta = choices[0].delta.getOrThrow()
+                                    let message_count = this.messages.totalCount()
                                     // message to add delta content
                                     launch{
                                         this.temp_assistant_content += delta.content
+                                        // update stream response
+                                        this.messages.replaceData(message_count -  1, Message(RoleType.Assistant, "${this.temp_assistant_content}"))
+                                        // 滑到底部
+                                        this.scroller.scrollEdge(Edge.Bottom)
                                     }
                                 }
                             }
@@ -562,13 +602,11 @@ class ChatView {
                     }
                     // update messages and history
                     launch {
-                        this.messages.append(Message(RoleType.User, "${this.temp_user_content}"))
-                        this.messages.append(Message(RoleType.Assistant, "${this.temp_assistant_content}"))
                         this.history.append(("${this.temp_user_content}", "${this.temp_assistant_content}"))
                         // 顺便更新数据库
                         this.insert_db_new_message(RoleType.User, this.temp_user_content)
                         this.insert_db_new_message(RoleType.Assistant, this.temp_assistant_content)
-                        this.update_message_count(this.dialog_id, this.messages.size - 1)
+                        this.update_message_count(this.dialog_id, this.messages.totalCount() - 1)
                         this.temp_user_content = ""
                         this.temp_assistant_content = ""
                         // 顺便更新标题
@@ -585,13 +623,13 @@ class ChatView {
                     if (this.temp_assistant_content.size > 0) {
                         // update messages and history
                         launch {
-                            this.messages.append(Message(RoleType.User, "${this.temp_user_content}"))
-                            this.messages.append(Message(RoleType.Assistant, "${this.temp_assistant_content}"))
+                            // this.messages.addData(Message(RoleType.User, "${this.temp_user_content}"))
+                            // this.messages.addData(Message(RoleType.Assistant, "${this.temp_assistant_content}"))
                             this.history.append(("${this.temp_user_content}", "${this.temp_assistant_content}"))
                             // 顺便更新数据库
                             this.insert_db_new_message(RoleType.User, this.temp_user_content)
                             this.insert_db_new_message(RoleType.Assistant, this.temp_assistant_content)
-                            this.update_message_count(this.dialog_id, this.messages.size - 1)
+                            this.update_message_count(this.dialog_id, this.messages.totalCount() - 1)
                             this.temp_user_content = ""
                             this.temp_assistant_content = ""
                             // 顺便更新标题
@@ -660,7 +698,7 @@ class ChatView {
                          launch {
                              this.history.clear()
                              this.messages.clear()
-                             this.messages.append(Message(RoleType.System, this.system_prompt))
+                             this.messages.addData(Message(RoleType.System, this.system_prompt))
                              // 顺便清空数据库
                              this.clear_db_message();
                              // 同步插入一条新数据
@@ -677,10 +715,10 @@ class ChatView {
             )
             // chat
             Column(5) {
-                List() {
-                    ForEach(
+                List(scroller: this.scroller) {
+                    LazyForEach(
                         this.messages,
-                        {
+                        itemGeneratorFunc: {
                             msg: Message, index: Int64 =>
                             ListItem() {
                                 this.generate_chatLine(msg, index)
@@ -689,12 +727,7 @@ class ChatView {
                     )
                 }
                 .nestedScroll(NestedScrollOptions(NestedScrollMode.SELF_ONLY, NestedScrollMode.SELF_ONLY))
-                if(temp_user_content.size > 0) {
-                     ChatLine(src: user_avatar, content: temp_user_content, is_self: true)
-                }
-                if (temp_assistant_content.size > 0) {
-                    ChatLine(src: bot_avatar, content: temp_assistant_content, is_self: false)
-                }
+                .onAreaChange({_, _ => this.scroller.scrollEdge(Edge.Bottom)})
             }
             .align(Alignment.TopStart)
             .layoutWeight(1)
@@ -712,11 +745,14 @@ class ChatView {
                     .onChange({change_str: String => this.prompt = change_str})
                     .onClick({event: ClickEvent =>
                          match (event.source) {
-                             case SourceType.TouchScreen => this.blank_height = 38.percent
+                             case SourceType.TouchScreen => launch{this.blank_height = 36.percent}
                              case _ => ()
                          }
                      })
-                     .onEditChange({is_edit: Bool => if (!is_edit) {this.blank_height = 0.percent}})
+                     .onEditChange({is_edit: Bool => if (!is_edit) {
+                             this.blank_height = 0.percent
+                         }
+                     })
                     Button(@r(app.string.send))
                     .shape(ShapeType.Normal)
 	  	  			.height(40)

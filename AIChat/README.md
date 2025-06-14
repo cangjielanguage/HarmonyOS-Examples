@@ -1,7 +1,7 @@
 ### 项目介绍
 ### 项目概述
 - 使用CangJie编程语言对接OpenAI或者其他兼容OpenAI的接口，完成聊天相关服务。
-- 仅支持鸿蒙Next(API 15及以上)。
+- 仅支持鸿蒙Next(API 17及以上)。
 - 聊天界面UI参考了[QQ UI项目](https://gitcode.com/Cangjie/HarmonyOS-Examples/tree/main/QQUI)，设置界面也同样由[QQ UI项目](https://gitcode.com/Cangjie/HarmonyOS-Examples/tree/main/QQUI)的作者进行优化。
 - 主要测试了[One-API](https://github.com/songquanpeng/one-api)服务提供的接口，以及清华智谱的`glm-4-flash`免费模型，阿里云灵积服务的qwen-max，其他openai兼容格式的模型应该问题不大。
 - 下面是一个智谱的模型配置文件参考：
@@ -74,6 +74,19 @@
       ]
     }  
   ```
+- 依赖[markdown4cj](https://gitcode.com/Cangjie-TPC/markdown4cj) 组件，需要在本项目执行下面代码拉取该仓库，看readme，我们需要找一个支持x86_64模拟器的版本，所以选择`md_ai_x86`这个分支，如果是真机运行，则建议选择`develop`分支。
+```bash
+# 模拟器
+git clone https://gitcode.com/Cangjie-TPC/markdown4cj.git -b md_ai_x86
+
+# 真机
+git clone https://gitcode.com/Cangjie-TPC/markdown4cj.git -b develop
+```
+- 注释markdown/src/main/cangjie/src/components/markdown_component.cj下面的一行代码
+```cangjie
+// 设置组件自身的宽度
+// .width(100.percent)
+```
 
 ### 代码文件说明
 - 所有仓颉代码均储存在`entry/src/main/cangjie`目录
@@ -94,8 +107,11 @@
 
 ![图标](./entry/src/main/resources/base/media/foreground.png)
 
-| 主页 ![主页](./images/main.png) | 聊天页![聊天](./images/chat.png) |  对话演示 ![对话演示](./images/aichat.gif) | 设置页 ![设置页](./images/settings.png)  | 
-| ------------ | ------------ | ------------ | ------------ |
+| 主页 ![主页](./images/main.png) | 聊天页![聊天](./images/py_hello_world.png) | 设置页 ![设置页](./images/settings.png)  | 
+| ------------ |----------------------| ------------ |
+
+### 对话演示
+![对话演示](./images/chat_stream.gif)
 
 ### 更新日志（2024-12-18）
 - 增加一个主页面，用于管理多次对话，支持点击会话框跳转聊天页面，支持会话时间和会话条数统计。
@@ -104,4 +120,9 @@
 - 更换新的应用图标，由[aiappicongenerator.com](https://aiappicongenerator.com/)生成
 - 设置界面，保存配置时，进行一次校验。
 - 更新应用版本号为1.1.0
-- 注：代码在DevEco Studio for Windows 5.0.9.300和DevEco Studio-Cangjie Plugin 5.0.9.300 完成编译。
+
+### 更新日志（2025-06-11）
+- 支持markdown渲染
+- 修复一些bug
+- 注：代码在DevEco Studio for Windows 5.0.13.200和DevEco Studio-Cangjie Plugin 5.0.13.200 完成编译。
+

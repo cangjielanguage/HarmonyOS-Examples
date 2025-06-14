@@ -5,6 +5,8 @@
   "main": "",
   "author": "",
   "license": "",
-  "dependencies": {}
+  "dependencies": {
+    "markdown": "file:../markdown4cj/markdown"
+  }
 }
 

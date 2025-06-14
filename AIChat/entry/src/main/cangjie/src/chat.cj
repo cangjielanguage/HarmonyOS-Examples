@@ -10,10 +10,12 @@ import ohos.hilog.Hilog
 import std.collection.ArrayList
 import std.io.ByteArrayStream
 import std.time.Duration
+import std.collection.HashMap
 import ohos.state_macro_manage.Observed
 import ohos.state_macro_manage.Publish
 import ohos.state_manage.ObservedComplexAbstract
 import ohos.state_manage.ObservedObject
+import std.objectpool.ObjectPool
 
 public struct FunctionCall <: JsonDeserializable<FunctionCall> & JsonSerializable {
     public let name: String
@@ -36,7 +38,7 @@ public struct FunctionCall <: JsonDeserializable<FunctionCall> & JsonSerializabl
                         match (n) {
                             case "name" => temp_name = r.readValue<String>()
                             case "arguments" => temp_arguments = r.readValue<String>()
-                            case unkow => println("unkow key ${unkow}")
+                            case unknow => Hilog.error(0, "==AIChat", "unknow key ${unknow}")
                         }
                     }
                     r.endObject()
@@ -295,20 +297,28 @@ public struct Choice <: JsonDeserializable<Choice> & JsonSerializable {
 }
 
 public struct Usage <: JsonDeserializable<Usage> & JsonSerializable {
-    public let prompt_tokens: UInt64
-    public let completion_tokens: UInt64
-    public let total_tokens: UInt64
+    public let prompt_tokens: Option<UInt64>
+    public let completion_tokens: Option<UInt64>
+    public let total_tokens: Option<UInt64>
+    public let prompt_tokens_details: Option<HashMap<String, UInt64>>
 
-    public init(prompt_tokens: UInt64, completion_tokens: UInt64, total_tokens: UInt64) {
+    public init(
+        prompt_tokens: Option<UInt64>,
+        completion_tokens: Option<UInt64>,
+        total_tokens: Option<UInt64>,
+        prompt_tokens_details: Option<HashMap<String, UInt64>>
+     ) {
         this.prompt_tokens = prompt_tokens
         this.completion_tokens = completion_tokens
         this.total_tokens = total_tokens
+        this.prompt_tokens_details = prompt_tokens_details
     }
 
     public static func fromJson(r: JsonReader): Usage {
-        var temp_prompt_tokens: UInt64 = 0
-        var temp_completion_tokens: UInt64 = 0
-        var temp_total_tokens: UInt64 = 0
+        var temp_prompt_tokens: Option<UInt64> = None
+        var temp_completion_tokens: Option<UInt64> = None
+        var temp_total_tokens: Option<UInt64> = None
+        var temp_prompt_tokens_details: Option<HashMap<String, UInt64>> = None
         while (let Some(v) <- r.peek()) {
             match(v) {
                 case BeginObject =>
@@ -316,10 +326,11 @@ public struct Usage <: JsonDeserializable<Usage> & JsonSerializable {
                     while(r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case "prompt_tokens" => temp_prompt_tokens = r.readValue<UInt64>()
-                            case "completion_tokens" => temp_completion_tokens = r.readValue<UInt64>()
-                            case "total_tokens" => temp_total_tokens = r.readValue<UInt64>()
-                            case unkow => println("unkow key ${unkow}")
+                            case "prompt_tokens" => temp_prompt_tokens = r.readValue<Option<UInt64>>()
+                            case "completion_tokens" => temp_completion_tokens = r.readValue<Option<UInt64>>()
+                            case "total_tokens" => temp_total_tokens = r.readValue<Option<UInt64>>()
+                            case "prompt_tokens_details" => temp_prompt_tokens_details = r.readValue<Option<HashMap<String, UInt64>>>()
+                            case unkow => Hilog.error(0, "==AIChat==", "unkow key ${unkow}")
                         }
                     }
                     r.endObject()
@@ -327,14 +338,15 @@ public struct Usage <: JsonDeserializable<Usage> & JsonSerializable {
                 case _ => throw Exception("can't deserialize for Usage")
             }
         }
-        return Usage(temp_prompt_tokens, temp_completion_tokens, temp_total_tokens)
+        return Usage(temp_prompt_tokens, temp_completion_tokens, temp_total_tokens, temp_prompt_tokens_details)
     }
 
     public func toJson(w: JsonWriter) {
         w.startObject()
-        w.writeName("prompt_tokens").writeValue<UInt64>(this.prompt_tokens)
-        w.writeName("completion_tokens").writeValue<UInt64>(this.completion_tokens)
-        w.writeName("total_tokens").writeValue<UInt64>(this.total_tokens)
+        w.writeName("prompt_tokens").writeValue<Option<UInt64>>(this.prompt_tokens)
+        w.writeName("completion_tokens").writeValue<Option<UInt64>>(this.completion_tokens)
+        w.writeName("total_tokens").writeValue<Option<UInt64>>(this.total_tokens)
+        w.writeName("prompt_tokens_details").writeValue<Option<HashMap<String, UInt64>>>(this.prompt_tokens_details)
         w.endObject()
         w.flush()
     }
@@ -395,7 +407,7 @@ public struct ChatResponse <: JsonDeserializable<ChatResponse> {
                             case "created" => temp_created = r.readValue<UInt64>()
                             case "choices" => temp_choices = r.readValue<ArrayList<Choice>>()
                             case "usage" => temp_usage = r.readValue<Option<Usage>>()
-                            case unkow => println("unkow key ${unkow}")
+                            case unknow => Hilog.error(0, "==AIChat==", "unknow key ${unknow}")
                         }
                     }
                     r.endObject()
