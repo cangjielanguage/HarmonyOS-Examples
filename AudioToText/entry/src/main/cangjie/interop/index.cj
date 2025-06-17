@@ -38,3 +38,17 @@ public func AudioWithStartRecording(callback: AudioFunc) {
         ()
     }
 }
+
+public var FileCallBackFunc : ? (AudioFunc) -> Unit = None
+@Interop[ArkTS]
+public func recognizeFromFile(fn: ((AudioFileInfo, Int8) -> Unit) -> Unit ): Unit {
+    FileCallBackFunc = fn
+}
+
+public func AudioWithRecognizeFromFile(callback: AudioFunc) {
+    if (let Some(fn) <- FileCallBackFunc) {
+        fn(callback)
+    } else {
+        ()
+    }
+}

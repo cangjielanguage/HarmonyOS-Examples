@@ -10,6 +10,7 @@ import { AudioFileInfo,CustomLib } from 'libark_interop_api.so'
 import { requireCJLib } from 'libark_interop_loader.so'
 import { AudioInfo } from '@kit.SpeechKit';
 import AudioHandle from '../pages/Audio_handle';
+import FileHandle from '../pages/File_handle';
 
 export let cjlib = requireCJLib("libohos_app_cangjie_entry.so") as CustomLib
 
@@ -22,11 +23,12 @@ export default class EntryAbility extends UIAbility {
           hilog.info(0x0000, 'testTag', "selectedImage.uri: " + uri)
         })
     })
-    /*
-    cjlib.ShutdownEngine((callback: (info: AudioFileInfo, stage: number) => void) => {
-        AudioHandle.releaseEngine()
+
+    cjlib.recognizeFromFile((callback: (info: AudioFileInfo, stage: number) => void) => {
+      FileHandle.recognizeFromFile(callback).then(() => {
+          hilog.info(0x0000, 'testTag', "音频文件识别启动")
+      })
     })
-    */
 
   }
 

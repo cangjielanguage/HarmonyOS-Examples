@@ -56,6 +56,12 @@ public class recording {
                     }
             }
 
+            Button("语音文件转文字").activeStyle().onClick{ =>
+                AudioWithRecognizeFromFile() { audio, stage =>
+                        generatedText = audio.recognitionResult
+                    }
+            }
+
             Button("清空当前内容").clearStyle().onClick{ =>
                 generatedText = ''
             }
