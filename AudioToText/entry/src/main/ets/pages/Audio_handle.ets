@@ -2,8 +2,6 @@ import {audio} from '@kit.AudioKit';
 import { ICapturerInterface } from './ICapturerInterface'
 import { speechRecognizer } from '@kit.CoreSpeechKit';
 import { BusinessError } from '@kit.BasicServicesKit';
-import FileCapturer from './FileCapturer';
-import { fileIo } from '@kit.CoreFileKit';
 import AudioCapturer from './AudioCapturer'
 import { AudioFileInfo,CustomLib  } from 'libark_interop_api.so'
 import { requireCJLib } from 'libark_interop_loader.so'
@@ -220,80 +218,6 @@ export class AudioHandle {
     }
   }
 
-  /*
-  * 处理音频文件识别（符合文档要求）
-  *
-  public async recognizeFromFile(fileUri: string, callback: AudioCallback): Promise<void> {
-    try {
-
-      await this.createEngine();
-
-      // 生成新会话ID
-      const sessionId = this.generateSessionId();
-      this.activeSessionId = sessionId;
-      this.callback = callback;
-
-      // 获取文件信息
-      const fileSize = FileUtils.getFileSize(fileUri);
-      const fileInfo = NewAudioFileInfo(fileUri, fileSize, '处理中...');
-      callback(fileInfo, PROCESSING);
-
-      // 开始识别会话
-      const audioType = this.getAudioType(fileUri);
-      const audioParams: speechRecognizer.AudioInfo = {
-        audioType: audioType,
-        sampleRate: 16000,
-        soundChannel: 1,
-        sampleBit: 16
-      };
-
-      const startParams: speechRecognizer.StartParams = {
-        sessionId: sessionId,
-        audioInfo: audioParams
-      };
-
-      asrEngine.startListening(startParams);
-
-      // 读取并发送音频数据（按文档要求）
-      const buffer = await FileUtils.readFile(fileUri);
-      const uint8Array = new Uint8Array(buffer);
-
-      // 按1280字节分块发送
-      const chunkSize = 1280;
-      for (let i = 0; i < uint8Array.length; i += chunkSize) {
-        const chunkEnd = Math.min(i + chunkSize, uint8Array.length);
-        const chunk = uint8Array.slice(i, chunkEnd);
-
-        // 确保块大小符合要求
-        if (chunk.length > 0) {
-          asrEngine.writeAudio(sessionId, chunk);
-        }
-
-        // 更新进度
-        const progress = Math.floor((i / uint8Array.length) * 100);
-        callback(fileInfo, PROCESSING);
-      }
-
-      // 发送结束标志
-      asrEngine.writeAudio(sessionId, new Uint8Array(0));
-
-    } catch (err) {
-      hilog.error(0x0000, 'ASR', `File recognition error: ${err.message}`);
-      const fileInfo = NewAudioFileInfo(fileUri, 0, `错误: ${err.message}`);
-      callback(fileInfo, FINISHED);
-    }
-  }
-   */
-
-  /**
-  * 根据文件扩展名获取音频类型
-  */
-  private getAudioType(fileUri: string): string {
-    if (fileUri.endsWith('.wav')) return 'wav';
-    if (fileUri.endsWith('.mp3')) return 'mp3';
-    if (fileUri.endsWith('.aac')) return 'aac';
-    return 'pcm'; // 默认PCM格式
-  }
 
   /**
   * 释放引擎资源
