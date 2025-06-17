@@ -26,6 +26,7 @@ import ohos.state_macro_manage.r
 import ohos.state_macro_manage.Watch
 import ohos_app_cangjie_entry.utils.GeneralDataSource
 import ohos_app_cangjie_entry.components.*
+import ohos.base.LengthProp
 
 import ohos_app_cangjie_entry.Data_type.*
 import ohos.component.ViewBuilder
@@ -62,6 +63,16 @@ public class Main_views {
 
     func build() {
         Column() {
+            Row() {
+                Text("OCR").fontSize(12)
+            }
+            .width(100.percent)
+            .borderWidth(1).borderColor(0xf0f0f0)
+            .justifyContent(FlexAlign.Center)
+            .expandSafeArea(
+                types: [SafeAreaType.SYSTEM],
+                edges: [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM]
+            )
             // 根据start状态显示不同内容
             if (start) {
                 // 显示起始引导页组件
@@ -72,12 +83,13 @@ public class Main_views {
                     // 文件展示行组件 - 显示已选择的文件
                     FileLine()
 
-                }.padding(bottom: 5)
+                }.height(100.percent).width(100.percent)
             }
             // 底部选择器组件（拍照/图库/文件）
             picker()
         }
         .height(680)
         .width(400)
+
     }
 }

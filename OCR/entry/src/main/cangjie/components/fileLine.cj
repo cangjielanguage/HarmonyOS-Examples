@@ -9,6 +9,7 @@ internal import ohos.state_manage.*
 internal import ohos_app_cangjie_entry.utils.GeneralDataSource
 internal import ohos.resource_manager.ResourceManager
 internal import ohos.pasteboard.getSystemPasteboard
+import ohos.state_macro_manage.r
 internal import ohos.pasteboard.createData
 internal import std.collection.HashMap
 internal import std.collection.HashSet
@@ -20,11 +21,8 @@ internal import std.fs.Path
 internal import std.convert.Parsable
 internal import cj_res_entry.app
 internal import cj_res_entry.sys
-import ohos.component.*
 
-import ohos.state_macro_manage.Provide
-import ohos.state_macro_manage.Consume
-import ohos.state_macro_manage.Component
+import ohos.state_macro_manage.*
 
 import ohos_app_cangjie_entry.interop.OcrFileInfo
 import ohos_app_cangjie_entry.Data_type.*
@@ -54,70 +52,71 @@ public class FileLine {
     @Consume var attachments: GeneralDataSource<AttachmentInfo>
 
     let scroller: Scroller = Scroller()
+    let now = { => DateTime.now().toString('yyyy-MM-dd HH:mm:ss') }
 
     func setHeight() {
         if (filePicked) { 100.percent } else { 0.percent }
     }
 
+    func onButtonClick(){
+        scroller.scrollEdge(Edge.Top)
+    }
 
     func build() {
-        // 水平滚动容器，允许附件栏横向滚动
-        Scroll(scroller){
-            Row {
-                // 附件列表
-                List {
-                    LazyForEach(attachments, itemGeneratorFunc: { item: AttachmentInfo, idx: Int64 =>
-                        ListItem {
-                            // 垂直布局包含三部分：标题、OCR结果、文件信息
-                            Column {
-                                // 1. 标题行 - "提取文本"
-                                Row {
-                                    Text("  提取文本  ")
-                                    .backgroundColor(Color.GRAY)
-                                    .fontColor(Color.WHITE)
-                                    .borderRadius(10).height(20)
-                                    .fontSize(10)
-                                    }.padding(top: 10)
+        Scroll(scroller) {
+            Column(20) {
+                LazyForEach(attachments, itemGeneratorFunc: { item: AttachmentInfo, idx: Int64 =>
+                    Column {
+                        Column(3) {
+                            Row() {
+                                Text(now()).fontSize(12)
+                            }.width(100.percent)
+                            .justifyContent(FlexAlign.End)
+                            .margin(right: MARGIN)
 
-                                // 2. OCR结果展示区域
-                                Column {
-                                    Scroll(scroller) {
-                                        Text(item.ocrResult)
-                                            .width(100.percent)
-                                            .fontSize(14)
-                                            .textAlign(TextAlign.Start)
-                                            .textOverflow(TextOverflow.Ellipsis)
-                                            .padding(8)
-                                            .backgroundColor(0xF5F5F5)
-                                            .borderRadius(8)
-                                    }.height(500)
-                                    .scrollBar(BarState.Auto)
-                                    .padding(left: 15, right: 15)
-                                }.layoutWeight(1).justifyContent(FlexAlign.Start).padding(top: 10)
+                            Row() {
+                                if( item.kind.isImage() && item.uri != "" ){
+                                    Image(item.uri).width(100).height(100).borderWidth(1).objectFit(ImageFit.Cover)
+                                }else{
+                                    Image(@r(app.media.file)).width(100).height(100)
+                                }
+                                Row().width(10)
+                                Image(Me.icon).width(SIZE).height(SIZE).borderRadius(SIZE / 2).backgroundColor(0xf0f0f0)
+                            }.justifyContent(FlexAlign.End)
+                             .alignItems(VerticalAlign.Top)
+                             .width(100.percent)
 
-                                // 3. 文件信息展示组件
-                                FileItem(
-                                    uri: item.uri,
-                                    icon: item.kind.icon(),
-                                    index: idx,
-                                    kind: item.kind,
-                                    tips: getFileItemTips(item),
-                                    valid: isValid(item)
-                                )
-                            }.padding(top:5, bottom: 5,right: 8).height(100.percent)
-                        }.height(660)
-                    }, keyGeneratorFunc: { item: AttachmentInfo, idx: Int64 =>
-                        item.index = idx
-                        item.hashCode().toString()
-                    })
+                            FileItem(
+                                uri: item.uri,
+                                icon: item.kind.icon(),
+                                index: idx,
+                                kind: item.kind,
+                                tips: getFileItemTips(item),
+                                valid: isValid(item)
+                            )
+                        }.width(100.percent)
+                        .padding(right: 5, left: 10)
+
+                        Column().height(10)
+
+                        if(!item.ocrResult.isEmpty()){
+                            ChatBlock(message:item.ocrResult )
+                        }
+
+                        Image(@r(app.media.top)).fillColor(0xffffff)
+                        .size(width:20,height:20)
+                        .onClick({
+                            e:ClickEvent => this.onButtonClick()
+                        })
+                    }.padding(top: 5,right: 8,bottom: 5)
                 }
-                .scrollBar(BarState.Auto)
-                .height(setHeight())
-                .width(100.percent)
-                .listDirection(Axis.Horizontal)
-                .align(Alignment.Center)
-                .layoutWeight(1)
-            }.width(100.percent).height(100.percent).padding(top : 5, bottom : 5)
-        }.scrollable(ScrollDirection.Horizontal).scrollBar(BarState.Auto)
+                , keyGeneratorFunc: { item: AttachmentInfo, idx: Int64 =>
+                    item.index = idx
+                    item.hashCode().toString()
+                 })
+            }
+         }.align(Alignment.TopStart)
+          .layoutWeight(1)
+          .backgroundColor(0xe0ffff)
     }
 }

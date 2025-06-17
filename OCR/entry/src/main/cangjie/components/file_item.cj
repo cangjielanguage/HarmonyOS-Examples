@@ -72,12 +72,6 @@ public class FileItem {
 
     func build() {
         Column(){
-            // 文件预览图
-            if( kind.isImage() && uri != "" ){
-                Image(this.uri).width(150).height(150).borderWidth(1).borderColor(@r(app.color.input_box_border)).objectFit(ImageFit.Cover)
-            }else{
-                Image(icon).width(150).height(150)
-            }
             // 文件信息区域
             Stack(Alignment.TopEnd) {
                 Row {
@@ -131,7 +125,9 @@ public class FileItem {
                     }
             }.width(WIDTH)
             .height(HEIGHT)
-        }.padding(top: 5)
+        }.padding(top: 5, bottom:5 )
+        .justifyContent(FlexAlign.Start)
+        .margin(left: MARGIN)
     }
 
     /**

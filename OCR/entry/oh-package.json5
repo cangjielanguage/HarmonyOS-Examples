@@ -9,6 +9,6 @@
     "libark_interop_loader.so": "file:./src/main/cangjie/loader",
     "cjhyapiregister": "file:./har/CJHyAPIRegister-v1.0.1.har",
     "cjhybridview": "file:./har/CJHybridView-v1.0.4.har",
-    "libark_interop_api.so": "file:./src/main/cangjie/ark_interop_api",
+    "libark_interop_api.so": "file:./src/main/cangjie/ark_interop_api"
   }
 }

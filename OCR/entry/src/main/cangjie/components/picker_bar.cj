@@ -41,7 +41,7 @@ public func Selector(image: CJResource, caption: CJResource, onClick!: () -> Uni
         }
         .width(110)
         .height(75)
-        .backgroundColor(@r(app.color.input_box))
+        .backgroundColor(0xf0f0f0)
         .borderRadius(20)
         .justifyContent(FlexAlign.Center)
         .alignItems(HorizontalAlign.Center)
@@ -52,7 +52,7 @@ public func Selector(image: CJResource, caption: CJResource, onClick!: () -> Uni
         .fontColor(@r(app.color.text_color))
         .fontSize(12)
         .margin(top: 5)
-    }
+    }.margin(top:5)
 }
 
 // 文件选择器组件
@@ -95,10 +95,10 @@ protected class picker {
                 }
             })
         }
-        .width(100.percent)
+        .width(100.percent).borderWidth(1).borderColor(0xf0f0f0)
         .padding(left: 20, right: 20, bottom: 5)
         .justifyContent(FlexAlign.SpaceBetween)
-        .alignItems(VerticalAlign.Center)
+        .alignItems(VerticalAlign.Bottom)
     }
 
     // 处理OCR结果回调
