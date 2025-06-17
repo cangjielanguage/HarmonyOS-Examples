@@ -35,6 +35,7 @@ public class start_page {
 
         }.width(100.percent)
         .height(100.percent)
+        .backgroundColor(0xe0ffff)
         .padding(top : 5, bottom: 35)
     }
 }
