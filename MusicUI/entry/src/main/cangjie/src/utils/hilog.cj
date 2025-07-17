@@ -3,17 +3,16 @@
  */
 package ohos_app_cangjie_entry.utils
 
-internal import ohos.hilog.*
+import ohos.hilog.*
 
-public class HiLog { // 打印日志
-    public init() {
-    }
+public class HiLog {
+    static let tag = 'MusicUI'
 
-    public static func info(tag: String, msg: String): Unit {
+    public static func info(msg: String) {
         Hilog.info(0x0001, tag, msg)
     }
 
-    public static func error(tag: String, msg: String): Unit {
+    public static func error(msg: String) {
         Hilog.error(0x0001, tag, msg)
     }
 }
