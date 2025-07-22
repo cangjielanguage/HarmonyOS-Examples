@@ -87,7 +87,6 @@ class EntryView {
                         if (input.isEmpty()) {
                             return
                         }
-                        // Todo: 实现消息发送、LLM 请求和消息回显
                         messages.append(Message(input, Me, now()))
                         let text = input
                         spawn {
