@@ -20,7 +20,7 @@ public class Myself {
   @State
   var currentIndex: Int64 = 0
 
-  public static let my_tablist:Array<String> = ["作品","私密","智能体","收藏"]
+  public let my_tablist:Array<String> = ["作品","私密","智能体","收藏"]
 
   @Builder
   func contentItem(label: String, index: Int64) {

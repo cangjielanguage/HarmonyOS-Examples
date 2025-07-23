@@ -111,13 +111,11 @@ public class ElectricQuantity {
             }
             context.fillStyle(grad)
             context.fillRect(0.0, 0.0, width * (v / 100.0), height)
-            grad.release()
         }
     }
 
     public override func aboutToDisappear(): Unit {
         animFuture?.cancel()
-        context.release()
     }
 }
 
