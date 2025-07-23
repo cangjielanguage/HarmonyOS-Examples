@@ -36,6 +36,7 @@ public class SeatSelection {
     public func handleSeatClick(seatInfo: SeatInfo) {
         let row = seatInfo.row
         let col = seatInfo.col
+
         match (seatsState[row][col]) {
             case SOLD => PromptAction.showToast(message: "该座位已经售出，请选择其他座位")
             case SELECTED =>
@@ -45,12 +46,14 @@ public class SeatSelection {
                 seatsState[row][col] = SELECTED
                 selectedSeats.append(SeatInfo(row, col))
         }
+
         this.onStateChangeCallback?()
     }
 
     public func deleteSelected(seatInfo: SeatInfo) {
         selectedSeats.removeIf {seat => seat == seatInfo}
         seatsState[seatInfo.row][seatInfo.col] = DataConstants.SEATS[seatInfo.row][seatInfo.col]
+
         this.onStateChangeCallback?()
     }
 
@@ -59,6 +62,7 @@ public class SeatSelection {
             seatsState[seat.row][seat.col] = SEAT_TYPE.SOLD
         }
         selectedSeats.clear()
+
         this.onStateChangeCallback?()
     }
 

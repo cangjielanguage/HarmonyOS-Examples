@@ -37,13 +37,9 @@ public class SeatCanvas {
             .backgroundColor(0xF0F0F0)
             .onReady {
                 this.drawAllSeats()
-                this.viewModel.setRedrawCallback {
-                    this.redrawTrigger += 1
-                }
+                this.viewModel.setRedrawCallback { this.redrawTrigger += 1 }
             }
-            .onClick { evt =>
-                this.handleCanvasClick(evt)
-            }
+            .onClick { evt => this.handleCanvasClick(evt) }
     }
 
     private func onSeatStateChange() {

@@ -12,6 +12,7 @@ public class StyleConstants {
     public static let CANVAS_PADDING: Int64 = 1
     public static let MATRIX_SPACE: Int64 = 10
     public static let MATRIX_RECT_SIZE: Int64 = 24
+
     public static let FILL_COLOR: HashMap<SEAT_TYPE, Color> = HashMap<SEAT_TYPE, Color>(
         [
             (SEAT_TYPE.BEST, Color(0Xfefcfd)),
@@ -21,6 +22,7 @@ public class StyleConstants {
             (SEAT_TYPE.CHEAP, Color(0xfffefa))
         ]
     )
+
     public static let STROKE_COLOR: HashMap<SEAT_TYPE, Color> = HashMap<SEAT_TYPE, Color>(
         [
             (SEAT_TYPE.BEST, Color(0Xfc2c54)),

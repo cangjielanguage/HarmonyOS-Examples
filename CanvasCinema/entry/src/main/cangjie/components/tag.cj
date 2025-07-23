@@ -22,6 +22,7 @@ class Tag {
                 .stroke(info.strokeColor)
                 .fill(info.fillColor)
                 .aspectRatio(1)
+
             Text(info.str)
                 .fontSize(13)
                 .fontColor(Color(0X737373))

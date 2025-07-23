@@ -18,6 +18,7 @@ public class Title {
                 Image(@r(app.media.back))
                     .width(25)
                     .position(x: 10, y: 0)
+
                 Text(DataConstants.TITLE)
                     .fontSize(18)
                     .offset(x: 0, y: 2)
@@ -36,11 +37,12 @@ public class Title {
             Column {
                 Image(@r(app.media.img))
                     .width(200)
+
                 Text(DataConstants.PLACE)
                     .fontSize(13)
                     .fontColor(Color(0X999999))
-                    .offset(x: 0, y: -10)
-            }.margin(top: 5, left: 20)
+                    .offset(x: 0, y: -5)
+            }.margin(top: 15, left: 20)
         }
     }
 }

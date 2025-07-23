@@ -22,8 +22,10 @@ public class MyDialog {
     func build() {
         Column {
             Text("确认支付吗？").fontWeight(FontWeight.Bold)
+
             Row {
                 Button("取消").onClick { _ => controller?.close() }
+
                 Button("确定").onClick { _ =>
                     controller?.close()
                     viewModel.soldSelected()

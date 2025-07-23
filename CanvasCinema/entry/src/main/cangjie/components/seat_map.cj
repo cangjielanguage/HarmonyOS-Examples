@@ -14,6 +14,7 @@ public class SeatMap {
     func build() {
         Stack {
             SeatCanvas()
+
             Column { // Tag of rows
                 ForEach(DataConstants.SEATS, { _: Array<SEAT_TYPE>, i: Int64 =>
                     Text('${i + 1}')

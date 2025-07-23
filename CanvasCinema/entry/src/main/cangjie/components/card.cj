@@ -38,9 +38,16 @@ public class Card {
                 Scroll {
                     Row {
                         if (viewModel.selectedSeats.size == 0) {
-                            Text("请先选座").fontColor(Color.GRAY).margin(top: 20, bottom: 20).padding(8).fontSize(14)
+                            Text("请先选座")
+                                .fontColor(Color.GRAY)
+                                .margin(top: 20, bottom: 20)
+                                .padding(8)
+                                .fontSize(14)
                         }
-                        ForEach(viewModel.selectedSeats, { seat: SeatInfo, _: Int64 => SelectedSeat(seatInfo: seat) })
+
+                        ForEach(viewModel.selectedSeats, { seat: SeatInfo, _: Int64 =>
+                            SelectedSeat(seatInfo: seat)
+                        })
                     }
                 }
                 .align(
