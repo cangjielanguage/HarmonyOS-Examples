@@ -11,17 +11,6 @@ import cj_res_entry.*
 import std.collection.*
 
 extend Text {
-    func sectionText() {
-        this.fontSize(14)
-            .fontWeight(FontWeight.W400)
-            .textAlign(TextAlign.Center)
-            .fontColor(Color.BLACK)
-            .width(100.percent)
-            .height(30.percent)
-            .align(Alignment.Bottom)
-            .lineHeight(10)
-    }
-
     func timeText() {
         this.fontSize(12)
             .textAlign(TextAlign.Start)
@@ -31,14 +20,25 @@ extend Text {
             .align(Alignment.Bottom)
             .lineHeight(10)
     }
+}
 
+extend Scroll {
+    func ScrollSty(curScroller1: Scroller, curScroller2: Scroller) {
+        this.backgroundColor(Color(0xF8F8FF))
+            .scrollBar(BarState.Off)
+            .onScrollFrameBegin({ offset, state =>
+                curScroller1.scrollBy(xOffset: 0.0, yOffset: offset)
+                curScroller2.scrollBy(xOffset: 0.0, yOffset: offset)
+                return offset
+            })
+    }
 }
 
 extend Column {
-    func sectionCol() {
-        this.padding(4)
+    func ColumnSty(curTop: Int64, curBottom: Int64, curLeft: Int64, curRight: Int64, curWidth: Int64) {
+        this.padding(top: curTop, bottom: curBottom, left: curLeft, right: curRight)
             .justifyContent(FlexAlign.Center)
-            .width(50)
+            .width(curWidth)
             .height(100)
             .backgroundColor(Color.WHITE)
     }
@@ -62,23 +62,18 @@ public class SectionTime {
                         Column {
                             ForEach(classIndex, {item: String, _: Int64 =>
                                 Column {
-                                    Text(item).sectionText()
-                                }
-                                .padding(4)
-                                .justifyContent(FlexAlign.Center)
-                                .width(50)
-                                .height(100)
-                                .backgroundColor(Color.WHITE)
+                                    Text(item).fontSize(14)
+                                              .fontWeight(FontWeight.W400)
+                                              .textAlign(TextAlign.Center)
+                                              .fontColor(Color.BLACK)
+                                              .width(100.percent)
+                                              .height(30.percent)
+                                              .align(Alignment.Bottom)
+                                              .lineHeight(10)
+                                }.ColumnSty(4, 4, 4, 4, 50)
                             })
                         }
-                    }
-                    .backgroundColor(Color(0xF8F8FF))
-                    .scrollBar(BarState.Off)
-                    .onScrollFrameBegin({ offset, state =>
-                        this.verticalScroller.scrollBy(xOffset: 0.0, yOffset: offset)
-                        this.timeScroller.scrollBy(xOffset: 0.0, yOffset: offset)
-                        return offset
-                    })
+                    }.ScrollSty(this.verticalScroller, this.timeScroller)
                 }
 
                 Column {
@@ -90,22 +85,10 @@ public class SectionTime {
                                     .timeText()
                                     Text(item.split('-')[1])
                                     .timeText()
-                                }
-                                .padding(top: 10, bottom: 10, left: 6, right: 6)
-                                .justifyContent(FlexAlign.Center)
-                                .width(60)
-                                .height(100)
-                                .backgroundColor(Color.WHITE)
+                                }.ColumnSty(10, 10, 6, 6, 60)
                             })
                         }
-                    }
-                    .backgroundColor(Color(0xF8F8FF))
-                    .scrollBar(BarState.Off)
-                    .onScrollFrameBegin({ offset, state =>
-                        this.verticalScroller.scrollBy(xOffset: 0.0, yOffset: offset)
-                        this.classScroller.scrollBy(xOffset: 0.0, yOffset: offset)
-                        return offset
-                    })
+                    }.ScrollSty(this.verticalScroller, this.classScroller)
                 }
             }
         }
