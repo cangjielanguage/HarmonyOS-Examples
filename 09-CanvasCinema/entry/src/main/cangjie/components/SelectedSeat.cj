@@ -4,10 +4,10 @@
 package ohos_app_cangjie_entry.components
 
 import ohos.base.*
+import cj_res_entry.*
 import ohos.component.*
 import ohos.state_manage.*
 import ohos.state_macro_manage.*
-import cj_res_entry.*
 import ohos_app_cangjie_entry.constants.*
 import ohos_app_cangjie_entry.view_model.SeatSelection
 
@@ -21,12 +21,11 @@ public class SelectedSeat {
 
     func build() {
         Row {
-            Text(seatInfo.toString())
-                .fontSize(14.fp)
+            Text(seatInfo.toString()).fontSize(14.fp)
 
             Divider()
-                .vertical(true)
                 .height(14.fp)
+                .vertical(true)
                 .margin(left: 5, right: 5)
 
             Image(@r(app.media.delete))
@@ -36,7 +35,6 @@ public class SelectedSeat {
         }
         .padding(8)
         .borderRadius(8)
-        .margin(right: 10, top: 20, bottom: 20)
         .backgroundColor(0xf6f6f6)
         .justifyContent(FlexAlign.SpaceEvenly)
     }

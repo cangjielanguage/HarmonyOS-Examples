@@ -4,21 +4,17 @@
 package ohos_app_cangjie_entry.components
 
 import ohos.base.*
+import std.math.floor
 import ohos.component.*
 import ohos.state_manage.*
 import ohos.state_macro_manage.*
-import ohos_app_cangjie_entry.view_model.SeatSelection
 import ohos_app_cangjie_entry.constants.*
-import std.math.floor
+import ohos_app_cangjie_entry.view_model.SeatSelection
 
 @Component
 public class SeatCanvas {
     @LocalStorageLink['viewModel']
     var viewModel: SeatSelection = SeatSelection()
-
-    @State
-    @Watch[onSeatStateChange]
-    var redrawTrigger: Int64 = 0
 
     private let context = CanvasRenderingContext2D(RenderingContextSettings(antialias: true))
 
@@ -31,19 +27,17 @@ public class SeatCanvas {
 
     func build() {
         Canvas(this.context)
-            .width(DataConstants.SEATS[0].size * (RECT_SIZE + RECT_SPACE) - RECT_SPACE + (StyleConstants.CANVAS_PADDING * 2))
-            .height(DataConstants.SEATS.size * (RECT_SIZE + RECT_SPACE) - RECT_SPACE + (StyleConstants.CANVAS_PADDING * 2))
             .margin(left: 20)
             .backgroundColor(0xF0F0F0)
+            .onClick { evt => this.handleCanvasClick(evt) }
+            .height(DataConstants.SEATS.size * (RECT_SIZE + RECT_SPACE) - RECT_SPACE + (StyleConstants.CANVAS_PADDING * 2))
+            .width(DataConstants.SEATS[0].size * (RECT_SIZE + RECT_SPACE) - RECT_SPACE + (StyleConstants.CANVAS_PADDING * 2))
             .onReady {
                 this.drawAllSeats()
-                this.viewModel.setRedrawCallback { this.redrawTrigger += 1 }
+                this.viewModel.setRedrawCallback { seatInfo, seatType =>
+                    this.drawSeat(seatInfo.row, seatInfo.col, seatType)
+                }
             }
-            .onClick { evt => this.handleCanvasClick(evt) }
-    }
-
-    private func onSeatStateChange() {
-        this.drawAllSeats()
     }
 
     private func drawAllSeats() {
@@ -60,10 +54,10 @@ public class SeatCanvas {
         let xPos = col * (RECT_SIZE + RECT_SPACE) + StyleConstants.CANVAS_PADDING
         let yPos = row * (RECT_SIZE + RECT_SPACE) + StyleConstants.CANVAS_PADDING
 
+        this.context.lineWidth(1.3)
         this.context.fillStyle(StyleConstants.FILL_COLOR[seatType])
         this.context.strokeStyle(StyleConstants.STROKE_COLOR[seatType])
-        this.context.lineWidth(1.3)
-        
+
         this.context.beginPath()
         this.context.moveTo(xPos + 4, yPos)
         this.context.lineTo(xPos + RECT_SIZE - 4, yPos)

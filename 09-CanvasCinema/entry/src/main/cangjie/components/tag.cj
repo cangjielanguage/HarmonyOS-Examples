@@ -19,14 +19,14 @@ class Tag {
             Rect()
                 .width(12)
                 .radius(3)
-                .stroke(info.strokeColor)
-                .fill(info.fillColor)
                 .aspectRatio(1)
+                .fill(info.fillColor)
+                .stroke(info.strokeColor)
 
             Text(info.str)
                 .fontSize(13)
-                .fontColor(Color(0X737373))
                 .margin(left: 10)
+                .fontColor(Color(0X737373))
         }
     }
 }
