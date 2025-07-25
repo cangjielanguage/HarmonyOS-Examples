@@ -9,12 +9,13 @@ import std.collection.*
 import std.convert.*
 import std.math.*
 
-
 @Entry
 @Component
 class SnakeGame {
     @State
     var score_max: Int64 = 0
+    @State
+    var score_now: Int64 = 0
     @State
     var game_sta: String = "Playing"
     // webview controller
@@ -26,13 +27,14 @@ class SnakeGame {
         Column {
             // head area
             Blank(min: 20.vp)
-            Text("贪吃蛇小游戏").fontColor(Color(225, 225, 225)).fontSize(64.px)
+            Text("贪吃蛇小游戏\t${game_sta}").fontColor(Color(225, 225, 225)).fontSize(64.px)
+            Text("当前分数:\t${score_now} 分").fontColor(Color(225, 225, 225)).fontSize(64.px)
             Text("历史最高:\t${score_max} 分").fontColor(Color(225, 225, 225)).fontSize(64.px)
-            Text(game_sta).fontColor(Color(225, 225, 225)).fontSize(64.px)
 
             // webview
+            Blank(min: 15.vp)
             WebPlayground()
-
+            Blank(min: 15.vp)
             // control button
             Row {
                 // refresh button
@@ -42,6 +44,7 @@ class SnakeGame {
                     {
                         item =>
                         score_max = max(score_max, Int64.parse(item))
+                        score_now = 0
                         game_sta = "Playing"
                         webController.refresh()
                     },
@@ -67,7 +70,12 @@ class SnakeGame {
             Blank(min: 10.vp)
             DirectionBtn("ArrowDown")
             Blank(min: 30.vp)
-        }.width(100.percent).backgroundColor(Color(200, 0, 0))
+        }
+            .width(100.percent)
+            .height(100.percent)
+            .backgroundColor(Color(200, 0, 0))
+            .backgroundImage(src: @rawfile("game.png"), repeat: ImageRepeat.NoRepeat)
+            .border(width: 30.px, color: Color(0, 0, 0), radius: 10.px, style: BorderStyle.Solid)
     }
 
     // direction button constructor
@@ -101,7 +109,7 @@ class SnakeGame {
     private func WebPlayground() {
         Web(src: @rawfile("index.html"), controller: webController)
             .width(80.percent)
-            .height(50.percent)
+            .height(40.percent)
             .onPageBegin {
                 evt => if (!isloaded) {
                     webController.registerJavaScriptProxy(
@@ -110,10 +118,15 @@ class SnakeGame {
                                 s: String =>
                                 game_sta = "Game Over!"
                                 return ""
+                            },
+                            {
+                                s: String =>
+                                score_now = Int64.parse(s)
+                                return ""
                             }
                         ],
                         "CjObj",
-                        ["gameover"]
+                        ["gameover", "getscore"]
                     )
                     isloaded = true
                     webController.refresh()
