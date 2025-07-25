@@ -31,9 +31,8 @@ class EntryView {
         }, style: CatchupStyle.Skip)
     }
 
-    protected override func onPageHide() {
+    protected override func onPageHide(): Unit {
         this.timer?.cancel()
-        ()
     }
 
     protected override func aboutToAppear() {
