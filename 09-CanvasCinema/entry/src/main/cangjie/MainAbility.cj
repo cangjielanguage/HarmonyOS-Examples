@@ -1,10 +1,10 @@
 package ohos_app_cangjie_entry
 
-internal import ohos.base.*
-internal import ohos.ability.AbilityStage
-internal import ohos.ability.LaunchReason
-import ohos.window.AvoidAreaType
+import ohos.base.*
 import ohos.hilog.Hilog
+import ohos.ability.AbilityStage
+import ohos.ability.LaunchReason
+import ohos.window.AvoidAreaType
 import ohos.state_manage.AppStorage
 
 class MainAbility <: Ability {

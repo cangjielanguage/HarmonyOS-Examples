@@ -19,14 +19,14 @@ public class SeatMap {
                 ForEach(DataConstants.SEATS, { _: Array<SEAT_TYPE>, i: Int64 =>
                     Text('${i + 1}')
                         .fontSize(12)
-                        .height(StyleConstants.MATRIX_SPACE + StyleConstants.MATRIX_RECT_SIZE)
                         .fontColor(Color.WHITE)
                         .margin(left: 4, right: 4)
+                        .height(StyleConstants.MATRIX_SPACE + StyleConstants.MATRIX_RECT_SIZE)
                 })
             }
             .borderRadius(10)
-            .backgroundColor(0Xa8a8a8)
             .position(x: -5, y: 0)
+            .backgroundColor(0Xa8a8a8)
         }
     }
 }

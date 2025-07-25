@@ -6,10 +6,10 @@ package ohos_app_cangjie_entry.components
 import ohos.base.*
 import ohos.component.*
 import ohos.state_manage.*
-import ohos.state_macro_manage.*
 import std.collection.ArrayList
-import ohos_app_cangjie_entry.constants.*
+import ohos.state_macro_manage.*
 import ohos.prompt_action.PromptAction
+import ohos_app_cangjie_entry.constants.*
 import ohos_app_cangjie_entry.view_model.SeatSelection
 
 @CustomDialog
@@ -32,9 +32,9 @@ public class MyDialog {
                     PromptAction.showToast(message: "已支付成功")
                 }
             }
+            .margin(top: 20)
             .width(StyleConstants.FULL_WIDTH)
             .justifyContent(FlexAlign.SpaceAround)
-            .margin(top: 20)
         }
         .padding(20)
         .borderRadius(10)
