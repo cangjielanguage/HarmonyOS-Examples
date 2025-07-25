@@ -4,4 +4,4 @@
 
 ## 运行效果
 
-![运行效果](./doc/img/run_gif.gif)
+![运行效果](./images/demo.gif)
