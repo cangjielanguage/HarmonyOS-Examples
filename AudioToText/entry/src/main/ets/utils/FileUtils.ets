@@ -1,6 +1,7 @@
-// import { ToastUtil } from "@pura/harmony-utils";
-import { fileIo as fs } from '@kit.CoreFileKit';
+import { fileIo as fs, picker } from '@kit.CoreFileKit';
 import { hilog } from "@kit.PerformanceAnalysisKit";
+import { Constants } from '../constant/Cosntant';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 export class FileUtils {
   public static getFileName(path: string) {
@@ -86,6 +87,33 @@ export class FileUtils {
   // 新增：检查是否为支持的音频格式
   public static isSupportedAudioType(uri: string): boolean {
     const ext = uri.substring(uri.lastIndexOf('.') + 1).toLowerCase();
-    return ['pcm', 'wav', 'mp3', 'aac'].includes(ext);
+    return Constants.supportedAudioTypes.includes(ext);
+  }
+
+  public static async openAudioPicker(ctx: object): Promise<string[]> {
+    let uris: string[] = [];
+    try {
+      const context = getContext(ctx);
+      const audioPicker = new picker.DocumentViewPicker(context);
+
+      const selectedFiles = await audioPicker.select({
+        selectMode: picker.DocumentSelectMode.FILE,
+        fileSuffixFilters: Constants.supportedAudioTypes,
+        maxSelectNumber: 1 // 每次只允许选择一个文件
+      });
+
+      uris = selectedFiles.filter(uri => uri?.length > 0);
+      console.info('AudioPicker', 'Selected files: ' + uris);
+    } catch (error) {
+      console.error('AudioPickerError', JSON.stringify(error as BusinessError));
+    }
+    return uris;
+  }
+
+  public static getAudioType(fileUri: string): string {
+    if (fileUri.endsWith('.wav')) return 'wav';
+    if (fileUri.endsWith('.mp3')) return 'mp3';
+    if (fileUri.endsWith('.aac')) return 'aac';
+    return 'pcm'; // 默认PCM格式
   }
 }
