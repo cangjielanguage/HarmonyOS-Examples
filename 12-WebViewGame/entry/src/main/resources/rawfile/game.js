@@ -82,6 +82,7 @@ function draw() {
 
     if (headX === food.x && headY === food.y) {
         score++;
+        CjObj.getscore(score.toString())
         food = generateFood();
     } else {
         snake.pop();
