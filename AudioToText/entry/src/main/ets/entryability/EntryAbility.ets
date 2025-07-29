@@ -1,43 +1,19 @@
-import { AbilityConstant } from '@kit.AbilityKit';
-import { UIAbility } from '@kit.AbilityKit';
-import { Want } from '@kit.AbilityKit';
+import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
 import { abilityAccessCtrl } from '@kit.AbilityKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-import { AudioFileInfo,CustomLib } from 'libark_interop_api.so'
-import { requireCJLib } from 'libark_interop_loader.so'
-import { AudioInfo } from '@kit.SpeechKit';
-import AudioHandle from '../pages/Audio_handle';
-import FileHandle from '../pages/File_handle';
-
-export let cjlib = requireCJLib("libohos_app_cangjie_entry.so") as CustomLib
-
 export default class EntryAbility extends UIAbility {
-  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
+  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onCreate');
-
-    cjlib.startRecording((callback: (info: AudioFileInfo, stage: number) => void) => {
-      AudioHandle.startRecording(callback).then((uri:string) => {
-          hilog.info(0x0000, 'testTag', "selectedImage.uri: " + uri)
-        })
-    })
-
-    cjlib.recognizeFromFile((callback: (info: AudioFileInfo, stage: number) => void) => {
-      FileHandle.recognizeFromFile(callback).then(() => {
-          hilog.info(0x0000, 'testTag', "音频文件识别启动")
-      })
-    })
-
   }
 
-  onDestroy() {
-    AudioHandle.releaseEngine()
+  onDestroy(): void {
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onDestroy');
   }
 
-  onWindowStageCreate(windowStage: window.WindowStage) {
+  onWindowStageCreate(windowStage: window.WindowStage): void {
     // Main window is created, set main page for this ability
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
 
@@ -50,26 +26,26 @@ export default class EntryAbility extends UIAbility {
       hilog.error(0x0000, 'testTag', 'errCode: ' + err.code + 'errMessage: ' + err.message);
     });
 
-    windowStage.loadContent('pages/Index', (err, data) => {
+    windowStage.loadContent('pages/Index', (err) => {
       if (err.code) {
         hilog.error(0x0000, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err) ?? '');
         return;
       }
-      hilog.info(0x0000, 'testTag', 'Succeeded in loading the content. Data: %{public}s', JSON.stringify(data) ?? '');
+      hilog.info(0x0000, 'testTag', 'Succeeded in loading the content.');
     });
   }
 
-  onWindowStageDestroy() {
+  onWindowStageDestroy(): void {
     // Main window is destroyed, release UI related resources
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onWindowStageDestroy');
   }
 
-  onForeground() {
+  onForeground(): void {
     // Ability has brought to foreground
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onForeground');
   }
 
-  onBackground() {
+  onBackground(): void {
     // Ability has back to background
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onBackground');
   }
