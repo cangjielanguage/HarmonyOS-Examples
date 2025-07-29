@@ -18,26 +18,36 @@ let COURSE_MODEL = ArrayList<CourseItem>([CourseItem(@r(app.string.empty), Color
                 CourseItem(@r(app.string.course4), Color(0xFBF0FF)),CourseItem(@r(app.string.course3), Color(0xFFE4C7)),
                 CourseItem(@r(app.string.course1), Color(0xFFF0F0)),CourseItem(@r(app.string.course9), Color(0xECDC96))])
 
-func createCourseItems(indices: ArrayList<Int64>): ArrayList<CourseItem> {
-    var items = ArrayList<CourseItem>()
-    for (i in indices) {
-        items.append(COURSE_MODEL[i])
+func createCourseTable(indexMatrix: ArrayList<ArrayList<Int64>>): ArrayList<ArrayList<CourseItem>> {
+    var courseTable = ArrayList<ArrayList<CourseItem>>()
+
+    for (rowIndices in indexMatrix) {
+        var courseRow = ArrayList<CourseItem>()
+
+        for (j in rowIndices) {
+            courseRow.append(COURSE_MODEL[j])
+        }
+
+        courseTable.append(courseRow)
     }
-    return items
+
+    return courseTable
 }
 
 public class CourseEntity {
 
-    var data_1 = createCourseItems(ArrayList<Int64>([0, 1, 4, 1, 10, 2, 0]))
-    var data_2 = createCourseItems(ArrayList<Int64>([3, 1, 4, 1, 10, 2, 0]))
-    var data_3 = createCourseItems(ArrayList<Int64>([5, 8, 9, 0, 0, 7, 10]))
-    var data_4 = createCourseItems(ArrayList<Int64>([5, 8, 9, 0, 0, 7, 10]))
-    var data_5 = createCourseItems(ArrayList<Int64>([11, 1, 2, 0, 0, 0, 0]))
-    var data_6 = createCourseItems(ArrayList<Int64>([11, 12, 2, 12, 0, 0, 0]))
-    var data_7 = createCourseItems(ArrayList<Int64>([11, 12, 2, 12, 4, 5, 0]))
-    var data_8 = createCourseItems(ArrayList<Int64>([0, 0, 6, 1, 4, 5, 6]))
+    let courseIndexMatrix = ArrayList<ArrayList<Int64>>([
+        ArrayList<Int64>([0, 1, 4, 1, 10, 2, 0]),
+        ArrayList<Int64>([3, 1, 4, 1, 10, 2, 0]),
+        ArrayList<Int64>([5, 8, 9, 0, 0, 7, 10]),
+        ArrayList<Int64>([5, 8, 9, 0, 0, 7, 10]),
+        ArrayList<Int64>([11, 1, 2, 0, 0, 0, 0]),
+        ArrayList<Int64>([11, 12, 2, 12, 0, 0, 0]),
+        ArrayList<Int64>([11, 12, 2, 12, 4, 5, 0]),
+        ArrayList<Int64>([0, 0, 6, 1, 4, 5, 6])
+    ])
 
-    public let data = ArrayList<ArrayList<CourseItem>>([data_1, data_2, data_3, data_4, data_5, data_6, data_7, data_8])
+    public let data = createCourseTable(courseIndexMatrix)
 
     public let arr = ArrayList<Int64>([0, 1, 2, 3, 4, 5, 6, 7])
 }
