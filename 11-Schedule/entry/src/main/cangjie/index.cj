@@ -106,6 +106,7 @@ class EntryView {
                         }
                         .height(88.percent)
                         .width(100.percent)
+                        // todo onAppear
                         .onAppear({ =>
                             if(this.weekDay > 1) {
                                 this.weekdaysScroller.scrollTo(xOffset: (this.weekDay - 1) * 120, yOffset: 0)
