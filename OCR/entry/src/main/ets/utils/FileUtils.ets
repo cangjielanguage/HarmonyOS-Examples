@@ -34,7 +34,7 @@ export class FileUtils {
   /**
    * 将源文件文件复制到沙箱路径
    */
-  private static copyFileToSandbox(sourcePath: string, sandboxPath: string): boolean {
+  public static copyFileToSandbox(sourcePath: string, sandboxPath: string): boolean {
     try {
       let originFile: fs.File = fs.openSync(sourcePath, fs.OpenMode.READ_ONLY);
       let newFile: fs.File =
@@ -58,4 +58,13 @@ export class FileUtils {
   public static getExt(uri: string) {
     return uri.substring(uri.lastIndexOf('.') + 1);
   }
+
+  public static generateFileName(extension = "txt") {
+    // 获取当前时间的时间戳（单位为毫秒）
+    const timestamp = Date.now();
+    // 构造文件名，格式为 "timestamp.extension"
+    const fileName = `${timestamp}.${extension}`;
+    return fileName;
+  }
+
 }

@@ -1,6 +1,19 @@
 {
   "app": {
     "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\yxy\\.ohos\\config\\default_OCR_OgeaCwoXb2DGEOgIbTvldYU1PwJKtZe1L8Z3A-2xETY=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B90C239F6B2B18A12BD4E56EC0878C3DD0CD8260CAAA9B008682E9C1C1170D8E1D4FA6F67C98010",
+          "profile": "C:\\Users\\yxy\\.ohos\\config\\default_OCR_OgeaCwoXb2DGEOgIbTvldYU1PwJKtZe1L8Z3A-2xETY=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\yxy\\.ohos\\config\\default_OCR_OgeaCwoXb2DGEOgIbTvldYU1PwJKtZe1L8Z3A-2xETY=.p12",
+          "storePassword": "0000001B598EDFFC1E302AFEC58060A1F981D9CE7CDD1284FF71641A75B460A5881D43561038941F81CACA"
+        }
+      }
     ],
     "products": [
       {
