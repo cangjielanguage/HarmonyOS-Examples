@@ -4,6 +4,7 @@
 package ohos_app_cangjie_entry.components
 
 import ohos.state_macro_manage.*
+import cj_res_entry.app
 
 @Component
 public class StartPage {

@@ -10,7 +10,7 @@ export abstract class AbstractStrategyRouter<T, D, R> {
   public async router(requestParam: T, dynamicContext: D): Promise<R | null> {
     let nextRouter: AbstractStrategyRouter<T, D, R> | null = this.get(requestParam, dynamicContext);
     if (nextRouter != null) {
-      await nextRouter.apply(requestParam, dynamicContext);
+      return await nextRouter.apply(requestParam, dynamicContext);
     }
     return null;
   }

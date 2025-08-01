@@ -7,7 +7,9 @@ import ohos_app_cangjie_entry.components.entity.*
 import ohos_app_cangjie_entry.utils.*
 import ohos_app_cangjie_entry.interop.*
 import ohos.state_macro_manage.*
-
+import ohos.base.*
+import std.collection.*
+import cj_res_entry.app
 
 // 每一个附件信息所对应的附件栏中的项，用于调用后者的update函数来更新其中的状态变量。
 protected let fileItemsMap = HashMap<AttachmentInfo, FileItem>()
@@ -31,7 +33,7 @@ public class FileItem {
     protected func aboutToAppear(): Unit {
         AppLog.info("[Attachment] new FileItem: ${getFileName(uri)}, index=${index}")
         let info = attachments[index]
-        fileItemsMap.put(info, this)
+        //fileItemsMap.put(info, this)
     }
 
     protected func aboutToDisappear(): Unit {
