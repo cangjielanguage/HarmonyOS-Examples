@@ -6,21 +6,14 @@ package ohos_app_cangjie_entry.components
 internal import ohos.base.*
 internal import ohos.component.*
 internal import ohos.state_manage.*
-internal import ohos.resource_manager.ResourceManager
 internal import ohos.pasteboard.*
 internal import std.collection.*
-internal import std.time.DateTime
-internal import std.time.Duration
-internal import std.time.Month
-internal import std.fs.Path
-internal import std.convert.Parsable
-internal import cj_res_entry.app
-internal import cj_res_entry.sys
+import cj_res_entry.app
+import cj_res_entry.sys
 
 import ohos_app_cangjie_entry.components.entity.*
 import ohos_app_cangjie_entry.utils.*
 import ohos_app_cangjie_entry.interop.*
-import ohos.concurrency.launch
 import ohos.state_manage.*
 import ohos.state_macro_manage.*
 

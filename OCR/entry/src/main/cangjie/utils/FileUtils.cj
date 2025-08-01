@@ -3,18 +3,8 @@
  */
 package ohos_app_cangjie_entry.utils
 
-import ohos.ability.AbilityContext
-import ohos.base.AsyncError
-import ohos.base.AppLog
-import ohos.base.CJResource
-import ohos.base.__GenerateResource__
-import ohos.file_picker.PhotoSelectResult
-import ohos.file_picker.PhotoViewPicker
-import ohos.file_picker.PhotoSelectOptions
-import ohos.file_picker.PhotoViewMIMETypes
-import ohos.file_picker.DocumentViewPicker
-import ohos.file_picker.DocumentSelectOptions
-import ohos.file_picker.DocumentSelectMode
+import ohos.base.*
+import ohos.file_picker.*
 import ohos.state_macro_manage.r
 import cj_res_entry.app
 import cj_res_entry.sys

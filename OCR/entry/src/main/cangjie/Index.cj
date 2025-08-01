@@ -9,7 +9,6 @@ import ohos.state_manage.*
 import ohos.state_macro_manage.*
 import ohos.hybrid_base.*
 import ohos_app_cangjie_entry.interop.*
-import ohos.base.LengthProp
 
 @HybridComponentEntry
 @Component
@@ -44,7 +43,7 @@ class Index {
             } else {
                 ChatContainer() // 显示文件操作区域
             }
-            // 底部选择器组件（拍照/图库/文件）
+            //底部选择器组件（拍照/图库/文件）
             Picker()
         }
         .height(680)
