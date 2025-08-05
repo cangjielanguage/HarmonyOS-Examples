@@ -14,11 +14,11 @@
     },
     {
       "name": "TITLE",
-      "value": "收支日历"
+      "value": "流水账单"
     },
     {
       "name": "CapitalFlow",
-      "value": "当日流水"
+      "value": "流水"
     },
     {
       "name": "income",

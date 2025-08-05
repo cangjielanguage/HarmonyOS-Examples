@@ -10,27 +10,39 @@ import ohos.state_macro_manage.*
 import std.format.*
 import cj_res_entry.app
 import ohos_app_cangjie_entry.model.BillCell
+import ohos_app_cangjie_entry.ui.entity.DynamicBill
+
+extend Text {
+    func summaryBarStyle(color: Color) {
+        this
+        .fontSize(12)
+        .fontWeight(FontWeight.W500)
+        .margin(left: 4)
+        .fontColor(color)
+    }
+}
 
 @Component
 public class SummaryBar {
-    // ？！ 为什么传实例的两个字段就不行
-//    @Prop
-//    var income: Float64
-//    @Prop
-//    var expense: Float64
     @Prop
-    var dayCell: BillCell
+    var dynamicBill: DynamicBill
 
     public func build() {
         Row {
-            Text(@r(app.string.CapitalFlow)).fontSize(16).fontWeight(W600)
+            Text(@r(app.string.CapitalFlow)).fontSize(22).fontWeight(W600)
             Row {
                 Text(@r(app.string.income)).fontColor(Color.GRAY)
-                Text(dayCell.income.format(".2")).fontColor(Color.RED).margin(left: 4)
+                Text(dynamicBill.selectedDayCell.income.format(".2")).summaryBarStyle(Color.RED)
 
                 Text(@r(app.string.expenses)).fontColor(Color.GRAY).margin(left: 12)
-                Text(dayCell.expense.format(".2")).fontColor(@r(app.color.selected_date_cell_background)).margin(left: 4)
-            }.layoutWeight(1).justifyContent(FlexAlign.End)
-        }.height(40).width(100.percent).margin(left: 16, top: 8)
+                Text(dynamicBill.selectedDayCell.expense.format(".2")).summaryBarStyle(Color.BLUE)
+            }
+            .layoutWeight(1)
+            .justifyContent(FlexAlign.End)
+        }
+        .height(40)
+        .width(100.percent)
+        .offset(x: -5, y: 0)
+        .margin(top: 20)
     }
 }

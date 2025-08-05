@@ -3,43 +3,38 @@
  */
 package ohos_app_cangjie_entry.ui
 
+import ohos_app_cangjie_entry.ui.entity.*
+
 import ohos.base.*
 import ohos.component.*
 import ohos.state_manage.*
 import ohos.state_macro_manage.*
-import std.time.DateTime
+import std.time.*
 import cj_res_entry.app
+
 
 @Component
 public class MonthPickerRow {
-    @Prop
-    var monthLabel: String
-    @Prop
-    var selectedDate: DateTime
 
-    @Link
-    var showPicker: Bool
-    @Link
-    var pickerDate: DateTime
+    @Prop
+    var dynamicTime: DynamicTime
+    @Prop
+    var dynamicStyle: DynamicStyle
+    @Prop
+    var dynamicBill: DynamicBill
 
     public func build() {
         Row {
-            Text(this.monthLabel).fontSize(18).fontWeight(W500).layoutWeight(1)
+            Text(dynamicTime.selectedMonthLabel).fontSize(18).fontWeight(W500).layoutWeight(1)
             Image(@r(app.media.arrow_bottom)).size(width: 18, height: 18)
         }
-            .height(32)
-            .width(50.percent)
-            .margin(16)
-            .onClick(
-                {
-                    _ =>
-                    this.pickerDate = this.selectedDate
-                    this.showPicker = if (this.showPicker) {
-                        false
-                    } else {
-                        true
-                    }
-                }
-            )
+        .align(Alignment.Center)
+        .offset(x: 10, y: 0)
+        .height(32)
+        .width(35.percent)
+        .onClick { _ =>
+            dynamicTime.pickerDate = dynamicTime.selectedDate
+            dynamicStyle.showPicker = !dynamicStyle.showPicker
+         }
     }
 }
