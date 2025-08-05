@@ -4,22 +4,24 @@
 package ohos_app_cangjie_entry.ui
 
 import ohos_app_cangjie_entry.ui.entity.*
-import ohos_app_cangjie_entry.model.*
+import ohos_app_cangjie_entry.constant.*
 
 import ohos.base.*
 import ohos.component.*
 import ohos.state_macro_manage.*
 import ohos.state_manage.*
 import std.format.*
+import cj_res_entry.app
 
 extend Text {
-    func moneyStyle(cell: BillCell, color: Color) {
+    func moneyStyle(cell: BillCell, isIncome: Bool) {
         this
         .height(14)
         .fontSize(12)
+        .fontWeight(FontWeight.W500)
         .textAlign(TextAlign.Center)
-        .fontColor(color)
-        .visibility(if (cell.income != 0.0 || cell.expense != 0.0) { Visibility.Visible } else { Visibility.Hidden })
+        .fontColor(if (isIncome) { @r(app.color.income) } else { @r(app.color.expense) })
+        .visibility(if (isIncome && cell.income != 0.0 || !isIncome && cell.expense != 0.0) { Visibility.Visible } else { Visibility.Hidden })
     }
 }
 
@@ -38,10 +40,9 @@ public class CalendarGrid {
         Grid {
             ForEach(dynamicStyle.flowCells, itemGeneratorFunc: { cell: BillCell, idx: Int64 => GridItem {
                         Column {
-                            // 选中态和补充日的样式用内联 if 计算，避免 let 语句
                             Text(cell.day.toString())
-                            .width(36)
-                            .height(36)
+                            .width(32)
+                            .height(32)
                             .textAlign(TextAlign.Center)
                             .fontWeight(FontWeight.W700)
                             .fontSize(18)
@@ -49,8 +50,14 @@ public class CalendarGrid {
                             .backgroundColor(dynamicStyle.getBackgroundColor(cell, idx))
                             .borderRadius(100)
 
-                            Text(cell.expense.format(".2")).moneyStyle(cell, Color.BLUE)
-                            Text(cell.income.format(".2")).moneyStyle(cell, Color.RED)
+                            Text(cell.expense.format(".2")).moneyStyle(cell, false)
+                            Text(cell.income.format(".2")).moneyStyle(cell, true)
+                            Divider()
+                            .strokeWidth(0.6)
+                            .width(100.percent)
+                            .color(Color.BLACK)
+
+
                         }.onClick{ _ => handleCellClick(cell, idx) }
                     }
                 },
@@ -60,6 +67,7 @@ public class CalendarGrid {
         .columnsTemplate(Constants.columnsTemplateStr)
         .rowsTemplate(dynamicStyle.getRowsTemplateStr())
         .height(dynamicStyle.getHeight())
+        .offset(x: 0, y: 3)
         .width(100.percent)
         .rowsGap(30)
     }

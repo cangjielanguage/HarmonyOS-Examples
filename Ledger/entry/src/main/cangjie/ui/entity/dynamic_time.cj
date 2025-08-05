@@ -3,6 +3,8 @@
  */
 package ohos_app_cangjie_entry.ui.entity
 
+import ohos_app_cangjie_entry.constant.*
+
 import ohos_app_cangjie_entry.utils.*
 import ohos.base.*
 import ohos.component.*
@@ -10,10 +12,7 @@ import ohos.state_manage.*
 import ohos.state_macro_manage.*
 import std.collection.ArrayList
 import std.time.*
-import ohos_app_cangjie_entry.model.BillCell
-import ohos_app_cangjie_entry.model.SourceData
-import ohos_app_cangjie_entry.types.CalendarMonthResult
-import ohos_app_cangjie_entry.model.BillDetail
+
 
 
 // 专门用来管理时间相关的动态字段
@@ -73,7 +72,7 @@ public class DynamicTime {
                 }
             }
         }
-        for (d in 1..6 - endWeekday(year, month)) {
+        for (d in 1..7 - endWeekday(year, month)) {
             cells.append(BillCell(d, true))
         }
 

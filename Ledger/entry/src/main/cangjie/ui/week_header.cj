@@ -3,14 +3,14 @@
  */
 package ohos_app_cangjie_entry.ui
 
+import ohos_app_cangjie_entry.constant.*
+
 import ohos.base.*
 import ohos.component.*
 import ohos.state_manage.*
 import ohos.state_macro_manage.*
+import std.collection.*
 
-import ohos_app_cangjie_entry.model.*
-
-import std.collection.ArrayList
 
 @Component
 public class WeekHeader {

@@ -1,8 +1,7 @@
 package ohos_app_cangjie_entry
 
-import ohos_app_cangjie_entry.model.*
+import ohos_app_cangjie_entry.constant.*
 import ohos_app_cangjie_entry.utils.*
-import ohos_app_cangjie_entry.types.*
 import ohos_app_cangjie_entry.ui.*
 import ohos_app_cangjie_entry.ui.entity.*
 
@@ -75,7 +74,7 @@ public class EntryView  {
     }
     func update() {
         dynamicStyle.update(sourceData)
-        dynamicBill.update()
+        dynamicBill.update(sourceData)
         dynamicTime.update(sourceData)
     }
 

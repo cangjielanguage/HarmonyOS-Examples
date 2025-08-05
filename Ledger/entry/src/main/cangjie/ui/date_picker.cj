@@ -3,7 +3,7 @@
  */
 package ohos_app_cangjie_entry.ui
 
-import ohos_app_cangjie_entry.model.*
+import ohos_app_cangjie_entry.constant.*
 import ohos_app_cangjie_entry.ui.entity.*
 
 import ohos.base.*

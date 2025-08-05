@@ -1,12 +1,12 @@
-package ohos_app_cangjie_entry.model
+package ohos_app_cangjie_entry.ui.entity
 
 import ohos.component.*
 import ohos.state_macro_manage.*
 import ohos.state_manage.*
 import ohos.base.*
 import cj_res_entry.app
-import std.collection.ArrayList
-import std.time.DateTime
+import std.collection.*
+import std.time.*
 
 public class BillDetail {
     public BillDetail(
