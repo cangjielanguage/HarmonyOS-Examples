@@ -3,7 +3,7 @@
  */
 package ohos_app_cangjie_entry.ui.entity
 
-import ohos_app_cangjie_entry.model.*
+import ohos_app_cangjie_entry.constant.*
 
 import ohos.base.*
 import ohos.component.*
@@ -35,7 +35,7 @@ public class DynamicBill {
         this.selectedExpense = cell.expense
     }
 
-    public func update() {
+    public func update(sourceData: ArrayList<SourceData>) {
         let style = dynamicStyle.getOrThrow()
         var selCell: BillCell = BillCell(1, false)
         if (style.selectedIdx >= 0) {

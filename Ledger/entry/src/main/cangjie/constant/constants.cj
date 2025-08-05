@@ -1,10 +1,10 @@
 /**
  * Created on 2025/7/31
  */
-package ohos_app_cangjie_entry.model
-import std.time.DateTime
-import std.time.TimeZone
-import std.collection.ArrayList
+package ohos_app_cangjie_entry.constant
+
+import std.time.*
+import std.collection.*
 
 public class Constants {
     public static let WEEKS: Array<String> = ["日", "一", "二", "三", "四", "五", "六"]
@@ -18,5 +18,4 @@ public class Constants {
     public static let COLOR_DARK_BLUE: UInt32 = 0x62A4D8
 
     public static let columnsTemplateStr = "1fr 1fr 1fr 1fr 1fr 1fr 1fr"
-
 }

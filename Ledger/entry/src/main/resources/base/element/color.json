@@ -12,14 +12,14 @@
     { "name": "scoped_date_cell_background",     "value": "#F6F8FB" },
     { "name": "scoped_date_font_color",          "value": "#222222" },
 
-    { "name": "selected_date_cell_background",   "value": "#0A59F7" },
+    { "name": "selected_date_cell_background",   "value": "#FF015CC8" },
     { "name": "selected_date_font_color",        "value": "#FFFFFF" },
 
-    { "name": "income",                          "value": "#FF3C38" },
-    { "name": "expense",                         "value": "#FF129EFC" },
+    { "name": "income",                          "value": "#FF4CB50E" },
+    { "name": "expense",                         "value": "#FFFA7777" },
 
     { "name": "week_font_color",                 "value": "#666666" },
     { "name": "middle_background_color",         "value": "#E8EDF5" },
-    { "name": "small_blue",                      "value": "#FFBAE2FD" }
+    { "name": "normal_date_background_color",    "value": "#FF94FAED" }
   ]
 }

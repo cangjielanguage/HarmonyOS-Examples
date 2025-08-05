@@ -6,8 +6,6 @@ package ohos_app_cangjie_entry.utils
 import std.format.*
 import std.collection.ArrayList
 import std.time.*
-import ohos_app_cangjie_entry.model.*
-import ohos_app_cangjie_entry.types.*
 
 public func formatMonthLabel(year: Int64, month: Int64): String {
     return "${year}年${month.format("02")}月"

@@ -3,6 +3,9 @@
  */
 package ohos_app_cangjie_entry.ui
 
+import ohos_app_cangjie_entry.constant.*
+import ohos_app_cangjie_entry.ui.entity.*
+
 import ohos.base.*
 import ohos.component.*
 import ohos.state_manage.*
@@ -10,21 +13,19 @@ import ohos.state_macro_manage.*
 import std.format.*
 import std.collection.ArrayList
 import cj_res_entry.app
-import ohos_app_cangjie_entry.model.*
-import ohos_app_cangjie_entry.ui.entity.DynamicBill
-import ohos_app_cangjie_entry.ui.entity.DynamicStyle
+
 
 extend Text {
-    func detailListSytle(color: Color, fontSize: Int64) {
+    func detailListSytle(isIncome: Bool, fontSize: Int64) {
         this
         .fontSize(fontSize)
         .fontWeight(FontWeight.W500)
         .margin(left: 4, right: 8)
-        .fontColor(color)
+        .fontColor(if (isIncome) { @r(app.color.income) } else { @r(app.color.expense) })
     }
 
-    func detailListSytle(color: Color) {
-        this.detailListSytle(color, 14)
+    func detailListSytle(isIncome: Bool) {
+        this.detailListSytle(isIncome, 14)
     }
 }
 
@@ -45,7 +46,7 @@ public class DetailsList {
                                     Text(d.detail).fontSize(12).margin(top: 2).align(Alignment.Start)
                                 }.layoutWeight(1).margin(left: 16)
 
-                                Text(d.amount.format(".2")).detailListSytle(DynamicStyle.numColor(d))
+                                Text(d.amount.format(".2")).detailListSytle(d.isIncome)
                             }
                             .height(80)
 

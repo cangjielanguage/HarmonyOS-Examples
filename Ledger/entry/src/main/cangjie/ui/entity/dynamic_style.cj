@@ -3,7 +3,7 @@
  */
 package ohos_app_cangjie_entry.ui.entity
 
-import ohos_app_cangjie_entry.model.*
+import ohos_app_cangjie_entry.constant.*
 import ohos_app_cangjie_entry.utils.*
 
 import cj_res_entry.app
@@ -46,7 +46,7 @@ public class DynamicStyle {
             if (cell.isSupplemental) {
                 @r(app.color.background_color)
             } else {
-                @r(app.color.small_blue)
+                @r(app.color.background_color)
             }
         }
     }
@@ -75,9 +75,5 @@ public class DynamicStyle {
 
     public func update(sourceData: ArrayList<SourceData>) {
         (this.flowCells, this.selectedIdx) = dynamicTime.getOrThrow().updateCellAndIdx(sourceData)
-    }
-
-    public static func numColor(d: BillDetail) {
-        if (d.isIncome) { Color.RED } else { Color.BLUE }
     }
 }
