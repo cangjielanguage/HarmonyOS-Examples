@@ -16,9 +16,10 @@
     { "name": "selected_date_font_color",        "value": "#FFFFFF" },
 
     { "name": "income",                          "value": "#FF3C38" },
-    { "name": "expense",                         "value": "#247CFF" },
+    { "name": "expense",                         "value": "#FF129EFC" },
 
     { "name": "week_font_color",                 "value": "#666666" },
-    { "name": "middle_background_color",         "value": "#E8EDF5" }
+    { "name": "middle_background_color",         "value": "#E8EDF5" },
+    { "name": "small_blue",                      "value": "#FFBAE2FD" }
   ]
 }

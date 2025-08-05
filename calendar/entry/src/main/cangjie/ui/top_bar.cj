@@ -14,7 +14,7 @@ public class TopBar {
 
   public func build() {
     Row {
-      Image(@r(app.media.arrow_left)).size(width: 24, height: 24).margin(8)
+      Image(@r(app.media.arrow_left)).size(width: 36, height: 36).margin(8)
 
       Text(@r(app.string.TITLE)).fontSize(20).fontWeight(W600).margin(15).layoutWeight(1)
     }
