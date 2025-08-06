@@ -5,14 +5,16 @@ package ohos_app_cangjie_entry.views
 
 import ohos.base.*
 import ohos.component.*
+import cj_res_entry.app
 import ohos.state_manage.*
 import ohos.state_macro_manage.*
 import ohos_app_cangjie_entry.constants.*
-
-import cj_res_entry.app
+import ohos_app_cangjie_entry.viewmodels.TimeLineViewModel
 
 @Component
 public class Title {
+    @LocalStorageLink['timeLineViewModel']
+    var viewModel: TimeLineViewModel = TimeLineViewModel()
 
     func build() {
         Row {
@@ -25,7 +27,7 @@ public class Title {
                     .fontSize(16)
                     .fontWeight(FontWeight.W600)
 
-                Text(DataConstants.SUBTITLE)
+                Text(this.viewModel.subtitle)
                     .fontSize(12)
                     .fontColor(StyleConstants.GRAY_COLOR)
             }
