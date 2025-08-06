@@ -7,9 +7,20 @@ import ohos.component.*
 import ohos.state_manage.*
 import ohos.state_macro_manage.*
 import ohos_app_cangjie_entry.constants.StyleConstants
+import ohos_app_cangjie_entry.viewmodels.TimeLineViewModel
 
 @Component
 public class Content {
+    @LocalStorageLink['timeLineViewModel']
+    var viewModel: TimeLineViewModel = TimeLineViewModel()
+
+    protected override func aboutToAppear() {
+        this.viewModel.startUpdating()
+    }
+
+    protected override func aboutToDisappear() {
+        this.viewModel.stopUpdating()
+    }
 
     func build() {
         Column(10) {
@@ -27,15 +38,5 @@ public class Content {
         .backgroundColor(0xf5f5f5)
         .width(StyleConstants.FULL_WIDTH)
         .height(StyleConstants.FULL_HEIGHT)
-    }
-}
-
-extend ContainerBase {
-
-    func cardStyle() {
-        this.padding(10)
-            .borderRadius(10)
-            .backgroundColor(Color.WHITE)
-            .width(StyleConstants.FULL_WIDTH)
     }
 }

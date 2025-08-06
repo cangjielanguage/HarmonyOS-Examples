@@ -37,9 +37,8 @@ public class Quotes {
     func build() {
         Column(5) {
             Row {
-                Text("行情")
+                Text(if (isIntraday) { "分时走势" } else { "日K线图" })
                     .fontSize(14)
-                    .offset(x: 20, y: 2)
                     .fontWeight(FontWeight.Medium)
                 switcher()
             }
@@ -50,19 +49,8 @@ public class Quotes {
 
             if (isIntraday) {
                 TimeLineChart()
+                TimeVolumeChart()
             }
         }
-    }
-}
-
-extend Text {
-
-    func switcherStyle(on: Bool) {
-        this.fontSize(12)
-            .borderRadius(5)
-            .fontWeight(FontWeight.Medium)
-            .padding(left: 6, right: 6, top: 3, bottom: 3)
-            .fontColor(if (on) { Color(0x0078fd) } else { StyleConstants.GRAY_COLOR })
-            .backgroundColor(if (on) { Color.WHITE } else { Color(0xeeeeee) })
     }
 }

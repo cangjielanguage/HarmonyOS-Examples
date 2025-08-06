@@ -7,54 +7,59 @@ import ohos.base.*
 import ohos.component.*
 import ohos.state_manage.*
 import ohos.state_macro_manage.*
+import ohos_app_cangjie_entry.models.*
 import ohos_app_cangjie_entry.constants.*
+import ohos_app_cangjie_entry.viewmodels.TimeLineViewModel
 
 @Component
 public class Numbers {
+    @LocalStorageLink['timeLineViewModel']
+    var viewModel: TimeLineViewModel = TimeLineViewModel()
 
     func build() {
         Column(5) {
-            mainData()
-            otherData()
+            mainData(this.viewModel.displayNumberData)
+            otherData(this.viewModel.displayNumberData)
             tags()
         }
     }
 }
 
 @Builder
-func mainData() {
+func mainData(latestPoint: DisplayNumberData) {
+
     Row(5) {
-        Text("3615.72")
-            .numberStyle(color: StyleConstants.INCREASE_COLOR, size: 22)
+        Text(latestPoint.priceText)
+            .numberStyle(color: latestPoint.dataColor, size: 22)
 
-        Text("+6.01")
+        Text(latestPoint.changeText)
             .offset(x: 0, y: -3)
-            .numberStyle(color: StyleConstants.INCREASE_COLOR)
+            .numberStyle(color: latestPoint.dataColor)
 
-        Text("+0.17%")
+        Text(latestPoint.percentText)
             .offset(x: 0, y: -3)
-            .numberStyle(color: StyleConstants.INCREASE_COLOR)
+            .numberStyle(color: latestPoint.dataColor)
     }
     .width(StyleConstants.FULL_WIDTH)
     .alignItems(VerticalAlign.Bottom)
 }
 
 @Builder
-func otherData() {
+func otherData(data: DisplayNumberData) {
     Row(20) {
         Row(5) {
             Text("成交量").wordStyle()
-            Text("6.37亿手").numberStyle()
+            Text(data.volumeText).numberStyle()
         }
 
         Row(5) {
             Text("成交额").wordStyle()
-            Text("8196亿").numberStyle()
+            Text(data.turnoverText).numberStyle()
         }
 
         Row(5) {
             Text("振  幅").wordStyle()
-            Text("1.18%").numberStyle()
+            Text(data.amplitudeText).numberStyle()
         }
     }
     .width(StyleConstants.FULL_WIDTH)
@@ -73,26 +78,4 @@ func tags() {
             .tagStyle(Color(0xfff3e5), Color(0xff8900))
     }
     .width(StyleConstants.FULL_WIDTH)
-}
-
-extend Text {
-
-    func wordStyle() {
-        this.fontSize(12)
-            .fontColor(StyleConstants.GRAY_COLOR)
-    }
-
-    func numberStyle(color!: Color = Color.BLACK, size!: Int64 = 12) {
-        this.fontSize(size)
-            .fontColor(color)
-            .fontWeight(FontWeight.Medium)
-    }
-
-    func tagStyle(bgColor: Color, ftColor: Color) {
-        this.padding(3)
-            .fontSize(12)
-            .borderRadius(3)
-            .fontColor(ftColor)
-            .backgroundColor(bgColor)
-    }
 }
