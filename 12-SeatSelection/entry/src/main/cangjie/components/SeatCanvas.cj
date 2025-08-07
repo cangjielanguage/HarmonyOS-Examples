@@ -4,7 +4,6 @@
 package ohos_app_cangjie_entry.components
 
 import ohos.base.*
-import std.math.floor
 import ohos.component.*
 import ohos.state_manage.*
 import ohos.state_macro_manage.*
@@ -23,20 +22,20 @@ public class SeatCanvas {
     
     protected override func aboutToAppear() {
         viewModel.initSeatState()
+        viewModel.setRedrawCallback { seatInfo, seatType =>
+            this.drawSeat(seatInfo.row, seatInfo.col, seatType)
+        }
     }
 
     func build() {
         Canvas(this.context)
             .margin(left: 20)
-            .backgroundColor(0xF0F0F0)
-            .onClick { evt => this.handleCanvasClick(evt) }
+            .backgroundColor(StyleConstants.BACKGROUND_COLOR)
+            .onClick { evt => this.viewModel.handleCanvasClick(evt) }
             .height(DataConstants.SEATS.size * (RECT_SIZE + RECT_SPACE) - RECT_SPACE + (StyleConstants.CANVAS_PADDING * 2))
             .width(DataConstants.SEATS[0].size * (RECT_SIZE + RECT_SPACE) - RECT_SPACE + (StyleConstants.CANVAS_PADDING * 2))
             .onReady {
                 this.drawAllSeats()
-                this.viewModel.setRedrawCallback { seatInfo, seatType =>
-                    this.drawSeat(seatInfo.row, seatInfo.col, seatType)
-                }
             }
     }
 
@@ -76,25 +75,6 @@ public class SeatCanvas {
         if (seatType == SELECTED) {
             let img = ImageBitmap("resource://RAWFILE/selected.png")
             this.context.drawImage(img, xPos + 6, yPos + 6, 12, 12)
-        }
-    }
-    
-    private func handleCanvasClick(evt: ClickEvent) {
-        let gridCol = Int64(floor((evt.x - Float64(StyleConstants.CANVAS_PADDING)) / Float64(RECT_SIZE + RECT_SPACE)))
-        let gridRow = Int64(floor((evt.y - Float64(StyleConstants.CANVAS_PADDING)) / Float64(RECT_SIZE + RECT_SPACE)))
-
-        if (gridRow >= 0 && gridRow < this.viewModel.seatsState.size &&
-            gridCol >= 0 && gridCol < this.viewModel.seatsState[gridRow].size) {
-
-            let seatX = gridCol * (RECT_SIZE + RECT_SPACE) + StyleConstants.CANVAS_PADDING
-            let seatY = gridRow * (RECT_SIZE + RECT_SPACE) + StyleConstants.CANVAS_PADDING
-
-            let localX = evt.x - Float64(seatX)
-            let localY = evt.y - Float64(seatY)
-
-            if(localX >= 0.0 && localX <= Float64(RECT_SIZE) && localY >= 0.0 && localY <= Float64(RECT_SIZE)) {
-                this.viewModel.handleSeatClick(SeatInfo(gridRow, gridCol))
-            }
         }
     }
 }

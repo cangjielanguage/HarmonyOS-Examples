@@ -12,6 +12,7 @@ public class StyleConstants {
     public static let CANVAS_PADDING: Int64 = 1
     public static let MATRIX_SPACE: Int64 = 10
     public static let MATRIX_RECT_SIZE: Int64 = 24
+    public static let BACKGROUND_COLOR: Color = Color(0xf5f5f5)
 
     public static let FILL_COLOR: HashMap<SEAT_TYPE, Color> = HashMap<SEAT_TYPE, Color>(
         [

@@ -26,6 +26,6 @@ class EntryView {
         .padding(top: topRectHeight, bottom: 10.vp)
         .width(StyleConstants.FULL_WIDTH)
         .height(StyleConstants.FULL_HEIGHT)
-        .backgroundColor(0xf0f0f0)
+        .backgroundColor(StyleConstants.BACKGROUND_COLOR)
     }
 }
