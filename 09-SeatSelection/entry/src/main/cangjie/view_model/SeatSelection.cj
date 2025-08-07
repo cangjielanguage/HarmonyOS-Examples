@@ -3,6 +3,7 @@
  */
 package ohos_app_cangjie_entry.view_model
 
+import std.math.*
 import ohos.base.*
 import ohos.component.*
 import ohos.state_manage.*
@@ -10,7 +11,6 @@ import ohos.state_macro_manage.*
 import ohos.prompt_action.PromptAction
 import ohos_app_cangjie_entry.constants.*
 import std.collection.ArrayList
-import std.math.abs
 
 @Observed
 public class SeatSelection {
@@ -21,6 +21,8 @@ public class SeatSelection {
     public var selectedSeats: ObservedArrayList<SeatInfo> = ObservedArrayList<SeatInfo>()
 
     private var onStateChangeCallback: Option<(SeatInfo, SEAT_TYPE) -> Unit> = Option.None
+    private let RECT_SPACE = StyleConstants.MATRIX_SPACE
+    private let RECT_SIZE = StyleConstants.MATRIX_RECT_SIZE
 
     public func setRedrawCallback(callback: (SeatInfo, SEAT_TYPE) -> Unit) {
         this.onStateChangeCallback = Option.Some(callback)
@@ -33,28 +35,6 @@ public class SeatSelection {
         for (row in DataConstants.SEATS) {
             seatsState.append(ObservedArray<SEAT_TYPE>(row.clone()))
         }
-    }
-
-    public func handleSeatClick(seatInfo: SeatInfo) {
-        let row = seatInfo.row
-        let col = seatInfo.col
-        var newSeatType: SEAT_TYPE
-
-        match (seatsState[row][col]) {
-            case SOLD =>
-                PromptAction.showToast(message: "该座位已经售出，请选择其他座位")
-                return
-            case SELECTED =>
-                newSeatType = DataConstants.SEATS[row][col]
-                seatsState[row][col] = newSeatType
-                selectedSeats.removeIf {seat => seat == seatInfo}
-            case _ =>
-                newSeatType = SELECTED
-                seatsState[row][col] = newSeatType
-                selectedSeats.append(SeatInfo(row, col))
-        }
-
-        this.onStateChangeCallback?(seatInfo, newSeatType)
     }
 
     public func deleteSelected(seatInfo: SeatInfo) {
@@ -71,6 +51,25 @@ public class SeatSelection {
             this.onStateChangeCallback?(seat, SOLD)
         }
         selectedSeats.clear()
+    }
+
+    public func handleCanvasClick(evt: ClickEvent) {
+        let gridCol = Int64(floor((evt.x - Float64(StyleConstants.CANVAS_PADDING)) / Float64(RECT_SIZE + RECT_SPACE)))
+        let gridRow = Int64(floor((evt.y - Float64(StyleConstants.CANVAS_PADDING)) / Float64(RECT_SIZE + RECT_SPACE)))
+
+        if (gridRow >= 0 && gridRow < this.seatsState.size &&
+            gridCol >= 0 && gridCol < this.seatsState[gridRow].size) {
+
+            let seatX = gridCol * (RECT_SIZE + RECT_SPACE) + StyleConstants.CANVAS_PADDING
+            let seatY = gridRow * (RECT_SIZE + RECT_SPACE) + StyleConstants.CANVAS_PADDING
+
+            let localX = evt.x - Float64(seatX)
+            let localY = evt.y - Float64(seatY)
+
+            if(localX >= 0.0 && localX <= Float64(RECT_SIZE) && localY >= 0.0 && localY <= Float64(RECT_SIZE)) {
+                this.handleSeatClick(SeatInfo(gridRow, gridCol))
+            }
+        }
     }
 
     public func recommendSeats(count: Int64) {
@@ -133,4 +132,25 @@ public class SeatSelection {
         return bestBlock
     }
 
+    private func handleSeatClick(seatInfo: SeatInfo) {
+        let row = seatInfo.row
+        let col = seatInfo.col
+        var newSeatType: SEAT_TYPE
+
+        match (seatsState[row][col]) {
+            case SOLD =>
+                PromptAction.showToast(message: "该座位已经售出，请选择其他座位")
+                return
+            case SELECTED =>
+                newSeatType = DataConstants.SEATS[row][col]
+                seatsState[row][col] = newSeatType
+                selectedSeats.removeIf {seat => seat == seatInfo}
+            case _ =>
+                newSeatType = SELECTED
+                seatsState[row][col] = newSeatType
+                selectedSeats.append(SeatInfo(row, col))
+        }
+
+        this.onStateChangeCallback?(seatInfo, newSeatType)
+    }
 }
