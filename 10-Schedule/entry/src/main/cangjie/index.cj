@@ -4,31 +4,24 @@ import ohos.base.*
 import ohos.component.*
 import ohos.state_manage.*
 import ohos.state_macro_manage.*
-
-import std.collection.*
 import cj_res_entry.app
-import std.time.DayOfWeek
-import ohos.ability.CurrentHapInfo
-import std.time.DateTime
-import ohos.system_date_time.SystemDateTime
-import ohos.hilog.Hilog
-import std.math.trailingZeros
 import ohos.resource_manager.ResourceManager
-import ohos.ark_interop_helper.StageContext
 import ohos.ability.getStageContext
 import ohos_app_cangjie_entry.components.*
 import ohos_app_cangjie_entry.dataModel.*
-import ohos.webview.WebCookieManager
+
+import std.time.*
+import std.collection.*
 
 extend Column {
     func tabColStyle(offset: Length) {
         let topPadding = px2vp(offset)
         let topVp = { topPadding: ?Length =>
-                        match(topPadding) {
-                            case Some(length) => return length
-                            case None => return 0.vp
-                        }
-                    }(topPadding)
+            match(topPadding) {
+                case Some(length) => return length
+                case None => return 0.vp
+            }
+        }(topPadding)
         this.padding(top: topVp)
         this.height(100.percent)
     }
@@ -37,12 +30,11 @@ extend Column {
 @Entry
 @Component
 class EntryView {
-
     let currentTime = DateTime.now()
     let dayOfWeek = currentTime.dayOfWeek
     let weekDay = dayOfWeek.value()
 
-    var currentIndex:Int32 = 2
+    var currentIndex: Int32 = 2
     var controller: TabsController = TabsController()
 
     var bottomRectHeight: Length = 0.px
@@ -71,22 +63,18 @@ class EntryView {
         Column {
             Tabs(BarPosition.End, this.controller, this.currentIndex) {
                 TabContent {
-                    Column {
-                    }
-                    .tabColStyle(topRectHeight)
+                    Column().tabColStyle(topRectHeight)
                 }
                 .tabBar(icon: "/resources/base/media/main_page.svg", text: "主页")
 
                 TabContent {
-                    Column {}
-                    .tabColStyle(topRectHeight)
+                    Column().tabColStyle(topRectHeight)
                 }
                 .tabBar(icon: "/resources/base/media/message.svg", text: "消息")
 
                 TabContent {
                     Column {
                         BackRow()
-
                         // 节行以下
                         Column {
                             // 节行

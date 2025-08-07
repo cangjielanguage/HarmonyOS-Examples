@@ -17,8 +17,7 @@ public func courseBuilder(msg: CJResource, curHeight: Int64, curWidth: Int64, cu
     Row {
         Column {
             Stack {
-                Column {
-                }
+                Column()
                 .backgroundColor(curBackgroundColor)
                 .width(100.percent)
                 .height(100.percent)
@@ -45,13 +44,11 @@ public func courseBuilder(msg: CJResource, curHeight: Int64, curWidth: Int64, cu
 
 @Component
 public class Course {
-
     @Prop var horizontalScroller: Scroller
     @Prop var verticalScroller: Scroller
     @Prop var classScroller: Scroller
     @Prop var timeScroller: Scroller
     @Prop var weekdaysScroller: Scroller
-
     let data = CourseEntity().data
     let arr = CourseEntity().arr
 

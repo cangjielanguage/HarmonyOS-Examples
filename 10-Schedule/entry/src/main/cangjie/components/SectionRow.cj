@@ -24,12 +24,10 @@ extend Column {
     func secTime(curWidth: Int64) {
         this.justifyContent(FlexAlign.Center).width(curWidth).height(42)
     }
-
 }
 
 @Component
 public class SectionRow {
-
     @Prop var weekdaysScroller: Scroller
     @Prop var classificationNames: Array<String>
     @Prop var horizontalScroller: Scroller
@@ -47,12 +45,22 @@ public class SectionRow {
             Column {
                 Scroll (this.weekdaysScroller) {
                     Row {
-                        ForEach(this.classificationNames, {item: String, _: Int64 =>
+                        ForEach(this.classificationNames, { item: String, _: Int64 =>
                             Column {
                                 Row {
-                                    Text(item).fontSize(14).fontWeight(FontWeight.W400).textAlign(TextAlign.Center).fontColor(Color.BLACK).width(100.percent)
+                                    Text(item)
+                                    .fontSize(14)
+                                    .fontWeight(FontWeight.W400)
+                                    .textAlign(TextAlign.Center)
+                                    .fontColor(Color.BLACK)
+                                    .width(100.percent)
                                 }
-                            }.padding(4).justifyContent(FlexAlign.Center).width(120).height(42).backgroundColor(Color.WHITE)
+                            }
+                            .padding(4)
+                            .justifyContent(FlexAlign.Center)
+                            .width(120)
+                            .height(42)
+                            .backgroundColor(Color.WHITE)
                         })
                     }
                 }

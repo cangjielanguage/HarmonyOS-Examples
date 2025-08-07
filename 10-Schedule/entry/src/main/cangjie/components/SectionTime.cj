@@ -46,7 +46,6 @@ extend Column {
 
 @Component
 public class SectionTime {
-
     @Prop var classIndex: Array<String>
     @Prop var classScroller: Scroller
     @Prop var verticalScroller: Scroller
@@ -54,22 +53,22 @@ public class SectionTime {
     @Prop var classTime: Array<String>
 
     public func build() {
-
         Column {
             Row {
                 Column {
                     Scroll(classScroller) {
                         Column {
-                            ForEach(classIndex, {item: String, _: Int64 =>
+                            ForEach(classIndex, { item: String, _: Int64 =>
                                 Column {
-                                    Text(item).fontSize(14)
-                                              .fontWeight(FontWeight.W400)
-                                              .textAlign(TextAlign.Center)
-                                              .fontColor(Color.BLACK)
-                                              .width(100.percent)
-                                              .height(30.percent)
-                                              .align(Alignment.Bottom)
-                                              .lineHeight(10)
+                                    Text(item)
+                                        .fontSize(14)
+                                        .fontWeight(FontWeight.W400)
+                                        .textAlign(TextAlign.Center)
+                                        .fontColor(Color.BLACK)
+                                        .width(100.percent)
+                                        .height(30.percent)
+                                        .align(Alignment.Bottom)
+                                        .lineHeight(10)
                                 }.ColumnSty(4, 4, 4, 4, 50)
                             })
                         }
@@ -79,12 +78,12 @@ public class SectionTime {
                 Column {
                     Scroll(timeScroller) {
                         Column {
-                            ForEach(this.classTime, {item: String, _: Int64 =>
+                            ForEach(this.classTime, { item: String, _: Int64 =>
                                 Column {
                                     Text(item.split('-')[0] + ' -')
-                                    .timeText()
+                                        .timeText()
                                     Text(item.split('-')[1])
-                                    .timeText()
+                                        .timeText()
                                 }.ColumnSty(10, 10, 6, 6, 60)
                             })
                         }
