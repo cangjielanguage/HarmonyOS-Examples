@@ -1,4 +1,6 @@
-# 股票行情走势示例
+# 股市图表
+
+>**made by** 林子淇
 
 本项目是 HarmonyOS 官方 [股票行情走势 ArkTS 示例](https://developer.huawei.com/consumer/cn/doc/architecture-guides/stock_chart_x-0000002264336070) 的仓颉语言重写版本。旨在演示如何利用仓颉语言的特性，结合 `Canvas` 组件，构建一个动态、高性能的数据可视化图表场景。
 
