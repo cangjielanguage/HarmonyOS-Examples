@@ -3,10 +3,13 @@
  */
 package ohos_app_cangjie_entry.views
 
-import ohos.base.*
+import std.math.*
 import std.format.*
-import ohos.component.*
 import std.collection.ArrayList
+
+import ohos.base.*
+import ohos.component.*
+
 import ohos_app_cangjie_entry.models.ChartDimensions
 import ohos_app_cangjie_entry.constants.StyleConstants
 
@@ -38,21 +41,21 @@ extend CanvasRenderingContext2D {
     }
 
     func drawGrid(dims: ChartDimensions, rows: Int64, cols: Int64) {
-        this.strokeStyle(Color(0xeeeeee))
+        this.strokeStyle(StyleConstants.GRID_LINE_COLOR)
         if (rows > 1) {
             for (i in 0..rows) {
                 let y = dims.paddingTop + (Float64(i) / Float64(rows - 1)) * dims.chartHeight
                 let isDashed = (i == (rows - 1) / 2)
                 this.drawLine(dims.paddingLeft, y, dims.paddingLeft + dims.chartWidth, y,
-                    dash: if (isDashed) { [10.0, 6.0] } else { [0.0, 0.0] },
-                    width: if (isDashed) { 2.0 } else { 1.0 })
+                    dash: if (isDashed) { StyleConstants.DASH_LINE_STYLE } else { [0.0, 0.0] },
+                    width: if (isDashed) { StyleConstants.DASH_LINE_WIDTH } else { 1.0 })
             }
         }
         if (cols > 1) {
             for (i in 0..cols) {
                 let x = dims.paddingLeft + (Float64(i) / Float64(cols - 1)) * dims.chartWidth
                 if (i > 0 && i < cols - 1) {
-                     this.drawLine(x, dims.paddingTop, x, dims.paddingTop + dims.chartHeight)
+                    this.drawLine(x, dims.paddingTop, x, dims.paddingTop + dims.chartHeight)
                 }
             }
         }
@@ -76,7 +79,22 @@ extend CanvasRenderingContext2D {
         this.stroke()
     }
 
-    private func createSmoothCurvePath(points: ArrayList<Array<Float64>>, smoothing: Float64) {
+    func drawCandle(x: Float64, yHigh: Float64, yLow: Float64, yOpen: Float64, yClose: Float64, width: Float64, color: Color) {
+        this.strokeStyle(color)
+        this.fillStyle(color)
+        this.lineWidth(1.0)
+
+        this.beginPath()
+        this.moveTo(x, yHigh)
+        this.lineTo(x, yLow)
+        this.stroke()
+
+        let bodyTop = min(yOpen, yClose)
+        let bodyHeight = abs(yOpen - yClose)
+        this.fillRect(x - width / 2.0, bodyTop, width, max(1.0, bodyHeight))
+    }
+
+    func createSmoothCurvePath(points: ArrayList<Array<Float64>>, smoothing: Float64) {
         if (points.size < 2) {
             if (!points.isEmpty()) {
                 this.moveTo(points[0][0], points[0][1])
@@ -147,6 +165,6 @@ extend Float64 {
     }
 
     func toPercent(): String {
-        "${ if (this > 0.0) { "+" } else { "" } }${this.format(".2")}%"
+        "${if (this > 0.0) { "+" } else { "" }}${this.format(".2")}%"
     }
 }

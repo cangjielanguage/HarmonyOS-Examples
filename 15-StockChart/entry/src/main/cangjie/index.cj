@@ -4,10 +4,9 @@ import ohos.base.*
 import ohos.component.*
 import ohos.state_manage.*
 import ohos.state_macro_manage.*
+
 import ohos_app_cangjie_entry.views.*
-import ohos.resource_manager.ResourceManager
 import ohos_app_cangjie_entry.constants.StyleConstants
-import ohos_app_cangjie_entry.viewmodels.TimeLineViewModel
 
 let storage = LocalStorage()
 

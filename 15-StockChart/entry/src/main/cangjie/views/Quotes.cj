@@ -4,15 +4,11 @@
 package ohos_app_cangjie_entry.views
 
 import ohos.base.*
-import encoding.json.*
 import ohos.component.*
 import ohos.state_manage.*
-import std.collection.ArrayList
 import ohos.state_macro_manage.*
-import ohos.resource_manager.ResourceManager
+
 import ohos_app_cangjie_entry.constants.StyleConstants
-import ohos_app_cangjie_entry.models.TimeLineDataPoint
-import ohos.hilog.Hilog
 
 @Component
 public class Quotes {
@@ -45,11 +41,14 @@ public class Quotes {
             .width(StyleConstants.FULL_WIDTH)
             .justifyContent(FlexAlign.SpaceBetween)
 
-            Divider()
+            Stack {
+                Column {
+                    TimeLineView()
+                }.visibility(if (isIntraday) { Visibility.Visible } else { Visibility.Hidden })
 
-            if (isIntraday) {
-                TimeLineChart()
-                TimeVolumeChart()
+                Column {
+                    KLineView()
+                }.visibility(if (!isIntraday) { Visibility.Visible } else { Visibility.Hidden })
             }
         }
     }

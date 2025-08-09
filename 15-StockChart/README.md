@@ -1,10 +1,10 @@
-# 股票分时图示例
+# 股票行情走势示例
 
 本项目是 HarmonyOS 官方 [股票行情走势 ArkTS 示例](https://developer.huawei.com/consumer/cn/doc/architecture-guides/stock_chart_x-0000002264336070) 的仓颉语言重写版本。旨在演示如何利用仓颉语言的特性，结合 `Canvas` 组件，构建一个动态、高性能的数据可视化图表场景。
 
-## 场景介绍
-
-分时图是金融、股票、理财类应用中的核心功能，它直观地展示了股票在单个交易日内的价格波动、成交量变化以及均价趋势。用户通过分时图可以快速了解市场的实时动态和短期走势。本示例完整实现了分时价格线、成交量柱状图的绘制和动态刷新。
+该示例包含两种核心图表类型：
+1. **分时图 (Time-Line Chart)**：模拟实时数据流，**动态展示**股票在单个交易日内的价格走势和成交量。
+2. **日K线图 (K-Line Chart)**：支持**手势平移**，动态加载和渲染大量历史K线数据，并**智能标注**可视范围内的最高点和最低点。
 
 ## 效果预览
 
@@ -12,98 +12,179 @@
 
 ## 实现思路
 
-本示例遵循 MVVM 架构思想，将 UI、状态和业务逻辑清晰分离。界面的核心图表由 `Canvas` 组件绘制，以实现高性能的动态渲染。所有业务逻辑和状态由 `TimeLineViewModel` 统一管理。
+项目整体遵循了经典的 **MVVM (Model-View-ViewModel)** 架构模式，确保了UI、状态和业务逻辑的清晰分离。通过将复杂的绘制任务交给 `Canvas` 组件，实现了高性能的动态渲染。
 
-1.  **核心状态管理 (`TimeLineViewModel.cj`)**
-    -   使用 `@Observed` 定义 `TimeLineViewModel` 类作为 ViewModel，使其成为可观察的数据源。所有图表数据、边界计算和更新逻辑都封装在此类中。通过 `@Publish` 装饰器，当 `displayNumberData` 状态发生变化时，所有依赖其状态的 UI 组件都会自动刷新。
-    -   **模拟实时数据**：在 `startUpdating` 方法中，一次性从 `rawfile` 目录下的 JSON 文件加载全天数据。然后启动一个 `Timer`，每隔2秒钟向 `displayData` 数组中添加一个新的数据点，以此模拟实时数据流。
-    -   **动态计算**：每当数据更新时，会重新计算价格坐标轴的最大/最小值 (`yAxisMax`, `yAxisMin`) 和成交量最大值 (`yAxisMaxVolume`)，以确保图表能根据数据动态调整范围。
-    -   **回调函数更新**：每当数据更新时，通过回调函数重绘图表。
+### 1. 状态管理与更新
 
-    ```cangjie
-    // entry/src/main/cangjie/viewmodels/TimeLineViewModel.cj
-    @Observed
-    public class TimeLineViewModel {
-        @Publish public var displayNumberData: DisplayNumberData = DisplayNumberData()
-        public var displayData: ArrayList<TimeLineDataPoint> = ArrayList<TimeLineDataPoint>()
-        public var yAxisMax: Float64 = 0.0
-        public var yAxisMin: Float64 = 0.0
-        // ...
+针对开发中出现的**声明式UI**（如 `Numbers` 类）和**命令式UI**（`Canvas` 组件的绘制逻辑），`ViewModel` 采用了不同的更新策略，确保了数据驱动的高效性和灵活性。
 
-        // 启动定时器，模拟数据更新
-        private func startTimer() {
-            this.updateTimer = Option.Some(Timer.repeat(Duration.second * 2, Duration.second * 2, { =>
-                launch {
-                    this.updateChartData() // 逐步添加新数据点
-                }
-            }))
+- **声明式UI的自动更新 (`@Observed` + `@Publish`)**
+  **声明式UI**的核心思想是：开发者只需**描述（Declare）在特定状态下，UI应该是什么样子**，而无需关心状态变化后UI如何过渡到新样貌。框架会自动处理这一切。
+
+  项目中的 `Numbers.cj` 组件是典型的声明式UI。它的更新流程如下：
+  1. **状态定义**: `TimeLineViewModel` 使用 `@Observed` 宏声明为可观察对象。其内部用于展示顶部数字的 `displayNumberData` 属性，则使用 `@Publish` 宏进行标记。这意味着任何对 `displayNumberData` 的重新赋值都将被UI框架侦听。
+  2. **状态绑定**: `Numbers` 组件通过 `@LocalStorageLink` 绑定到 `timeLineViewModel` 实例，并直接在其 `build` 方法中使用 `viewModel.displayNumberData` 来构建 `Text` 组件。
+  3. **自动更新**: 当 `TimeLineViewModel` 中的业务逻辑更新 `viewModel.displayNumberData` 时，仓颉的UI框架会自动检测到这一变化。框架会智能地重新渲染 `Numbers` 组件中所有依赖该数据的 `Text` 元素，将界面更新为最新状态。开发者无需编写任何手动刷新UI的代码。
+
+```cangjie
+// entry/src/main/cangjie/viewmodels/TimeLineViewModel.cj
+@Observed
+public class TimeLineViewModel {
+    // @Publish 标记此状态的变更需要通知UI
+    @Publish public var displayNumberData: DisplayNumberData = DisplayNumberData()
+    
+    private func updateDisplayNumbers(point: TimeLineDataPoint) {
+        // ... 计算新数据
+        let data = DisplayNumberData(...)
+        
+        // 重新赋值，自动触发UI更新
+        displayNumberData = data 
+    }
+}
+
+// entry/src/main/cangjie/views/Numbers.cj
+@Component
+public class Numbers {
+    // 绑定到 ViewModel
+    @LocalStorageLink['timeLineViewModel']
+    var viewModel: TimeLineViewModel = TimeLineViewModel()
+
+    func build() {
+        // UI直接消费状态，无需关心如何更新
+        mainData(viewModel.displayNumberData)
+    }
+}
+```
+
+- **命令式UI的手动更新 (回调机制)**
+  **命令式UI**则要求开发者**发出明确的指令（Commands）来一步步地操作和修改UI元素**。`Canvas` 绘图就是典型的命令式场景，因为你必须精确地告诉 `CanvasRenderingContext2D` 在哪里开始画线（`moveTo`）、画到哪里（`lineTo`）、用什么颜色（`strokeStyle`）等。
+
+  框架本身无法理解数据点和K线之间的逻辑关系，因此不能自动绘制。为此，项目设计了一套基于回调函数的手动更新机制：
+  1. **注册回调**: 在 `TimeLineView.cj` 或 `KLineView.cj` 的生命周期方法（如 `aboutToAppear`）中，视图组件将自身的绘图函数（如 `drawAllCharts`）作为一个**回调**，注册到 `ViewModel` 的一个 `HashMap` 容器中 (`onChartDataChange`)。
+  2. **状态更新**: ViewModel 内部的数据发生变化（例如，定时器推送了新的分时数据点，或用户滑动K线图导致可视范围变化）。
+  3. **手动触发**: 在数据处理完毕后，ViewModel 会调用 `triggerRedraw()` 方法。该方法会遍历 `HashMap` 并执行所有已注册的回调函数。
+  4. **执行绘制指令**: 回调函数的执行，使得视图组件开始运行其绘图逻辑。它从 ViewModel 获取最新的状态数据，然后向 `Canvas` 发出绘图指令，从而将最新的数据状态手动渲染到画布上。
+
+```cangjie
+// entry/src/main/cangjie/viewmodels/TimeLineViewModel.cj
+public class TimeLineViewModel {
+    private let onChartDataChange: HashMap<String, ()->Unit> = HashMap<String, ()->Unit>()
+    
+    // 提供注册回调的接口
+    public func addRedrawCallback(str: String, callback: () -> Unit) {
+        onChartDataChange[str] = callback
+    }
+
+    private func triggerRedraw() {
+        // 手动触发所有注册的回调
+        for ((_, callback) in onChartDataChange) {
+            callback()
         }
+    }
 
-        // 更新图表数据并触发UI重绘
-        private func updateChartData() {
-            if (this.currentIndex < this.fullData.size - 1) {
-                // ... 添加新数据点到 displayData
-                this.displayData.append(nextPoint)
+    private func processNewPoint(point: TimeLineDataPoint) {
+        // ...
+        triggerRedraw() // 触发重绘
+    }
+}
 
-                // ... 重新计算坐标边界和更新显示的数字
-                this.calculateBoundaries()
-                this.calculateVolumeMax()
-                this.updateDisplayNumbers(nextPoint)
+// entry/src/main/cangjie/views/TimeLineView.cj
+@Component
+public class TimeLineView {
+    @LocalStorageLink['timeLineViewModel']
+    var viewModel: TimeLineViewModel = TimeLineViewModel()
 
-                // 调用回调函数，通知 Canvas 重绘
-                for (callback in this.onChartDataChange) {
-                    callback()
-                }
-            } else {
-                this.stopUpdating()
+    protected override func aboutToAppear() {
+        // 将自己的绘图方法注册为回调
+        viewModel.addRedrawCallback("timeline_and_volume") {
+            drawAllCharts() // 执行具体的、命令式的绘图逻辑
+        }
+    }
+    // ...
+}
+```
+
+### 2. 分时图的实时更新
+
+分时图的动态效果的核心在于 `TimeLineViewModel` 如何模拟实时数据并驱动UI刷新。以下说明分时图的数据流向：
+
+1. **初始化与加载**: `Content.cj` 在 `aboutToAppear` 生命周期中，初始化 `TimeLineViewModel` 并调用其 `startUpdating()` 方法。该方法会启动一个 `Timer`，用于定时触发数据更新。
+2. **数据点推送**: `Timer` 每次触发时，会调用 `updateChartData()` 方法。此方法取出下一个数据点，并将其追加到用于渲染的 `renderContext.displayData` 数组中。
+3. **状态计算**: 在添加新数据点后，ViewModel 会立即重新计算各项状态。
+4. **触发重绘**: 所有状态计算完毕后，调用 `triggerRedraw()` 方法。该方法会遍历所有已注册的重绘回调函数（即 `TimeLineView` 的绘图函数）并执行它们。
+5. **Canvas渲染**: `TimeLineView` 的绘图函数被调用，它命令 `TimeLineRenderer` 使用 ViewModel 中最新的 `renderContext` 在 `Canvas` 上重绘整个图表，从而在视觉上呈现出数据点逐个增加的动画效果。
+
+```cangjie
+// entry/src/main/cangjie/viewmodels/TimeLineViewModel.cj
+@Observed
+public class TimeLineViewModel {
+    private func startTimer() {
+        updateTimer = Some(Timer.repeat(Duration.second * 2, Duration.second * 2, { =>
+            launch {
+                updateChartData() // 定时器触发数据更新
             }
-        }
+        }))
     }
-    ```
 
-2.  **Canvas 动态绘制 (`TimeLineChart.cj` & `TimeVolumeChart.cj`)**
-    -   价格走势和成交量分别由 `TimeLineChart` 和 `TimeVolumeChart` 两个独立的 `Canvas` 组件承载，实现了视图的解耦。
-    -   **注册重绘回调**：在 `Canvas` 的 `onReady` 回调中，每个图表组件都调用 `viewModel.addRedrawCallback` 方法，将自身的 `drawChart` 函数注册到 ViewModel。当 ViewModel 数据更新时，会遍历并执行所有注册的回调，从而驱动 `Canvas` 进行重绘。
-    -   **封装绘制逻辑**：复杂的绘制操作被封装在 `StyleExtensions.cj` 中，例如 `drawGrid` (绘制网格)、`drawSmoothArea` (绘制平滑的面积图) 和 `drawLine` (绘制虚线/实线)，这让主绘图逻辑更清晰、更易于维护。
-    -   **数据到坐标的映射**：在 `drawChart` 方法中，根据 ViewModel 提供的动态坐标边界，将数据点 (`TimeLineDataPoint`) 的价格和成交量映射为 `Canvas` 上的具体坐标，实现图表的正确渲染。
-
-    ```cangjie
-    // entry/src/main/cangjie/views/TimeLineChart.cj
-    @Component
-    public class TimeLineChart {
-        @LocalStorageLink['timeLineViewModel']
-        var viewModel: TimeLineViewModel = TimeLineViewModel()
-        private let context = CanvasRenderingContext2D(...)
-
-        func build() {
-            Canvas(this.context)
-                .onReady {
-                    // 将重绘函数注册到 ViewModel
-                    this.viewModel.addRedrawCallback { =>
-                        this.drawChart()
-                    }
-                    this.drawChart() // 首次绘制
-                }
-        }
-
-        private func drawChart() {
-            // 清空画布
-            this.context.clearRect(0, 0, Int64(canvasWidth), Int64(canvasHeight))
-            if (this.viewModel.displayData.size == 0) { return }
-
-            // 绘制网格、坐标轴和数据线
-            let dims = ChartDimensions(canvasWidth, canvasHeight)
-            this.context.drawGrid(dims, 5, 5) // 使用扩展方法
-            this.drawLines(dims)
-            this.drawAxes(dims)
-        }
+    private func updateChartData() {
+        // ...
+        processNewPoint(nextPoint) // 推送新的数据点
         // ...
     }
-    ```
+    
+    private func processNewPoint(point: TimeLineDataPoint) {
+        // ...
+        
+        // 计算新状态
+        updateDisplayNumbers(point)
+        calculateBoundaries()
+        calculateVolumeMax()
+        
+        // 触发重绘
+        triggerRedraw()
+    }
 
-3.  **UI 组件化与状态共享**
-    -   整个页面由多个独立的仓颉组件构成，如 `Title` (标题)、`Numbers` (指标数据)、`Quotes` (图表区域容器) 等，实现了良好的代码组织和复用。
-    -   使用 `@LocalStorageLink['timeLineViewModel']` 装饰器在各个组件间共享同一个 `viewModel` 实例。这保证了全应用数据源的唯一性，当 ViewModel 状态更新时，所有依赖该状态的组件都会自动刷新，实现了高效的响应式 UI。
+    private func triggerRedraw() {
+        for ((_, callback) in onChartDataChange) {
+            callback() // 调用回调函数
+        }
+    }
+}
+```
+
+### 3. 日K线图
+
+日K线图的挑战在于处理超出屏幕范围的大量数据时的交互体验。本示例通过“按需计算和渲染”的策略，实现了流畅的平移和精准的动态标注。以下说明日K线图的数据流向：
+
+1. **交互起点**: 用户在 `KLineView` 组件内的 `Scroll` 容器上水平滑动。`onScroll` 事件被触发，将水平滚动的偏移量 `offset.xOffset` 传递给 `kLineViewModel.updateVisibleRange()` 方法。
+2. **ViewModel处理**
+  - **计算可视范围**: ViewModel 根据累计的滚动偏移量 `scrollOffset` 和每个数据点的固定间距 `pointSpacing`，计算出当前屏幕可视区域对应的**数据在总数据数组中的起始索引 `startIndex`**。
+  - **动态统计**: ViewModel 调用 `calculateVisibleStats()`，遍历当前可视范围内的 K 线数据，找出最高价、最低价和最大成交量。这确保了 Y 轴的缩放始终与屏幕所见内容匹配。
+  - **准备渲染数据**: 调用 `prepareVisibleDrawData()`，它会创建一个只包含可视范围内数据点的临时列表（`visibleCandles`, `visibleBars`），供渲染器直接使用。
+  - **触发重绘**: 调用 `triggerRedraw()`，通知 `KLineView` 更新。
+3. **Canvas渲染 (`KLineRenderer`)**:
+  - 渲染器接收到更新后的 `renderContext`。它遍历已过滤好的 `visibleCandles` 和 `visibleBars` 列表来绘制K线和成交量柱。
+  - **动态标注**: 在绘制最高/最低价标注时（`drawPriceAnnotations`），它直接使用 `renderContext` 中已计算好的索引，从原始数据数组中获取精确的价格，并结合当前滚动偏移量 `scrollOffset` 计算出标注线和文字在画布上的准确位置，实现**标注跟手滑动**的效果。
+
+```cangjie
+// entry/src/main/cangjie/viewmodels/KLineViewModel.cj
+public class KLineViewModel {
+    // 接收滚动偏移，更新可视范围
+    public func updateVisibleRange(offsetX: Float64, isInitial!: Bool = false) {        
+        // 计算可视范围的起始索引
+        updateScrollIndex(offsetX)
+        
+        // 在可视范围内计算统计数据
+        calculateVisibleStats()
+        
+        // 准备渲染数据
+        prepareVisibleDrawData()
+        
+        // 触发重绘
+        triggerRedraw()
+    }
+}
+```
 
 ## 工程目录
 
@@ -116,18 +197,25 @@
 │   │   ├── DataConstants.cj            // 数据常量（如标题）
 │   │   └── StyleConstants.cj           // 样式常量（颜色、尺寸等）
 │   ├── models                          // 数据模型
-│   │   ├── ChartData.cj                // 图表数据点结构体 (TimeLineDataPoint)
+│   │   ├── ChartData.cj                // 图表数据点结构体 (TimeLineDataPoint, KLineDataPoint)
 │   │   ├── ChartDimensions.cj          // Canvas 尺寸与边距计算辅助类
+│   │   ├── ChartDrawParams.cj          // 渲染上下文 (RenderContext)
 │   │   └── DisplayNumberData.cj        // 用于UI显示的格式化数据模型
-│   ├── viewmodels                      // 视图模型
-│   │   └── TimeLineViewModel.cj        // 核心状态管理和业务逻辑
-│   └── views                           // UI组件
-│       ├── Content.cj                  // 主内容区域，包含指标和图表
+│   ├── services                        // 数据服务
+│   │   └── ChartDataService.cj         // 从JSON加载并处理数据
+│   ├── viewmodels                      // 视图模型 (ViewModel)
+│   │   ├── KLineViewModel.cj           // 日K线图的状态管理
+│   │   └── TimeLineViewModel.cj        // 分时图的核心状态管理和业务逻辑
+│   └── views                           // UI组件 (View)
+│       ├── Content.cj                  // 主内容区域，初始化ViewModel
 │       ├── Numbers.cj                  // 顶部关键指标（价格、涨跌幅等）组件
 │       ├── Quotes.cj                   // 图表容器，包含分时/日K切换逻辑
 │       ├── StyleExtensions.cj          // UI组件及Canvas的样式扩展方法
-│       ├── TimeLineChart.cj            // 核心组件，使用Canvas绘制分时价格图
-│       ├── TimeVolumeChart.cj          // 核心组件，使用Canvas绘制成交量图
-│       └── Title.cj                    // 顶部标题栏组件
+│       ├── Title.cj                    // 顶部标题栏组件
+│       ├── ChartDrawingHelper.cj       // Canvas 绘制辅助类 (网格、坐标轴)
+│       ├── KLineRenderer.cj            // K线图渲染器
+│       ├── KLineView.cj                // K线图视图容器
+│       ├── TimeLineRenderer.cj         // 分时图渲染器
+│       └── TimeLineView.cj             // 分时图视图容器
 └── entry/src/main/resources            // 应用资源目录（包含模拟数据JSON文件）
 ```

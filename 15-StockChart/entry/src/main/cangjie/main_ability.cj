@@ -1,12 +1,10 @@
 package ohos_app_cangjie_entry
 
 import ohos.base.*
+import ohos.window.*
+import ohos.ability.*
 import ohos.hilog.Hilog
-import ohos.ability.AbilityStage
-import ohos.ability.LaunchReason
-import ohos.window.AvoidAreaType
 import ohos.state_manage.AppStorage
-import ohos.ability.getStageContext
 import ohos.resource_manager.ResourceManager
 
 class MainAbility <: Ability {
@@ -16,10 +14,6 @@ class MainAbility <: Ability {
     }
 
     public override func onCreate(want: Want, launchParam: LaunchParam): Unit {
-        let resourceManager: Option<ResourceManager> = ResourceManager.getResourceManager(getStageContext(this.context))
-
-        AppStorage.setOrCreate<Option<ResourceManager>>('resMgr', resourceManager)
-
         AppLog.info("MainAbility OnCreated.${want.abilityName}")
         match (launchParam.launchReason) {
             case LaunchReason.START_ABILITY => AppLog.info("START_ABILITY")
@@ -29,7 +23,6 @@ class MainAbility <: Ability {
 
     public override func onWindowStageCreate(windowStage: WindowStage): Unit {
         AppLog.info("MainAbility onWindowStageCreate.")
-        windowStage.loadContent("EntryView")
 
         let windowClass = windowStage.getMainWindow()
 
@@ -48,5 +41,10 @@ class MainAbility <: Ability {
         let bottomRectHeight = avoidArea.bottomRect.height
         Hilog.info(0, "onWindowStageCreate", "bottomRectHeight: ${bottomRectHeight}")
         AppStorage.setOrCreate<Length>('bottomRectHeight', Length(Int64(bottomRectHeight), unitType: LengthType.px))
+
+        let resourceManager: Option<ResourceManager> = ResourceManager.getResourceManager(getStageContext(this.context))
+        AppStorage.setOrCreate<Option<ResourceManager>>('resMgr', resourceManager)
+
+        windowStage.loadContent("EntryView")
     }
 }
