@@ -24,3 +24,12 @@ public struct KLineDataPoint {
         public let changePercent: Float64
     ) {}
 }
+
+public class KLinePointWrapper {
+    public let data: KLineDataPoint
+    public var ma5: Float64 = 0.0
+
+    public init(data: KLineDataPoint) {
+        this.data = data
+    }
+}

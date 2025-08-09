@@ -7,6 +7,7 @@ import ohos.base.*
 import ohos.component.*
 import ohos.state_manage.*
 import ohos.state_macro_manage.*
+
 import ohos_app_cangjie_entry.models.*
 import ohos_app_cangjie_entry.constants.*
 import ohos_app_cangjie_entry.viewmodels.TimeLineViewModel
@@ -18,15 +19,15 @@ public class Numbers {
 
     func build() {
         Column(5) {
-            mainData(this.viewModel.displayNumberData)
-            otherData(this.viewModel.displayNumberData)
+            mainData(viewModel.displayNumberData)
+            otherData(viewModel.displayNumberData)
             tags()
         }
     }
 }
 
 @Builder
-func mainData(latestPoint: DisplayNumberData) {
+private func mainData(latestPoint: DisplayNumberData) {
 
     Row(5) {
         Text(latestPoint.priceText)
@@ -45,7 +46,7 @@ func mainData(latestPoint: DisplayNumberData) {
 }
 
 @Builder
-func otherData(data: DisplayNumberData) {
+private func otherData(data: DisplayNumberData) {
     Row(20) {
         Row(5) {
             Text("成交量").wordStyle()
@@ -66,16 +67,13 @@ func otherData(data: DisplayNumberData) {
 }
 
 @Builder
-func tags() {
+private func tags() {
     Row(5) {
-        Text("综合指数")
-            .tagStyle(Color(0xe6f1ff), Color(0x007ef0))
+        Text("综合指数").tagStyle(Color(0xe6f1ff), Color(0x007ef0))
 
-        Text("估值高")
-            .tagStyle(Color(0xeeeeee), StyleConstants.GRAY_COLOR)
+        Text("估值高").tagStyle(Color(0xeeeeee), StyleConstants.GRAY_COLOR)
 
-        Text("景气度较高")
-            .tagStyle(Color(0xfff3e5), Color(0xff8900))
+        Text("景气度较高").tagStyle(Color(0xfff3e5), Color(0xff8900))
     }
     .width(StyleConstants.FULL_WIDTH)
 }

@@ -27,7 +27,7 @@ public class Title {
                     .fontSize(16)
                     .fontWeight(FontWeight.W600)
 
-                Text(this.viewModel.subtitle)
+                Text(viewModel.subtitle)
                     .fontSize(12)
                     .fontColor(StyleConstants.GRAY_COLOR)
             }
