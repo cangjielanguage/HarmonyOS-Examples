@@ -11,7 +11,7 @@
 
 ## 效果预览
 
-<img src = './example.gif' width = '30%'>
+<img src = "./example.gif" width = "30%">
 
 ## 实现思路
 
