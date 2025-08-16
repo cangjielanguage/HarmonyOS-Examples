@@ -8,9 +8,10 @@
 
 ## 效果预览
 
-![image.png](https://raw.gitcode.com/user-images/assets/7178552/724a4801-4e85-4896-9572-a3b6e97ef05a/image.png 'image.png')
-![image.png](https://raw.gitcode.com/user-images/assets/7178552/761592fe-2180-43c8-b0b3-76766981ca3c/image.png 'image.png')
-![image.png](https://raw.gitcode.com/user-images/assets/7178552/414cea8f-3460-4fbc-85cd-809c0e2dea54/image.png 'image.png')
+|  |  |  |
+| ------------------------ | ------------------------ | ------------------------ |
+|![image.png](https://raw.gitcode.com/user-images/assets/7178552/724a4801-4e85-4896-9572-a3b6e97ef05a/image.png 'image.png') |![image.png](https://raw.gitcode.com/user-images/assets/7178552/761592fe-2180-43c8-b0b3-76766981ca3c/image.png 'image.png') | ![image.png](https://raw.gitcode.com/user-images/assets/7178552/414cea8f-3460-4fbc-85cd-809c0e2dea54/image.png 'image.png')
+ |
 
 ## 约束与限制
 
