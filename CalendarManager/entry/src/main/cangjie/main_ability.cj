@@ -3,8 +3,8 @@ package ohos_app_cangjie_entry
 import ohos.ability.*
 import ohos.window.WindowStage
 
+import ohos_app_cangjie_entry.interop.*
 import ohos_app_cangjie_entry.applog.appLog
-import ohos_app_cangjie_entry.calendar.ArkInteropHelper
 
 class MainAbility <: Ability {
     public init() {
@@ -18,12 +18,12 @@ class MainAbility <: Ability {
             case LaunchReason.START_ABILITY => appLog.info("START_ABILITY")
             case _ => ()
         }
-        ArkInteropHelper.initialize(context)
+        AppInitializer.initialize(context)
     }
 
     public override func onWindowStageCreate(windowStage: WindowStage): Unit {
         appLog.info("MainAbility onWindowStageCreate.")
         windowStage.loadContent("EntryView")
-        ArkInteropHelper.requireCalendarPermission()
+        ArkInteropHelper.requireAllRegisteredPermissions()
     }
 }

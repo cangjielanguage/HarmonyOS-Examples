@@ -1,38 +1,20 @@
 /**
  * Created on 2025/8/25
  */
-package ohos_app_cangjie_entry.calendar
+package ohos_app_cangjie_entry.interop.calendar_manager
 
 import ohos.base.*
 import ohos.ark_interop.*
 import ohos.ability.AbilityContext
 
-public class CalendarManager { // TODO: 区分calendarManager包和CalendarManager类
+import ohos_app_cangjie_entry.interop.*
+
+public class CalendarManager {
     private let jsObj: JSObject
     private let ctx: JSContext = ArkInteropHelper.getMainContext()
 
-    private init(jsObj: JSObject) {
+    init(jsObj: JSObject) {
         this.jsObj = jsObj
-    }
-
-    /**
-     * In ArkTS:
-     * getCalendarManager(context: Context): CalendarManager
-     * 根据上下文获取CalendarManager对象，用于管理日历。
-     * 参数：
-     * | 参数名  | 类型    | 必填 | 说明                                                     |
-     * | :------ | :------ | :--- | :------------------------------------------------------- |
-     * | context | Context | 是   | 应用上下文Context，Stage模型的应用Context定义见Context。 |
-     * 返回值：
-     * | 类型            | 说明                            |
-     * | :-------------- | :------------------------------ |
-     * | CalendarManager | 返回创建的CalendarManager对象。 |
-     */
-    public static func getCalendarManager(): CalendarManager {
-        let calendarMgrPackage: JSObject = ArkInteropHelper.getCalendarManagerPackage()
-        let jsAbilityCtx: JSValue = ArkInteropHelper.getJSContext()
-        let jsCalendarMgr: JSObject = calendarMgrPackage.callMethod("getCalendarManager", jsAbilityCtx).asObject()
-        CalendarManager(jsCalendarMgr)
     }
 
     /**

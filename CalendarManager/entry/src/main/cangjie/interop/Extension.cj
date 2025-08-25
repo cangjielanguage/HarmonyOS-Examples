@@ -1,7 +1,7 @@
 /**
  * Created on 2025/8/22
  */
-package ohos_app_cangjie_entry.calendar
+package ohos_app_cangjie_entry.interop
 
 import std.collection.ArrayList
 
@@ -12,18 +12,37 @@ public type Number = Float64
 
 public type BusinessCallback<T> = (?BusinessException, ?T) -> Unit
 
-public interface JSConvertible<T> {
-    func toJSV(context: JSContext): JSValue
-
-    static func fromJSV(value: ?JSValue): ?T
+public interface IfLet<T> {
+    func ifLet(f: (T) -> Unit): Unit
 }
 
-extend<T> Option<T> {
-    func ifLet(f: (T) -> Unit): Unit {
+extend<T> Option<T> <: IfLet<T> {
+    public func ifLet(f: (T) -> Unit): Unit {
         if (let Some(v) <- this) {
             f(v)
         }
     }
+}
+
+public interface Try { // Why must add an extra interface to export this extension????
+    func tryGetProperty(key: JSKeyable): ?JSValue
+}
+
+extend JSObject <: Try {
+    public func tryGetProperty(key: JSKeyable): ?JSValue {
+        let result = this.getProperty(key)
+        if (result.isUndefined()) {
+            None
+        } else {
+            result
+        }
+    }
+}
+
+public interface JSConvertible<T> {
+    func toJSV(context: JSContext): JSValue
+
+    static func fromJSV(value: ?JSValue): ?T
 }
 
 extend<T> ArrayList<T> <: JSConvertible<ArrayList<T>> where T <: JSConvertible<T> {
@@ -82,16 +101,5 @@ extend Bool <: JSConvertible<Bool> {
 
     public static func fromJSV(value: ?JSValue): ?Bool {
         value?.asBoolean().toBool()
-    }
-}
-
-extend JSObject {
-    func tryGetProperty(key: JSKeyable): ?JSValue {
-        let result = this.getProperty(key)
-        if (result.isUndefined()) {
-            None
-        } else {
-            result
-        }
     }
 }

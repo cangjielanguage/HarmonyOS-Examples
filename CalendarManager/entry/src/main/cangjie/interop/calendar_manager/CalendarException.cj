@@ -1,9 +1,11 @@
 /**
  * Created on 2025/8/15
  */
-package ohos_app_cangjie_entry.calendar
+package ohos_app_cangjie_entry.interop.calendar_manager
 
-public class InvalidCalendarTypeException <: Exception {
+import ohos_app_cangjie_entry.interop.*
+
+public class InvalidCalendarTypeException <: InteropException {
     public init(v: String) {
         super('''
             Invalid CalendarType value.\n
@@ -12,7 +14,7 @@ public class InvalidCalendarTypeException <: Exception {
     }
 }
 
-public class InvalidEventTypeException <: Exception {
+public class InvalidEventTypeException <: InteropException {
     public init(v: Number) {
         super('''
             Invalid EventType value.\n
@@ -21,7 +23,7 @@ public class InvalidEventTypeException <: Exception {
     }
 }
 
-public class InvalidAttendeeRoleException <: Exception {
+public class InvalidAttendeeRoleException <: InteropException {
     public init(v: String) {
         super('''
             Invalid AttendeeRole value.\n
@@ -30,7 +32,7 @@ public class InvalidAttendeeRoleException <: Exception {
     }
 }
 
-public class InvalidRecurrenceFrequencyException <: Exception {
+public class InvalidRecurrenceFrequencyException <: InteropException {
     public init(v: Number) {
         super('''
             Invalid RecurrenceFrequency value.\n
@@ -39,7 +41,7 @@ public class InvalidRecurrenceFrequencyException <: Exception {
     }
 }
 
-public class InvalidServiceTypeException <: Exception {
+public class InvalidServiceTypeException <: InteropException {
     public init(v: String) {
         super('''
             Invalid ServiceType value.\n
@@ -48,15 +50,7 @@ public class InvalidServiceTypeException <: Exception {
     }
 }
 
-public class UnInitializedException <: Exception {
-    public init(mess: String) {
-        super(mess + if (mess.isEmpty()) { "" } else { "\n" } + '''
-            Did you initialize the ArkInteropHelper?\n
-            Note: call ArkInteropHelper.initialize(AbilityContext) in onCreate@MainAbility.''')
-    }
-}
-
-public class ParamRequiredException <: Exception {
+public class ParamRequiredException <: InteropException {
     public init(mess: String) {
         super("Required parameter ${mess} is missing.")
     }

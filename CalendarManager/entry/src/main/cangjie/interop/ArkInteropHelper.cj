@@ -1,7 +1,9 @@
 /**
  * Created on 2025/8/15
  */
-package ohos_app_cangjie_entry.calendar
+package ohos_app_cangjie_entry.interop
+
+import std.collection.ArrayList
 
 import ohos.base.*
 import ohos.ark_interop.*
@@ -12,18 +14,16 @@ import ohos.ability.getStageContext
 
 import ohos_app_cangjie_entry.applog.appLog
 
-public class ArkInteropHelper { // TODO: 解耦ArkInteropHelper和calendarManager包
+public class ArkInteropHelper {
     private static var runtime: ?JSRuntime = None
     private static var abilityContext: ?AbilityContext = None
-    private static var calendarManagerPackage: ?JSObject = None
+    private static var requiredPermissions: ArrayList<String> = ArrayList<String>()
 
     /**
      * This method must be called in onCreate@MainAbility
      */
     public static func initialize(ctx: AbilityContext): Unit {
         abilityContext = ctx
-        let mainContext: JSContext = getMainContext()
-        calendarManagerPackage = mainContext.requireSystemNativeModule("calendarManager").asObject()
     }
 
     public static func getRuntime(): JSRuntime {
@@ -55,13 +55,18 @@ public class ArkInteropHelper { // TODO: 解耦ArkInteropHelper和calendarManage
         getJSContext(getRuntime(), getAbilityContext())
     }
 
-    public static func getCalendarManagerPackage(): JSObject {
-        calendarManagerPackage ?? throw UnInitializedException("Get calendarManager module failed.")
+    public static func registerPermissions(per: Array<String>): Unit {
+        for (p in per) {
+            if (!requiredPermissions.contains(p)) {
+                requiredPermissions.append(p)
+            }
+        }
     }
 
     /**
      * This method must be called in onWindowStageCreate@MainAbility
-     * The following setting must be added to "module"@module.json5
+     * It requests ALL PERMISSIONS that have been registered by various modules.
+     * e.g. The following setting must be added to "module"@module.json5
     "requestPermissions": [
         {
             "name": "ohos.permission.READ_CALENDAR",
@@ -79,11 +84,16 @@ public class ArkInteropHelper { // TODO: 解耦ArkInteropHelper和calendarManage
         }
     ]
      */
-    public static func requireCalendarPermission(): Unit {
+    public static func requireAllRegisteredPermissions(): Unit {
+        if (requiredPermissions.isEmpty()) {
+            appLog.info("No permissions registered to request.")
+            return
+        }
+
         let resultCallback: AsyncCallback<PermissionRequestResult> = {
             err: ?AsyncError, data: ?PermissionRequestResult =>
             if (err.isSome() || data.isNone()) {
-                appLog.error("failed to require calendar permission.")
+                appLog.error("failed to require permissions.")
                 return
             }
             let result: PermissionRequestResult = data.getOrThrow()
@@ -94,8 +104,7 @@ public class ArkInteropHelper { // TODO: 解耦ArkInteropHelper和calendarManage
 
         let atManager: AtManager = AbilityAccessCtrl.createAtManager()
         let stageContext: StageContext = getStageContext(getAbilityContext())
-        let permissions: Array<String> = ["ohos.permission.READ_CALENDAR", "ohos.permission.WRITE_CALENDAR"]
 
-        atManager.requestPermissionsFromUser(stageContext, permissions, resultCallback)
+        atManager.requestPermissionsFromUser(stageContext, requiredPermissions.toArray(), resultCallback)
     }
 }

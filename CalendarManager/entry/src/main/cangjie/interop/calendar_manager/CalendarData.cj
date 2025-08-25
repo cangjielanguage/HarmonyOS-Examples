@@ -1,11 +1,13 @@
 /**
  * Created on 2025/8/15
  */
-package ohos_app_cangjie_entry.calendar
+package ohos_app_cangjie_entry.interop.calendar_manager
+
+import std.collection.ArrayList
 
 import ohos.ark_interop.*
 
-import std.collection.ArrayList
+import ohos_app_cangjie_entry.interop.*
 
 /**
  * In ArkTS:

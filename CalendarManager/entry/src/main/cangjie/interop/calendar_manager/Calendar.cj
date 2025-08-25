@@ -1,12 +1,13 @@
 /**
  * Created on 2025/8/23
  */
-package ohos_app_cangjie_entry.calendar
+package ohos_app_cangjie_entry.interop.calendar_manager
 
 import std.collection.ArrayList
 
 import ohos.base.*
 import ohos.ark_interop.*
+import ohos_app_cangjie_entry.interop.*
 
 public class Calendar {
     private let jsObj: JSObject
@@ -15,7 +16,6 @@ public class Calendar {
     public init(jsObject: JSObject) {
         this.jsObj = jsObject
     }
-
 
     /**
      * In ArkTS:
