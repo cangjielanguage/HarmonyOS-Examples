@@ -1,0 +1,97 @@
+/**
+ * Created on 2025/8/22
+ */
+package ohos_app_cangjie_entry.calendar
+
+import std.collection.ArrayList
+
+import ohos.ark_interop.*
+import ohos.base.BusinessException
+
+public type Number = Float64
+
+public type BusinessCallback<T> = (?BusinessException, ?T) -> Unit
+
+public interface JSConvertible<T> {
+    func toJSV(context: JSContext): JSValue
+
+    static func fromJSV(value: ?JSValue): ?T
+}
+
+extend<T> Option<T> {
+    func ifLet(f: (T) -> Unit): Unit {
+        if (let Some(v) <- this) {
+            f(v)
+        }
+    }
+}
+
+extend<T> ArrayList<T> <: JSConvertible<ArrayList<T>> where T <: JSConvertible<T> {
+    public func toJSV(ctx: JSContext): JSValue {
+        this.toArray().toJSV(ctx)
+    }
+
+    public static func fromJSV(value: ?JSValue): ?ArrayList<T> {
+        let jsArr: JSArray = value?.asArray() ?? return None // if value is None, return None
+        let arr: ArrayList<T> = ArrayList<T>()
+        for (i in 0..jsArr.size) {
+            T.fromJSV(jsArr[i]).ifLet { v => arr.append(v) }
+        }
+        arr // if jsArr is empty, return an empty ArrayList<T>()
+    }
+}
+
+extend<T> Array<T> <: JSConvertible<Array<T>> where T <: JSConvertible<T> {
+    public func toJSV(ctx: JSContext): JSValue {
+        let arr: Array<JSValue> = Array<JSValue>(this.size) { index =>
+            this[index].toJSV(ctx)
+        }
+        ctx.array(arr.toArray()).toJSValue()
+    }
+
+    public static func fromJSV(value: ?JSValue): ?Array<T> {
+        let arr: ArrayList<T> = ArrayList<T>.fromJSV(value) ?? return None
+        arr.toArray()
+    }
+}
+
+extend String <: JSConvertible<String> {
+    public func toJSV(ctx: JSContext): JSValue {
+        ctx.string(this).toJSValue()
+    }
+
+    public static func fromJSV(value: ?JSValue): ?String {
+        value?.asString().toString()
+    }
+}
+
+extend Number <: JSConvertible<Number> {
+    public func toJSV(ctx: JSContext): JSValue {
+        ctx.number(this).toJSValue()
+    }
+
+    public static func fromJSV(value: ?JSValue): ?Number {
+        value?.asNumber().toFloat64()
+    }
+}
+
+extend Bool <: JSConvertible<Bool> {
+    public func toJSV(ctx: JSContext): JSValue {
+        ctx.boolean(this).toJSValue()
+    }
+
+    public static func fromJSV(value: ?JSValue): ?Bool {
+        value?.asBoolean().toBool()
+    }
+}
+
+extend JSObject {
+    func tryGetProperty(key: JSKeyable): ?JSValue {
+        let result = this.getProperty(key)
+        if (result.isUndefined()) {
+            None
+        } else {
+            result
+        }
+    }
+}
