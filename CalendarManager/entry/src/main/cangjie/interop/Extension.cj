@@ -7,6 +7,7 @@ import std.collection.ArrayList
 
 import ohos.ark_interop.*
 import ohos.base.BusinessException
+import ohos_app_cangjie_entry.applog.appLog
 
 public type Number = Float64
 
@@ -39,9 +40,22 @@ extend JSObject <: Try {
     }
 }
 
-public interface JSConvertible<T> {
+public interface ToJSValue {
     func toJSV(context: JSContext): JSValue
+}
 
+extend<T> Option<T> <: ToJSValue where T <: ToJSValue {
+    public func toJSV(ctx: JSContext): JSValue {
+        if (let Some(v) <- this) {
+            v.toJSV(ctx)
+        } else {
+            appLog.warn("convert ?T to undefined JSValue")
+            ctx.undefined().toJSValue()
+        }
+    }
+}
+
+public interface JSConvertible<T> <: ToJSValue {
     static func fromJSV(value: ?JSValue): ?T
 }
 
@@ -101,5 +115,15 @@ extend Bool <: JSConvertible<Bool> {
 
     public static func fromJSV(value: ?JSValue): ?Bool {
         value?.asBoolean().toBool()
+    }
+}
+
+extend Unit <: JSConvertible<Unit> {
+    public func toJSV(ctx: JSContext): JSValue {
+        ctx.undefined().toJSValue()
+    }
+
+    public static func fromJSV(value: ?JSValue): ?Unit {
+        ()
     }
 }

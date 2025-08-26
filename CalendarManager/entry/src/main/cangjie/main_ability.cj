@@ -5,6 +5,7 @@ import ohos.window.WindowStage
 
 import ohos_app_cangjie_entry.interop.*
 import ohos_app_cangjie_entry.applog.appLog
+import ohos_app_cangjie_entry.interop.framework.*
 
 class MainAbility <: Ability {
     public init() {
@@ -18,7 +19,7 @@ class MainAbility <: Ability {
             case LaunchReason.START_ABILITY => appLog.info("START_ABILITY")
             case _ => ()
         }
-        AppInitializer.initialize(context)
+        ArkTSFramework.initialize(context)
     }
 
     public override func onWindowStageCreate(windowStage: WindowStage): Unit {

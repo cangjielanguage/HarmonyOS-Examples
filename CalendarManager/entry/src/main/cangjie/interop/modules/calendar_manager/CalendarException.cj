@@ -1,7 +1,7 @@
 /**
  * Created on 2025/8/15
  */
-package ohos_app_cangjie_entry.interop.calendar_manager
+package ohos_app_cangjie_entry.interop.modules.calendar_manager
 
 import ohos_app_cangjie_entry.interop.*
 
