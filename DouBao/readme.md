@@ -1,4 +1,4 @@
-# DouBao UI
+# DouBao
 
 作者: 行之道人
 
