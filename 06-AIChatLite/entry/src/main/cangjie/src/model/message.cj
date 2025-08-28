@@ -12,8 +12,8 @@ public enum Who {
     public prop icon: CJResource {
         get() {
             match(this) {
-                case Me => @r(app.media.avatar_08)
-                case You => @r(app.media.avatar_09)
+                case Me => @r(app.media.me)
+                case You => @r(app.media.you)
             }
         }
     }
