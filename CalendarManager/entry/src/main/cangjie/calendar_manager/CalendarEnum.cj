@@ -1,11 +1,11 @@
 /**
  * Created on 2025/8/15
  */
-package ohos_app_cangjie_entry.interop.modules.calendar_manager
+package ohos_app_cangjie_entry.calendar_manager
 
 import ohos.ark_interop.*
 
-import ohos_app_cangjie_entry.interop.*
+import ohos_app_cangjie_arkts_interop.base.*
 
 public enum CalendarType <: JSConvertible<CalendarType> {
     LOCAL | EMAIL | BIRTHDAY | CALDAV | SUBSCRIBED

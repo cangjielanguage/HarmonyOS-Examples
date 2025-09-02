@@ -1,12 +1,9 @@
 /**
  * Created on 2025/8/26
  */
-package ohos_app_cangjie_entry.interop.framework
+package ohos_app_cangjie_arkts_interop.base
 
 import ohos.ark_interop.*
-import ohos.base.BusinessException
-
-import ohos_app_cangjie_entry.interop.*
 
 public open class ArkTSMethod<T> where T <: JSConvertible<T> {
     protected let parentObj: JSObject
@@ -44,40 +41,40 @@ public class ArkTSAsyncMethod<T> <: ArkTSMethod<T> where T <: JSConvertible<T> {
         super(parent, ctx, name)
     }
 
-    private func createExceptionFromJSValue(jsError: JSValue, methodName: String): BusinessException {
+    private func createExceptionFromJSValue(jsError: JSValue, methodName: String): ArkTSCallException {
         let jsTypeStr: String = jsError.typeof().toString()
+        var errMessage: String = "ArkTS method '${methodName}' failed."
+        var originalError: String = ""
+
         match (jsTypeStr) {
             case "object" =>
                 let errObj: JSObject = jsError.asObject()
                 let code: Int32 = Int32(Number.fromJSV(errObj.tryGetProperty("code")) ?? -1.0)
-                let message: String = String.fromJSV(errObj.tryGetProperty("message")) ?? "ArkTS method '${methodName}' failed with an unknown error object."
-                BusinessException(code, message)
+                let message: String = String.fromJSV(errObj.tryGetProperty("message")) ?? "Unknown error object."
+                originalError = "code: ${code}, message: '${message}'"
             case "string" =>
-                let message: String = jsError.asString().toString()
-                BusinessException(-1, message)
+                originalError = jsError.asString().toString()
             case _ =>
-                BusinessException(-1, "ArkTS method '${methodName}' rejected with an unexpected type: ${jsTypeStr}.")
+                originalError = "Unexpected error type: ${jsTypeStr}."
         }
+
+        ArkTSCallException(methodName, originalError)
     }
 
-    private func execute(args: Array<JSValue>, callback: BusinessCallback<T>): Unit {
+    private func execute(args: Array<JSValue>, callback: InteropCallback<T>): Unit {
         let promise: JSPromise = parentObj.callMethod(name, args).asPromise()
 
-        let onFulfilled: JSFunction = ctx.function { _: JSContext, callInfo: JSCallInfo =>
-            ctx.postJSTask { callback(None, T.fromJSV(callInfo[0])) }
+        promise.then(ctx) { _: JSContext, callInfo: JSCallInfo =>
+            callback(None, T.fromJSV(callInfo[0]))
+            ctx.undefined().toJSValue()
+        }.catchError(ctx) { _: JSContext, callInfo: JSCallInfo =>
+            let err: ArkTSCallException = createExceptionFromJSValue(callInfo[0], name)
+            callback(err, None)
             ctx.undefined().toJSValue()
         }
-
-        let onRejected: JSFunction = ctx.function { _: JSContext, callInfo: JSCallInfo =>
-            let err: BusinessException = createExceptionFromJSValue(callInfo[0], name)
-            ctx.postJSTask { callback(err, None) }
-            ctx.undefined().toJSValue()
-        }
-
-        promise.then(onFulfilled, onRejected: onRejected)
     }
 
-    public func call(args: Array<ToJSValue>, callback!: BusinessCallback<T>): Unit {
+    public func call(args: Array<ToJSValue>, callback: InteropCallback<T>): Unit {
         let jsArgs: Array<JSValue> = super.convertArgs(args)
         execute(jsArgs, callback)
     }

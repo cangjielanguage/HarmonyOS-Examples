@@ -1,11 +1,11 @@
 /**
  * Created on 2025/8/15
  */
-package ohos_app_cangjie_entry.interop.modules.calendar_manager
+package ohos_app_cangjie_entry.calendar_manager
 
-import ohos_app_cangjie_entry.interop.*
+import ohos_app_cangjie_arkts_interop.base.*
 
-public class InvalidCalendarTypeException <: InteropException {
+public class InvalidCalendarTypeException <: ArkTSConversionException {
     public init(v: String) {
         super('''
             Invalid CalendarType value.\n
@@ -14,7 +14,7 @@ public class InvalidCalendarTypeException <: InteropException {
     }
 }
 
-public class InvalidEventTypeException <: InteropException {
+public class InvalidEventTypeException <: ArkTSConversionException {
     public init(v: Number) {
         super('''
             Invalid EventType value.\n
@@ -23,7 +23,7 @@ public class InvalidEventTypeException <: InteropException {
     }
 }
 
-public class InvalidAttendeeRoleException <: InteropException {
+public class InvalidAttendeeRoleException <: ArkTSConversionException {
     public init(v: String) {
         super('''
             Invalid AttendeeRole value.\n
@@ -32,7 +32,7 @@ public class InvalidAttendeeRoleException <: InteropException {
     }
 }
 
-public class InvalidRecurrenceFrequencyException <: InteropException {
+public class InvalidRecurrenceFrequencyException <: ArkTSConversionException {
     public init(v: Number) {
         super('''
             Invalid RecurrenceFrequency value.\n
@@ -41,17 +41,11 @@ public class InvalidRecurrenceFrequencyException <: InteropException {
     }
 }
 
-public class InvalidServiceTypeException <: InteropException {
+public class InvalidServiceTypeException <: ArkTSConversionException {
     public init(v: String) {
         super('''
             Invalid ServiceType value.\n
             Expected: 'Meeting' | 'Watching' | 'Repayment' | 'Live' | 'Shopping' | 'Trip' | 'Class' | 'SportsEvents' | 'SportsExercise'\n
             Found: ${v}''')
-    }
-}
-
-public class ParamRequiredException <: InteropException {
-    public init(mess: String) {
-        super("Required parameter ${mess} is missing.")
     }
 }

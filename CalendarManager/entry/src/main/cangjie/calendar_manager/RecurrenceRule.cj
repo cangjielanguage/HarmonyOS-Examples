@@ -1,14 +1,13 @@
 /**
  * Created on 2025/8/26
  */
-package ohos_app_cangjie_entry.interop.modules.calendar_manager
+package ohos_app_cangjie_entry.calendar_manager
 
 import std.collection.ArrayList
 
 import ohos.ark_interop.*
 
-import ohos_app_cangjie_entry.interop.*
-import ohos_app_cangjie_entry.interop.framework.*
+import ohos_app_cangjie_arkts_interop.base.*
 
 public class RecurrenceRule <: ArkTSClass & JSConvertible<RecurrenceRule> {
     public let recurrenceFrequency: ArkTSRequiredReadWriteProperty<RecurrenceFrequency>
@@ -25,17 +24,17 @@ public class RecurrenceRule <: ArkTSClass & JSConvertible<RecurrenceRule> {
 
     public init(jsObj: JSObject) {
         super(jsObj)
-        this.recurrenceFrequency = ArkTSRequiredReadWriteProperty<RecurrenceFrequency>(this.jsObj, ctx, "recurrenceFrequency")
-        this.expire = ArkTSOptionalReadWriteProperty<Number>(this.jsObj, ctx, "expire")
-        this.count = ArkTSOptionalReadWriteProperty<Number>(this.jsObj, ctx, "count")
-        this.interval = ArkTSOptionalReadWriteProperty<Number>(this.jsObj, ctx, "interval")
-        this.excludedDates = ArkTSOptionalReadWriteProperty<ArrayList<Number>>(this.jsObj, ctx, "excludedDates")
-        this.daysOfWeek = ArkTSOptionalReadWriteProperty<ArrayList<Number>>(this.jsObj, ctx, "daysOfWeek")
-        this.daysOfMonth = ArkTSOptionalReadWriteProperty<ArrayList<Number>>(this.jsObj, ctx, "daysOfMonth")
-        this.daysOfYear = ArkTSOptionalReadWriteProperty<ArrayList<Number>>(this.jsObj, ctx, "daysOfYear")
-        this.weeksOfMonth = ArkTSOptionalReadWriteProperty<ArrayList<Number>>(this.jsObj, ctx, "weeksOfMonth")
-        this.weeksOfYear = ArkTSOptionalReadWriteProperty<ArrayList<Number>>(this.jsObj, ctx, "weeksOfYear")
-        this.monthsOfYear = ArkTSOptionalReadWriteProperty<ArrayList<Number>>(this.jsObj, ctx, "monthsOfYear")
+        this.recurrenceFrequency = requiredProp("recurrenceFrequency")
+        this.expire = optionalProp("expire")
+        this.count = optionalProp("count")
+        this.interval = optionalProp("interval")
+        this.excludedDates = optionalProp("excludedDates")
+        this.daysOfWeek = optionalProp("daysOfWeek")
+        this.daysOfMonth = optionalProp("daysOfMonth")
+        this.daysOfYear = optionalProp("daysOfYear")
+        this.weeksOfMonth = optionalProp("weeksOfMonth")
+        this.weeksOfYear = optionalProp("weeksOfYear")
+        this.monthsOfYear = optionalProp("monthsOfYear")
     }
 
     public init(recurrenceFrequency: RecurrenceFrequency,
@@ -50,12 +49,9 @@ public class RecurrenceRule <: ArkTSClass & JSConvertible<RecurrenceRule> {
             ("weeksOfMonth", weeksOfMonth), ("weeksOfYear", weeksOfYear), ("monthsOfYear", monthsOfYear)))
     }
 
-    public func toJSV(ctx: JSContext): JSValue {
-        jsObj.toJSValue()
-    }
-
     public static func fromJSV(value: ?JSValue): ?RecurrenceRule {
-        let obj: JSObject = value?.asObject() ?? return None
-        RecurrenceRule(obj)
+        fromJSVHelper(value, "RecurrenceRule", { v: JSValue => v.isObject() }) { v: JSValue =>
+            RecurrenceRule(v.asObject())
+        }
     }
 }
