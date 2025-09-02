@@ -3,9 +3,8 @@ package ohos_app_cangjie_entry
 import ohos.ability.*
 import ohos.window.WindowStage
 
-import ohos_app_cangjie_entry.interop.*
 import ohos_app_cangjie_entry.applog.appLog
-import ohos_app_cangjie_entry.interop.framework.*
+import ohos_app_cangjie_arkts_interop.base.*
 
 class MainAbility <: Ability {
     public init() {
@@ -19,12 +18,12 @@ class MainAbility <: Ability {
             case LaunchReason.START_ABILITY => appLog.info("START_ABILITY")
             case _ => ()
         }
-        ArkTSFramework.initialize(context)
+        ArkTSBridge.initialize(context)
     }
 
     public override func onWindowStageCreate(windowStage: WindowStage): Unit {
         appLog.info("MainAbility onWindowStageCreate.")
+        ArkTSBridge.requestPermissions()
         windowStage.loadContent("EntryView")
-        ArkInteropHelper.requireAllRegisteredPermissions()
     }
 }

@@ -1,11 +1,9 @@
 /**
  * Created on 2025/8/26
  */
-package ohos_app_cangjie_entry.interop.framework
+package ohos_app_cangjie_arkts_interop.base
 
 import ohos.ark_interop.*
-
-import ohos_app_cangjie_entry.interop.*
 
 open class ArkTSPropertyBase<T> where T <: JSConvertible<T> {
     protected let parentObj: JSObject
@@ -30,7 +28,7 @@ open class ArkTSPropertyBase<T> where T <: JSConvertible<T> {
     }
 }
 
-public open class ArkTSOptionalReadableProperty<T> <: ArkTSPropertyBase<T> where T <: JSConvertible<T> {
+public class ArkTSOptionalReadOnlyProperty<T> <: ArkTSPropertyBase<T> where T <: JSConvertible<T> {
     public init(parent: JSObject, ctx: JSContext, name: String) {
         super(parent, ctx, name)
     }
@@ -58,7 +56,7 @@ public class ArkTSOptionalReadWriteProperty<T> <: ArkTSPropertyBase<T> where T <
     }
 }
 
-public open class ArkTSRequiredReadableProperty<T> <: ArkTSPropertyBase<T> where T <: JSConvertible<T> {
+public class ArkTSRequiredReadOnlyProperty<T> <: ArkTSPropertyBase<T> where T <: JSConvertible<T> {
     public init(parent: JSObject, ctx: JSContext, name: String) {
         super(parent, ctx, name)
     }
@@ -81,7 +79,7 @@ public class ArkTSRequiredReadWriteProperty<T> <: ArkTSPropertyBase<T> where T <
         }
 
         set(value) {
-            super.setValue(Some(value))
+            super.setValue(value)
         }
     }
 }

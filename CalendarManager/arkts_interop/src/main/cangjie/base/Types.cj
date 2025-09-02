@@ -1,17 +1,15 @@
 /**
  * Created on 2025/8/22
  */
-package ohos_app_cangjie_entry.interop
+package ohos_app_cangjie_arkts_interop.base
 
 import std.collection.ArrayList
 
 import ohos.ark_interop.*
-import ohos.base.BusinessException
-import ohos_app_cangjie_entry.applog.appLog
 
 public type Number = Float64
 
-public type BusinessCallback<T> = (?BusinessException, ?T) -> Unit
+public type InteropCallback<T> = (?ArkTSCallException, ?T) -> Unit
 
 public interface IfLet<T> {
     func ifLet(f: (T) -> Unit): Unit
@@ -49,7 +47,7 @@ extend<T> Option<T> <: ToJSValue where T <: ToJSValue {
         if (let Some(v) <- this) {
             v.toJSV(ctx)
         } else {
-            appLog.warn("convert ?T to undefined JSValue")
+            frameworkLog.warn("convert ?T to undefined JSValue")
             ctx.undefined().toJSValue()
         }
     }
@@ -65,12 +63,14 @@ extend<T> ArrayList<T> <: JSConvertible<ArrayList<T>> where T <: JSConvertible<T
     }
 
     public static func fromJSV(value: ?JSValue): ?ArrayList<T> {
-        let jsArr: JSArray = value?.asArray() ?? return None // if value is None, return None
-        let arr: ArrayList<T> = ArrayList<T>()
-        for (i in 0..jsArr.size) {
-            T.fromJSV(jsArr[i]).ifLet { v => arr.append(v) }
+        fromJSVHelper(value, "Array", { v: JSValue => v.isArray() }) { v: JSValue =>
+            let jsArr: JSArray = v.asArray()
+            let arr: ArrayList<T> = ArrayList<T>()
+            for (i in 0..jsArr.size) {
+                T.fromJSV(jsArr[i]).ifLet { item => arr.append(item) }
+            }
+            arr
         }
-        arr // if jsArr is empty, return an empty ArrayList<T>()
     }
 }
 
@@ -94,7 +94,9 @@ extend String <: JSConvertible<String> {
     }
 
     public static func fromJSV(value: ?JSValue): ?String {
-        value?.asString().toString()
+        fromJSVHelper(value, "String", { v: JSValue => v.isString() }) { v: JSValue =>
+            v.asString().toString()
+        }
     }
 }
 
@@ -104,7 +106,9 @@ extend Number <: JSConvertible<Number> {
     }
 
     public static func fromJSV(value: ?JSValue): ?Number {
-        value?.asNumber().toFloat64()
+        fromJSVHelper(value, "Number", { v: JSValue => v.isNumber() }) { v: JSValue =>
+            v.asNumber().toFloat64()
+        }
     }
 }
 
@@ -114,7 +118,9 @@ extend Bool <: JSConvertible<Bool> {
     }
 
     public static func fromJSV(value: ?JSValue): ?Bool {
-        value?.asBoolean().toBool()
+        fromJSVHelper(value, "Boolean", { v: JSValue => v.isBoolean() }) { v: JSValue =>
+            v.asBoolean().toBool()
+        }
     }
 }
 
@@ -124,6 +130,32 @@ extend Unit <: JSConvertible<Unit> {
     }
 
     public static func fromJSV(value: ?JSValue): ?Unit {
-        ()
+        fromJSVHelper(value, "", { v: JSValue => true }) { v: JSValue =>
+            ()
+        }
     }
+}
+
+extend JSPromise {
+    public func then(ctx: JSContext, onFulfilled: JSLambda): JSPromise {
+        this.then(ctx.function(onFulfilled))
+        this
+    }
+
+    public func catchError(ctx: JSContext, onRejected: JSLambda): Unit {
+        this.catchError(ctx.function(onRejected))
+    }
+}
+
+public func fromJSVHelper<T>(value: ?JSValue, expected: String, typeCheck: (JSValue) -> Bool, converter: (JSValue) -> T): ?T {
+    if (value.isNone() || value.getOrThrow().isUndefined() || value.getOrThrow().isNull()) {
+        return None
+    }
+    let jsVal: JSValue = value.getOrThrow()
+
+    if (!typeCheck(jsVal)) {
+        throw ArkTSConversionException("Expected ${expected} but got ${jsVal.typeof().toString()}.")
+    }
+
+    converter(jsVal)
 }

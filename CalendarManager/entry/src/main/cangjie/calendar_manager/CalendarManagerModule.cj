@@ -1,12 +1,11 @@
 /**
  * Created on 2025/8/25
  */
-package ohos_app_cangjie_entry.interop.modules.calendar_manager
+package ohos_app_cangjie_entry.calendar_manager
 
 import ohos.ark_interop.*
 
-import ohos_app_cangjie_entry.interop.*
-import ohos_app_cangjie_entry.interop.framework.*
+import ohos_app_cangjie_arkts_interop.base.*
 
 public let calendarManagerModule = CalendarManagerModule()
 
@@ -21,6 +20,6 @@ public class CalendarManagerModule <: ArkTSModule {
 
         this.getCalendarManager = ArkTSSyncMethod<CalendarManager>(this.jsModule, this.ctx, "getCalendarManager")
 
-        ArkTSFramework.registerModule(this)
+        ArkTSBridge.registerModule(this)
     }
 }

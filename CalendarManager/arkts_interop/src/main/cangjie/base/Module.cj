@@ -1,17 +1,15 @@
 /**
  * Created on 2025/8/26
  */
-package ohos_app_cangjie_entry.interop.framework
+package ohos_app_cangjie_arkts_interop.base
 
 import ohos.ark_interop.*
-
-import ohos_app_cangjie_entry.interop.ArkInteropHelper
 
 public abstract class ArkTSModule {
     public let moduleName: String
     public let permissions: Array<String>
     protected let jsModule: JSObject
-    protected let ctx: JSContext = ArkInteropHelper.getMainContext()
+    protected let ctx: JSContext = ArkTSBridge.getMainContext()
 
     public init(moduleName: String, permissions: Array<String>) {
         this.moduleName = moduleName

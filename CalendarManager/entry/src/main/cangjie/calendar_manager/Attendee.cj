@@ -1,12 +1,11 @@
 /**
  * Created on 2025/8/26
  */
-package ohos_app_cangjie_entry.interop.modules.calendar_manager
+package ohos_app_cangjie_entry.calendar_manager
 
 import ohos.ark_interop.*
 
-import ohos_app_cangjie_entry.interop.*
-import ohos_app_cangjie_entry.interop.framework.*
+import ohos_app_cangjie_arkts_interop.base.*
 
 public class Attendee <: ArkTSClass & JSConvertible<Attendee> {
     public let name: ArkTSRequiredReadWriteProperty<String>
@@ -15,21 +14,18 @@ public class Attendee <: ArkTSClass & JSConvertible<Attendee> {
 
     public init(jsObj: JSObject) {
         super(jsObj)
-        this.name = ArkTSRequiredReadWriteProperty<String>(this.jsObj, ctx, "name")
-        this.email = ArkTSRequiredReadWriteProperty<String>(this.jsObj, ctx, "email")
-        this.role = ArkTSOptionalReadWriteProperty<AttendeeRole>(this.jsObj, ctx, "role")
+        this.name = requiredProp("name")
+        this.email = requiredProp("email")
+        this.role = optionalProp("role")
     }
 
     public init(name: String, email: String, role!: ?AttendeeRole = None) {
         this(createJSObject(("name", name), ("email", email), ("role", role)))
     }
 
-    public func toJSV(ctx: JSContext): JSValue {
-        this.jsObj.toJSValue()
-    }
-
     public static func fromJSV(value: ?JSValue): ?Attendee {
-        let obj: JSObject = value?.asObject() ?? return None
-        Attendee(obj)
+        fromJSVHelper(value, "Attendee", { v: JSValue => v.isObject() }) { v: JSValue =>
+            Attendee(v.asObject())
+        }
     }
 }

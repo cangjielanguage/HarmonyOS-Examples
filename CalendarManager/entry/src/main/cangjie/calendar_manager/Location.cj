@@ -1,12 +1,11 @@
 /**
  * Created on 2025/8/26
  */
-package ohos_app_cangjie_entry.interop.modules.calendar_manager
+package ohos_app_cangjie_entry.calendar_manager
 
 import ohos.ark_interop.*
 
-import ohos_app_cangjie_entry.interop.*
-import ohos_app_cangjie_entry.interop.framework.*
+import ohos_app_cangjie_arkts_interop.base.*
 
 public class Location <: ArkTSClass & JSConvertible<Location> {
     public let location: ArkTSOptionalReadWriteProperty<String>
@@ -15,21 +14,18 @@ public class Location <: ArkTSClass & JSConvertible<Location> {
 
     public init(jsObj: JSObject) {
         super(jsObj)
-        this.location = ArkTSOptionalReadWriteProperty<String>(this.jsObj, ctx, "location")
-        this.longitude = ArkTSOptionalReadWriteProperty<Number>(this.jsObj, ctx, "longitude")
-        this.latitude = ArkTSOptionalReadWriteProperty<Number>(this.jsObj, ctx, "latitude")
+        this.location = optionalProp("location")
+        this.longitude = optionalProp("longitude")
+        this.latitude = optionalProp("latitude")
     }
 
     public init(location!: ?String = None, longitude!: ?Number = None, latitude!: ?Number = None) {
         this(createJSObject(("location", location), ("longitude", longitude), ("latitude", latitude)))
     }
 
-    public func toJSV(ctx: JSContext): JSValue {
-        jsObj.toJSValue()
-    }
-
     public static func fromJSV(value: ?JSValue): ?Location {
-        let obj: JSObject = value?.asObject() ?? return None
-        Location(obj)
+        fromJSVHelper(value, "Location", { v: JSValue => v.isObject() }) { v: JSValue =>
+            Location(v.asObject())
+        }
     }
 }

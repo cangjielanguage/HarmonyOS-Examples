@@ -37,6 +37,10 @@
           ]
         }
       ]
+    },
+    {
+      "name": "arkts_interop",
+      "srcPath": "./arkts_interop"
     }
   ]
 }
