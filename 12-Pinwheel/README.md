@@ -1,7 +1,8 @@
-# 基础组件Slider的使用（Cangjie）
-作者：wnjie20
+# 风车
+> 作者：wnjie20
+
 ### 简介
-使用Slider组件，实现了可调节风车大小和转速的动画效果。效果图如下：
+使用 Canvas 与 Slider 组件，实现了可调节风车大小和转速的动画效果。效果图如下：
 
 ![](screenshots/device/slider.gif)
 ### 相关概念
