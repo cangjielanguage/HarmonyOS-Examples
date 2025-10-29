@@ -16,7 +16,7 @@ class IndexView {
       // 可滑动组件Scroll只能有一个子组件,所以后面的都要封装
       Column() {
         // 标题
-        Text("Hello Cangjie").fontSize(40).margin(top: 50, bottom: 75)
+        Text("UIPlayground").fontSize(40).margin(top: 50, bottom: 75)
 
         Column(20) {
           Row(20) {

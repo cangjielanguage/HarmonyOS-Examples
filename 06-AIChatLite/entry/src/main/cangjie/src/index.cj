@@ -31,7 +31,7 @@ class EntryView {
     ])
     let llm = LLM(url: 'https://api.siliconflow.cn/v1/chat/completions',
         key: 'sk-ujrvulmnsdiolckgtjklhqbwbkfudgeglrkxxbzljagbtrnk',
-        model: 'Pro/deepseek-ai/DeepSeek-V3',
+        model: 'deepseek-ai/DeepSeek-V3.1-Terminus',
         memory: true)
     let scroller: Scroller = Scroller()
 

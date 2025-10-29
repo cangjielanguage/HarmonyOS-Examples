@@ -1,6 +1,6 @@
 {
   "app": {
-    "bundleName": "com.liuzian.myapplication",
+    "bundleName": "com.example.musicui",
     "vendor": "example",
     "versionCode": 1000000,
     "versionName": "1.0.0",

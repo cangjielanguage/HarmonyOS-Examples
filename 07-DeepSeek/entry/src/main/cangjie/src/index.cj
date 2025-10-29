@@ -81,7 +81,7 @@ class EntryView {
     // 示例使用 SiliconFlow 提供的服务接口
     var robot: LLM = LLM(url: 'https://api.siliconflow.cn/v1/chat/completions',
         // 如果示例自带的密钥失效，请自行注册，https://cloud.siliconflow.cn/account/ak
-        key: 'sk-ujrvulmnsdiolckgtjklhqbwbkfudgeglrkxxbzljagbtrnk',
+        key: 'sk-tlezmsoonctmlgidrftejaexidbigllhtoauiltcfkvopofk',
         model: 'deepseek-ai/DeepSeek-V3',
         context: true)
     var taskThread: Option<Future<Unit>> = None
