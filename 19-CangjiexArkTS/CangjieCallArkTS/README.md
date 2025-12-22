@@ -2,7 +2,7 @@
 
 >**made by** 林子淇
 
-本项目是仓颉鸿蒙文档中[在仓颉应用中使用ArkTS的API](https://developer.huawei.com/consumer/cn/doc/cangjie-guides-V5/cj-arktsapi-in-cangjie-V5)的示例项目，用于演示仓颉 JSFFI 基础互操作库的使用。
+本项目是为仓颉鸿蒙文档[在仓颉应用中使用ArkTS的API](https://developer.huawei.com/consumer/cn/doc/cangjie-guides-V5/cj-arktsapi-in-cangjie-V5)提供的示例项目，用于演示仓颉 JSFFI 基础互操作库的使用。
 
 > 仓颉提供的应用开发API、语言库正在持续完善中，使用仓颉语言的应用开发者如果遇到仓颉暂未提供所需的API，可以调用ArkTS的API完成应用开发。这也就是本示例的应用场景。
 
