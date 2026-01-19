@@ -1,0 +1,56 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\Summer\\.ohos\\config\\default_SildePannel_K9gFMh85FsufcGg7nU3ycAtz5kDbrOPu4eUY565r9lg=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001A37A23EF585E1148AF08A3ABBB49302C9BF1CB0B2197A8C51B872A624F765FDC0EAFE19127171",
+          "profile": "C:\\Users\\Summer\\.ohos\\config\\default_SildePannel_K9gFMh85FsufcGg7nU3ycAtz5kDbrOPu4eUY565r9lg=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\Summer\\.ohos\\config\\default_SildePannel_K9gFMh85FsufcGg7nU3ycAtz5kDbrOPu4eUY565r9lg=.p12",
+          "storePassword": "0000001AB94C91864723805FBA6184C46CF06924659ABD21D95FE975E7B1A9CCE96940D22EAA97914B85"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "targetSdkVersion": "6.0.2(22)",
+        "compatibleSdkVersion": "6.0.2(22)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

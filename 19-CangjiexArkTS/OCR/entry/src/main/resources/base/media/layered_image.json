@@ -1,7 +1,0 @@
-{
-  "layered-image":
-  {
-    "background" : "$media:ic_launcher_bg",
-    "foreground" : "$media:ic_launcher"
-  }
-}

@@ -1,0 +1,56 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\Summer\\.ohos\\config\\default_CangjieCallArkTS_Q3Bome4ZJmJ0ucoio0W5RG1uoXx1kY8AMuaWUhHexwQ=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001AC3BF22F30CC2200CCAD610DF5ADA371382336D7E26C78CEF2E19137708DD658F9FBB642FC18A",
+          "profile": "C:\\Users\\Summer\\.ohos\\config\\default_CangjieCallArkTS_Q3Bome4ZJmJ0ucoio0W5RG1uoXx1kY8AMuaWUhHexwQ=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\Summer\\.ohos\\config\\default_CangjieCallArkTS_Q3Bome4ZJmJ0ucoio0W5RG1uoXx1kY8AMuaWUhHexwQ=.p12",
+          "storePassword": "0000001AB68CFDDE95C57B2C967F34AFB837973CD771687021AFC2E20E0468D7280350FF3E755A2C1AAC"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "targetSdkVersion": "6.0.2(22)",
+        "compatibleSdkVersion": "6.0.2(22)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}
